@@ -231,7 +231,10 @@
 - OpenRPC contract raised to 0.9.13 (STP-1724): event `SpeechRefused` (`reason`, `message`), sent when the engine
   did not run a speech round - today a search utterance it holds no parser for - before the empty `SpeechParsed`
   that still closes the round. `reason` is a stable code (`no_search_parser`, `plan_parser_not_built`,
-  `external_parser`); codes are added, never renamed. Contract only: this SDK does not dispatch the event yet
+  `external_parser`); codes are added, never renamed. The empty `SpeechParsed` closes a refused round on an
+  external parser too. With no tables held the code is `no_search_parser`, a plan with names of its own included;
+  `plan_parser_not_built` means tables are held and a retry works once the plan's parser is built. Contract only:
+  this SDK does not dispatch the event yet
 - Call-validation rules 1.0.13, checked against contract 0.9.13; no rule changed
 - Change sets (STP-1265): new `onBatchStarted(batch)` and `onBatchEnded(batch)` handlers. The engine now groups a
   bulk operation's object events - a load, an import, a reconcile, a Confirm all, a multi-delete, a join's replay - into

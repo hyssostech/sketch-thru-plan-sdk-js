@@ -11557,12 +11557,12 @@
     },
     {
       "name": "SpeechRefused",
-      "description": "Emitted when the engine did not run a speech round, with the reason (STP-1724). The one round the engine refuses today is a search (secondary grammar) utterance it holds no parser for. A refusal is not a failed match: nothing was parsed. It is sent BEFORE the empty SpeechParsed that still closes the round, to the client whose round it was, so a client that does not handle it sees what it saw before (no alternates). Show message to the user; match on reason only for the codes you know.",
+      "description": "Emitted when the engine did not run a speech round, with the reason (STP-1724). The one round the engine refuses today is a search (secondary grammar) utterance it holds no parser for. A refusal is not a failed match: nothing was parsed. It is sent BEFORE the empty SpeechParsed that still closes the round, to the client whose round it was, whatever parser the engine runs on (internal or external), so a client that does not handle it sees what it saw before (no alternates). Show message to the user; match on reason only for the codes you know.",
       "x-descriptionStatus": "draft",
       "params": [
         {
           "name": "reason",
-          "description": "Why the round was not run, as a stable code. no_search_parser: the engine holds no search parser at all (no tables loaded, or none could be built). plan_parser_not_built: the loaded plan has names of its own and its search parser is not built yet; the round is never run on the server's names instead, and a retry works once it is built. external_parser: the engine runs on an external parser and has no search parser. Codes are added, never renamed: treat one you do not know as refused and show message.",
+          "description": "Why the round was not run, as a stable code. no_search_parser: the engine holds no search parser at all (no tables loaded, or none could be built); sent whenever no tables are held, a plan with names of its own included, and a retry does not help until tables are loaded. plan_parser_not_built: tables are held, the loaded plan has names of its own and its search parser is not built yet; the round is never run on the server's names instead, and a retry works once it is built. external_parser: the engine runs on an external parser and has no search parser. Codes are added, never renamed: treat one you do not know as refused and show message.",
           "schema": {
             "type": "string"
           }
