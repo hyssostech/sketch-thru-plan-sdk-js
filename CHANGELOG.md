@@ -1,5 +1,10 @@
 # Sketch-Thru-Plan Change Log
 ## Unreleased
+- OpenRPC contract 0.9.14 (STP-1823): `NamingLayerEffect` gains `plans_unknown` (global target:
+  the engine could not tell a plan's identity, so it gives no `sessions_reached` count). A refused
+  `PublishNaming` notice's plan-layer `plan_id` names the plan loaded now; a client ends its plan
+  edit only on a non-empty id that differs from its own. Naming descriptions talk about the loaded
+  plan, not the session (naming has two scopes, global and plan).
 - OpenRPC contract 0.9.13 (STP-1823): the PublishNaming refusal texts match the engine's reworded
   ones (a loaded plan, not a session), `sessions_reached` counts distinct loaded plans (wire name
   kept), and a GetNaming example carries `stored`, `plan_id` and `also_stored`.

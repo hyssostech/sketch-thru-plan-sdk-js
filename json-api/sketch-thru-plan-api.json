@@ -2,7 +2,7 @@
   "openrpc": "2.0.0",
   "info": {
     "title": "Sketch-thru-Plan API",
-    "version": "0.9.13"
+    "version": "0.9.14"
   },
   "methods": [
     {
@@ -9552,7 +9552,7 @@
     },
     {
       "name": "GetNaming",
-      "description": "Return the effective naming convention of this client's session (STP-1706): the word lists, naming rows and registrations that differ from the shipped baseline - the full difference, not only the latest change - with its stamp, the stamps of the layers folded in (global, session, plan) and the conflict check's findings. Read it after connecting, and register NamingChanged to follow it. A client that derives anything from it (speech models, name suggestions) keys that by the stamp and redoes nothing while it is unchanged. The baseStamp a PublishNaming needs is the target layer's stamp from layers. Read-only. Engines before STP-1706 answer No handler (success=false).",
+      "description": "Return the effective naming convention of the plan this client has loaded (STP-1706; the server's convention when no plan is loaded): the word lists, naming rows and registrations that differ from the shipped baseline - the full difference, not only the latest change - with its stamp, the stamps of the layers folded in (global, plan) and the conflict check's findings. Read it after connecting, and register NamingChanged to follow it. A client that derives anything from it (speech models, name suggestions) keys that by the stamp and redoes nothing while it is unchanged. The baseStamp a PublishNaming needs is the target layer's stamp from layers. Read-only. Engines before STP-1706 answer No handler (success=false).",
       "x-stpSafety": "read",
       "x-stpEmits": [],
       "params": [],
@@ -9566,7 +9566,7 @@
         {
           "when": "no active scenario",
           "outcome": "accepted",
-          "note": "success; the session's convention (global layer and baseline), from the engine source (STP-1706 P2), not a live capture"
+          "note": "success; the convention with no plan layer (global layer and baseline), from the engine source (STP-1706 P2), not a live capture"
         },
         {
           "when": "the engine has no naming convention loaded",
@@ -9610,7 +9610,7 @@
         },
         {
           "name": "GetNaming (illustrative)",
-          "description": "A session whose plan layer adds CAT to MISCELLANEOUSDESIGNATORS; the global layer is empty. Stamps invented.",
+          "description": "A loaded plan whose plan layer adds CAT to MISCELLANEOUSDESIGNATORS; the global layer is empty. Stamps invented.",
           "params": [],
           "result": {
             "name": "notice",
@@ -9660,7 +9660,7 @@
         {
           "event": "NamingChanged",
           "when": "if",
-          "condition": "the publish is applied (not checkOnly) and changes the session's effective naming convention",
+          "condition": "the publish is applied (not checkOnly) and changes the effective naming convention of the loaded plan",
           "to": "session"
         },
         {
@@ -9892,7 +9892,7 @@
         },
         {
           "name": "PublishNaming refused with no active scenario (illustrative)",
-          "description": "A plan publish in a session that has not created or loaded a scenario: refused, nothing stored, success false; checkOnly true answers the same. The notice is the session's current one (here the baseline, no layers). Stamps invented.",
+          "description": "A plan publish with no plan loaded (no scenario created or loaded): refused, nothing stored, success false; checkOnly true answers the same. The notice is the current one (here the baseline, no layers), and its plan layer, if any, carries plan_id \"\" for no plan. Stamps invented.",
           "params": [
             {
               "name": "target",
@@ -11290,7 +11290,7 @@
           },
           "scope": {
             "type": "string",
-            "description": "global (for clients with no session), or the session id whose convention this is (its plan layer included)."
+            "description": "global (for clients that route to no loaded plan), or the session id routing to the loaded plan whose convention this is (its plan layer included)."
           },
           "stamp": {
             "type": "string",
@@ -11469,7 +11469,7 @@
           },
           "effective_stamp": {
             "type": "string",
-            "description": "The effective stamp of the requester's session after the publish."
+            "description": "The effective stamp of the plan the requester has loaded (or, with no plan loaded, of the server's convention) after the publish."
           },
           "lists_added": {
             "type": "array",
@@ -11515,7 +11515,11 @@
           },
           "sessions_reached": {
             "type": "integer",
-            "description": "global target only: how many distinct loaded plans on this engine the change reaches - a plan loaded in several sessions counts once, a session with no plan loaded not at all (STP-1823); absent otherwise. The wire name is kept."
+            "description": "global target only: how many distinct loaded plans on this engine the change reaches - a plan loaded in several sessions counts once, a session with no plan loaded not at all (STP-1823); absent otherwise, and absent when plans_unknown is true. The wire name is kept."
+          },
+          "plans_unknown": {
+            "type": "boolean",
+            "description": "global target only: true when the engine cannot tell the identity of a plan open on it (never learned, or no longer readable), so it gives no sessions_reached count rather than a wrong one (STP-1823); absent otherwise."
           }
         },
         "required": [
@@ -11549,7 +11553,7 @@
           },
           "notice": {
             "$ref": "#/components/schemas/NamingNotice",
-            "description": "The effective convention of the requester's session: after the publish (applied), as it would be (check_only) or as it is now (refused). Absent when the engine has no naming convention to report."
+            "description": "The effective convention of the plan the requester has loaded (the server's convention when none is): after the publish (applied), as it would be (check_only) or as it is now (refused). On a refusal its plan layer's plan_id names the plan loaded now, which may not be the plan the edit started in (STP-1823): a client compares a non-empty plan_id with the plan it edited and ends its plan edit only when they differ; an empty or absent plan_id keeps the edit. Absent when the engine has no naming convention to report."
           },
           "effects": {
             "type": "array",
@@ -12594,7 +12598,7 @@
     },
     {
       "name": "NamingChanged",
-      "description": "Emitted when the effective naming convention changes (STP-1706): a PublishNaming, a word list refresh, a plan's layer arriving with a scenario. params are a NamingNotice - the FULL difference from the shipped baseline, so a client rebuilds from any one notice and a late joiner needs nothing else. A client receives the global-scope notice (for clients with no session) and its own session's (scope the session id, its plan layer included); once a session-scoped one has arrived, prefer it and ignore global ones. Same stamp, same convention: do no work when it has not changed.",
+      "description": "Emitted when the effective naming convention changes (STP-1706): a PublishNaming, a word list refresh, a plan's layer arriving with a scenario. params are a NamingNotice - the FULL difference from the shipped baseline, so a client rebuilds from any one notice and a late joiner needs nothing else. A client receives the global-scope notice (for clients that route to no loaded plan) and the notice of the plan it has loaded (scope is the session id, which is only the route to that plan; its plan layer included); once a plan-scoped one has arrived, prefer it and ignore global ones. Same stamp, same convention: do no work when it has not changed.",
       "params": [
         {
           "name": "schema",
@@ -12605,7 +12609,7 @@
         },
         {
           "name": "scope",
-          "description": "global (for clients with no session), or the session id whose convention this is (its plan layer included).",
+          "description": "global (for clients that route to no loaded plan), or the session id routing to the loaded plan whose convention this is (its plan layer included).",
           "schema": {
             "type": "string"
           }
