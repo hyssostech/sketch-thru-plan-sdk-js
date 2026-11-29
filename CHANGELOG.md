@@ -228,6 +228,11 @@
   publish from a connection with no session; a global publish needs no scenario
 - Call-validation rules 1.0.12, checked against contract 0.9.12: a rule for `PublishNaming`, with no
   `activeScenario` precondition (the engine refuses a plan publish without one; a global publish needs none)
+- OpenRPC contract raised to 0.9.13 (STP-1724): event `SpeechRefused` (`reason`, `message`), sent when the engine
+  did not run a speech round - today a search utterance it holds no parser for - before the empty `SpeechParsed`
+  that still closes the round. `reason` is a stable code (`no_search_parser`, `plan_parser_not_built`,
+  `external_parser`); codes are added, never renamed. Contract only: this SDK does not dispatch the event yet
+- Call-validation rules 1.0.13, checked against contract 0.9.13; no rule changed
 - Change sets (STP-1265): new `onBatchStarted(batch)` and `onBatchEnded(batch)` handlers. The engine now groups a
   bulk operation's object events - a load, an import, a reconcile, a Confirm all, a multi-delete, a join's replay - into
   a change set, and every object handler (`onSymbolAdded` ... `onCoaDeleted`) receives the change set's id as a new
