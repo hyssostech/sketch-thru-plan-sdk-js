@@ -2,7 +2,7 @@
   "openrpc": "2.0.0",
   "info": {
     "title": "Sketch-thru-Plan API",
-    "version": "0.9.15"
+    "version": "0.9.11.1"
   },
   "methods": [
     {

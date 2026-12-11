@@ -16,9 +16,9 @@
       "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
     "contractVersion": {
-      "description": "The contract version (info.version of sketch-thru-plan-api.json) the rules were checked against.",
+      "description": "The contract version (info.version of sketch-thru-plan-api.json) the rules were checked against. A fourth part numbers a patch of a released contract line on its release branch, e.g. 0.9.11.1.",
       "type": "string",
-      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+      "pattern": "^\\d+\\.\\d+\\.\\d+(\\.\\d+)?$"
     },
     "refusalMessage": {
       "description": "How the engine announces that it refused a fire-and-forget call: an event whose message contains this text, with {method} replaced by the method name.",

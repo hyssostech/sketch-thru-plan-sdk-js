@@ -101,6 +101,13 @@ describe('validation rules file (STP-1064)', () => {
     expect(RULES.contractVersion).toBe(CONTRACT.info.version);
   });
 
+  it('matches the version patterns its schema declares', () => {
+    for (const key of ['version', 'contractVersion']) {
+      const pattern = new RegExp(SCHEMA.properties[key].pattern);
+      expect(pattern.test(RULES[key]), `${key} ${RULES[key]} against ${pattern}`).toBe(true);
+    }
+  });
+
   it('uses only the keys its schema defines', () => {
     const allowed = (def: string) => Object.keys(SCHEMA.definitions[def].properties);
     expect(Object.keys(RULES).filter((k) => !Object.keys(SCHEMA.properties).includes(k))).toEqual([]);
