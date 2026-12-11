@@ -16,11 +16,12 @@
   `SendSimulatedSpeechRecognition` is the path for a symbol or task described in words; `SearchSymbol` names the
   bridge's `/symbol-index.json` route, says its codes are a symbol type's template (default affiliation, echelon
   00), and its refusal reads `symbol index not available: <source> (<reason>)`, a path or a URL
-- Contract schemas (STP-1473; contract stays 0.9.11): the 16 component schemas that had properties but no type
-  (`LatLon`, `Location`, `StpSymbol`, `StpTask`, `StpTaskOrg` and others) now say `"type": "object"`. Without it a
-  JSON Schema validator accepted a string where one of these goes, and the engine dropped it. The engine never
-  accepted a string there, so no call that worked before is refused now. `test/contract.object-types.vitest.ts`
-  keeps every node with properties typed
+- Contract 0.9.15 (STP-1473): the 16 component schemas that had properties but no type (`LatLon`, `Location`,
+  `StpSymbol`, `StpTask`, `StpTaskOrg` and others) now say `"type": "object"`. Without it a JSON Schema validator
+  accepted a string where one of these goes, and the engine dropped it. A validator built on this contract now
+  refuses that string before it is sent. Whether any engine version applied such a string has not been checked on
+  a live engine. `test/contract.object-types.vitest.ts` keeps every node with properties typed as an object in the
+  components, the method params and results, and the events. 0.9.13 and 0.9.14 are taken on other branches
 - `onPenDown` is deprecated: it never fires, because STP sends no PenDown event. It is kept so that code that
   assigns it still compiles
 ## Version 0.6.17 - BREAKING: task enum values now match the wire
