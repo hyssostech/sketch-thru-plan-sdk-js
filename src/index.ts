@@ -2,6 +2,7 @@ export * from './stprecognizer';
 export * from './stpconnector';
 export * from './stptypes';
 export * from './stpc2simoptions';
+export * from './filters/index';
 export * from './symbolsearch';
 export * from './porter2stemmer';
 export * from './interfaces/IStpConnector';
