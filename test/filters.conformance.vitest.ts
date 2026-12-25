@@ -83,13 +83,9 @@ const expectedModel = (view: View) => ({
   parts: view.parts.map((p) => ({ ...p, fields: canon(p.fields) }))
 });
 
-const isDimmed = (view: View): boolean => view.restDimmed || view.parts.some((p) => p.restDimmed || p.dimmedChips.length > 0);
-
 const checkView = (actual: StpSavedFilter, expected: View): void => {
   expect(modelOf(actual)).toEqual(expectedModel(expected));
-  // The writer of a dimmed view waits for the designer's answer (STP-1821 Q3): until then it refuses, never drops the dim.
-  if (isDimmed(expected)) expect(() => StpFilterFile.writeOne(actual)).toThrow(StpFilterException);
-  else expect(canon(StpFilterFile.writeOne(actual))).toBe(canon(expected.written));
+  expect(canon(StpFilterFile.writeOne(actual))).toBe(canon(expected.written));
 };
 
 for (const file of FILES) {
@@ -121,6 +117,8 @@ for (const file of FILES) {
       expect(read.filters.length).toBe(row.filters!.length);
       if (row.isoText) expect(read.filters.map((f) => f.name)).toEqual([JSON.parse(row.text).name]);
       else read.filters.forEach((f, i) => checkView(f, row.filters![i]));
+      // These texts are the C# writer's own.
+      if (row.name.startsWith('dim example: a view')) expect(canon(StpFilterFile.write(read.filters))).toBe(canon(row.text));
     });
   });
 

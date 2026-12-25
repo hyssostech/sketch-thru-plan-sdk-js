@@ -395,3 +395,10 @@ export const partFields = (part: StpFilterPart): JsonObject => {
       return { kind, filter: part.condition!.toObject() };
   }
 };
+
+/** The part as the file holds it. The rest hidden is written as nothing, so a view without a dim is written as before. */
+export const partEntry = (part: StpFilterPart): JsonObject => ({
+  ...partFields(part),
+  ...(part.restDimmed && { mode: 'dim' }),
+  ...(part.dimmedChips.length > 0 && { dim: part.dimmedChips })
+});

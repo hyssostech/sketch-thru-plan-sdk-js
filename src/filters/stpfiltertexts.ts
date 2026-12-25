@@ -68,8 +68,6 @@ export const FILTER_TEXTS = {
   noName: 'it has no name',
   namesPlanIds: (ids: string[]) =>
     `it names ${ids.join(', ')} by an id that means something in one plan only; use a slot or a designator`,
-  dimNotWritten:
-    'it dims what it leaves out, which this SDK reads but does not write yet', // JS only, until STP-1821 Q3 is answered
   cannotBeSaved: (name: string | null, why: string) =>
     `${q(name)} cannot be saved: ${why}`,
   notAFile: 'not a filter file',

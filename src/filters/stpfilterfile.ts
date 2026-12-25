@@ -3,7 +3,7 @@ import {
   StpFilterPart,
   isDim,
   needsUnitsVersion,
-  partFields
+  partEntry
 } from './stpfilterpart';
 import { FILTER_TEXTS as T } from './stpfiltertexts';
 import {
@@ -153,18 +153,25 @@ const viewFrom = (entry: unknown): StpSavedFilter => {
   return view;
 };
 
+// The oldest entry version that holds the view, so an older STP reads what it can.
+const versionFor = (view: StpSavedFilter): number => {
+  if (view.filterRestDimmed || view.parts.some((p) => p.hasDim))
+    return DIM_VERSION;
+  return view.parts.some(needsUnitsVersion) ? UNITS_VERSION : FILE_VERSION;
+};
+
 const entryOf = (view: StpSavedFilter): JsonObject => {
-  const dims = view.filterRestDimmed || view.parts.some((p) => p.hasDim);
-  const problem = view.problem() ?? (dims ? T.dimNotWritten : null);
+  const problem = view.problem();
   if (problem !== null)
     throw new StpFilterException(T.cannotBeSaved(view.name, problem));
   return {
-    v: view.parts.some(needsUnitsVersion) ? UNITS_VERSION : FILE_VERSION,
+    v: versionFor(view),
     id: view.id,
     name: view.name,
     ...(view.description !== null && { description: view.description }),
     ...(view.filter && { filter: view.filter.toObject() }),
-    ...(view.parts.length > 0 && { parts: view.parts.map(partFields) })
+    ...(view.filterRestDimmed && { filterMode: 'dim' }),
+    ...(view.parts.length > 0 && { parts: view.parts.map(partEntry) })
   };
 };
 
