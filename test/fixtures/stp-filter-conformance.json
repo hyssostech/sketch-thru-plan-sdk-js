@@ -1,6 +1,6 @@
 {
   "about": "Generated from the C# SDK by SDK/Tests/StpFilterJsContractTests.cs (STP-1821). Do not edit. A text that ends in ... is .NET's or Newtonsoft's: only the words before the dots are STP's.",
-  "newestEntryVersion": 3,
+  "newestEntryVersion": 4,
   "filters": [
     {
       "name": "eq",
@@ -517,9 +517,7 @@
       "name": "echelon_by_task",
       "json": "{\"op\":\"in\",\"attr\":\"echelon_by_task\",\"values\":[\"none\",\"battalion\"]}",
       "written": "{\"op\":\"in\",\"attr\":\"echelon_by_task\",\"values\":[\"none\",\"battalion\"]}",
-      "errors": [
-        "unknown attribute 'echelon_by_task'"
-      ],
+      "errors": [],
       "planIds": []
     },
     {
@@ -935,6 +933,15 @@
       "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":2,\"id\":\"e1\",\"name\":\"By task\",\"filter\":{\"op\":\"eq\",\"attr\":\"echelon_by_task\",\"value\":\"none\"}},{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
       "filters": [
         {
+          "id": "e1",
+          "name": "By task",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"echelon_by_task\",\"value\":\"none\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"e1\",\"name\":\"By task\",\"filter\":{\"op\":\"eq\",\"attr\":\"echelon_by_task\",\"value\":\"none\"}}"
+        },
+        {
           "id": "a1",
           "name": "View",
           "description": null,
@@ -944,13 +951,7 @@
           "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
         }
       ],
-      "skipped": [
-        {
-          "index": 0,
-          "name": "By task",
-          "reason": "unknown attribute 'echelon_by_task'"
-        }
-      ]
+      "skipped": []
     },
     {
       "name": "part: column",
@@ -1525,6 +1526,559 @@
           "index": 0,
           "name": "View",
           "reason": "a filter part is not an object"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: chips have no mode of their own",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\",\"mode\":\"dim\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a chips part has no mode of its own"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: chip families",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\",\"dim\":[\"Status\",\"Affiliation\",\" \",\"Status\"]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}",
+              "restDimmed": false,
+              "dimmedChips": [
+                "Affiliation",
+                "Status"
+              ]
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\",\"dim\":[\"Affiliation\",\"Status\"]}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: dim: chip families, none",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\",\"dim\":[]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: dim: families on a part that is not chips",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"dim\":[\"Affiliation\"]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a slots part has no chip families"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: hide is not written, nor read",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"hide\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'hide' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: a mode that is null",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":null}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: a mode in another case",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"Dim\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'Dim' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "dim example: a view that dims its Slots, and one that hides",
+      "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"parts\": [\n        {\n          \"kind\": \"slots\",\n          \"from\": 2,\n          \"to\": 5,\n          \"mode\": \"dim\"\n        }\n      ]\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
+      "filters": [
+        {
+          "id": "d",
+          "name": "Dimmed",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"d\",\"name\":\"Dimmed\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}"
+        },
+        {
+          "id": "h",
+          "name": "Hidden",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"h\",\"name\":\"Hidden\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: a view that dims its Chips, and one that hides",
+      "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"parts\": [\n        {\n          \"kind\": \"chips\",\n          \"key\": \"k\",\n          \"label\": \"Friendly\",\n          \"dim\": [\n            \"Affiliation\"\n          ]\n        }\n      ]\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
+      "filters": [
+        {
+          "id": "d",
+          "name": "Dimmed",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\"}",
+              "restDimmed": false,
+              "dimmedChips": [
+                "Affiliation"
+              ]
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"d\",\"name\":\"Dimmed\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":[\"Affiliation\"]}]}"
+        },
+        {
+          "id": "h",
+          "name": "Hidden",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"h\",\"name\":\"Hidden\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: a view that dims its conditions, and one that hides",
+      "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"description\": \"why\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      },\n      \"filterMode\": \"dim\"\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
+      "filters": [
+        {
+          "id": "d",
+          "name": "Dimmed",
+          "description": "why",
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": true,
+          "parts": [],
+          "written": "{\"v\":4,\"id\":\"d\",\"name\":\"Dimmed\",\"description\":\"why\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"dim\"}"
+        },
+        {
+          "id": "h",
+          "name": "Hidden",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"h\",\"name\":\"Hidden\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: a view that dims its Unit, and one that hides",
+      "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"parts\": [\n        {\n          \"kind\": \"unit\",\n          \"units\": [\n            {\n              \"designator\": \"1-10 IN\",\n              \"subordinates\": false\n            }\n          ],\n          \"mode\": \"dim\"\n        }\n      ]\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
+      "filters": [
+        {
+          "id": "d",
+          "name": "Dimmed",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}]}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"d\",\"name\":\"Dimmed\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}],\"mode\":\"dim\"}]}"
+        },
+        {
+          "id": "h",
+          "name": "Hidden",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"h\",\"name\":\"Hidden\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"Phase\",\"header\":\"Phase\",\"values\":[\"1\"],\"blanks\":true,\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"Phase\",\"header\":\"Phase\",\"values\":[\"1\"],\"blanks\":true,\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"Phase\",\"header\":\"Phase\",\"values\":[\"1\"],\"blanks\":true}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"Phase\",\"header\":\"Phase\",\"values\":[\"1\"],\"blanks\":true,\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"unit\",\"designator\":\"2-66 AR\",\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"designator\":\"2-66 AR\",\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"designator\":\"2-66 AR\"}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"designator\":\"2-66 AR\",\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}],\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}],\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}]}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}],\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"preset\",\"id\":\"friendly\",\"label\":\"Friendly\",\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"preset\",\"id\":\"friendly\",\"label\":\"Friendly\",\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"preset\",\"id\":\"friendly\",\"label\":\"Friendly\"}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"preset\",\"id\":\"friendly\",\"label\":\"Friendly\",\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Seize OBJ GOLD\"}],\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Seize OBJ GOLD\"}],\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Seize OBJ GOLD\"}]}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Seize OBJ GOLD\"}],\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: chip families that are \"Affiliation\"",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":\"Affiliation\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'Affiliation' is not a list of dimmed chip families"
+        }
+      ]
+    },
+    {
+      "name": "dim example: chip families that are true",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":true}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'True' is not a list of dimmed chip families"
+        }
+      ]
+    },
+    {
+      "name": "dim example: chip families that are null",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":null}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'' is not a list of dimmed chip families"
+        }
+      ]
+    },
+    {
+      "name": "dim example: chip families that are {}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":{}}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'{}' is not a list of dimmed chip families"
+        }
+      ]
+    },
+    {
+      "name": "dim example: conditions with the mode \"blink\"",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"blink\"}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'blink' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "dim example: conditions with the mode {}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":{}}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'{}' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "dim: the expression, and a part that hides",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"dim\",\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": true,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":0,\"to\":3}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"dim\",\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim: a mode of the expression that is null",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":null}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "dim: a mode with no expression",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filterMode\":\"dim\",\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":0,\"to\":3}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim: in an entry of version 2",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim: one view skipped, the next read",
+      "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"blink\"},{\"v\":2,\"id\":\"b2\",\"name\":\"Next\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "filters": [
+        {
+          "id": "b2",
+          "name": "Next",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"b2\",\"name\":\"Next\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'blink' is not a mode of a filter part"
         }
       ]
     }

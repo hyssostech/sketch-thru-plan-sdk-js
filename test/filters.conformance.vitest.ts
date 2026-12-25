@@ -12,11 +12,9 @@ import {
 import { partFields } from '../src/filters/stpfilterpart';
 
 /**
- * STP-1821 D: the port of STP's filters and saved views answers what the C# answers. Both fixtures are the output of the
- * generator in the STP repo (SDK/Tests/StpFilterJsContractTests.cs); no expected value here is typed by hand.
- *  - stp-filter-conformance.json: the C# of the landing branch.
- *  - stp-filter-conformance.slice9.json: the same generator run at STP 84e31bf61 (filters slice 9, STP-1943), whose reader
- *    knows entry version 4 (dim). Delete it once the first file is generated with slice 9 in: it then holds the same rows.
+ * STP-1821 D: the port of STP's filters and saved views answers what the C# answers. The fixture,
+ * stp-filter-conformance.json, is the output of the generator in the STP repo
+ * (SDK/Tests/StpFilterJsContractTests.cs); no expected value here is typed by hand.
  */
 
 type FilterRow = {

@@ -7,6 +7,7 @@ export const STP_FILTER_TABLE: StpFilterTable = {
   attributes: [
     {"name":"affiliation","kind":"enum","ordered":false,"values":["pending","unknown","assumed_friend","friend","neutral","suspect","hostile","exercisepending","exerciseunknown","exerciseassumedfriend","exercisefriend","exerciseneutral","exercisesuspected","joker","exercisehostile","faker","simulationpending","simulationunknown","simulationassumedfriend","simulationfriend","simulationneutral","simulationsuspected","simulationhostile"]},
     {"name":"echelon","kind":"enum","ordered":true,"values":["none","team","squad","section","platoon","company","battery","troop","battalion","squadron","regiment","brigade","division","corps","army","army_group","region","command"],"ranks":[0,11,12,13,14,15,15,15,16,16,17,18,21,22,23,24,25,26]},
+    {"name":"echelon_by_task","kind":"enum","ordered":true,"values":["none","team","squad","section","platoon","company","battery","troop","battalion","squadron","regiment","brigade","division","corps","army","army_group","region","command"],"ranks":[0,11,12,13,14,15,15,15,16,16,17,18,21,22,23,24,25,26]},
     {"name":"status","kind":"enum","ordered":false,"values":["present","anticipated","fully_capable","damaged","destroyed","full"]},
     {"name":"coa","kind":"text","ordered":false,"planIdLabel":"COA"},
     {"name":"creator_role","kind":"text","ordered":false},
