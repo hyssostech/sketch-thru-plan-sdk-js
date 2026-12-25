@@ -35,9 +35,9 @@
     {
       "name": "eq, a letter that only looks like the name's",
       "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"fr\\u0131end\"}",
-      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"frıend\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"fr\u0131end\"}",
       "errors": [
-        "'frıend' is not a affiliation value"
+        "'fr\u0131end' is not a affiliation value"
       ],
       "planIds": []
     },
@@ -381,7 +381,7 @@
     {
       "name": "subtree, a poid between spaces .NET trims",
       "json": "{\"op\":\"subtree\",\"poid\":\"\\u0085 idU1\\u3000\"}",
-      "written": "{\"op\":\"subtree\",\"poid\":\"\\u0085 idU1　\",\"includeRoot\":true}",
+      "written": "{\"op\":\"subtree\",\"poid\":\"\\u0085 idU1\u3000\",\"includeRoot\":true}",
       "errors": [],
       "planIds": [
         "unit idU1"
@@ -390,10 +390,10 @@
     {
       "name": "subtree, a poid after a mark .NET does not trim",
       "json": "{\"op\":\"subtree\",\"poid\":\"\\ufeffidU1\"}",
-      "written": "{\"op\":\"subtree\",\"poid\":\"﻿idU1\",\"includeRoot\":true}",
+      "written": "{\"op\":\"subtree\",\"poid\":\"\ufeffidU1\",\"includeRoot\":true}",
       "errors": [],
       "planIds": [
-        "unit ﻿idU1"
+        "unit \ufeffidU1"
       ]
     },
     {
@@ -673,12 +673,12 @@
       "filters": [
         {
           "id": "97849984557a9c72257253409df49aa4",
-          "name": "Équipe 🚀 東",
+          "name": "\u00c9quipe \ud83d\ude80 \u6771",
           "description": null,
           "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
           "restDimmed": false,
           "parts": [],
-          "written": "{\"v\":2,\"id\":\"97849984557a9c72257253409df49aa4\",\"name\":\"Équipe 🚀 東\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+          "written": "{\"v\":2,\"id\":\"97849984557a9c72257253409df49aa4\",\"name\":\"\u00c9quipe \ud83d\ude80 \u6771\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
         }
       ],
       "skipped": []
@@ -920,12 +920,12 @@
       "filters": [
         {
           "id": "a1",
-          "name": "﻿",
+          "name": "\ufeff",
           "description": null,
           "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
           "restDimmed": false,
           "parts": [],
-          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"﻿\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"\ufeff\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
         }
       ],
       "skipped": []
