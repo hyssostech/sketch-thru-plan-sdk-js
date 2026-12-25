@@ -14,3 +14,11 @@ export {
   StpSavedFilter
 } from './stpfilterfile';
 export type { StpFilterFileContent, StpFilterFileSkip } from './stpfilterfile';
+export { StpStoredView } from './stpviews';
+export type {
+  StpPlanViewStatus,
+  StpSharedViewList,
+  StpSharedViewStatus,
+  StpStoredViewWire,
+  StpViewResult
+} from './stpviews';
