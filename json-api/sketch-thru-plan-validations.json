@@ -1871,6 +1871,44 @@
         "expect": []
       },
       "confirm": "Replace the {target} naming customization layer (nothing is stored when checkOnly is true)"
+    },
+    "AddPlanView": {
+      "preconditions": [
+        "activeScenario"
+      ],
+      "intent": {
+        "expect": []
+      }
+    },
+    "UpdatePlanView": {
+      "preconditions": [
+        "activeScenario"
+      ],
+      "intent": {
+        "expect": []
+      }
+    },
+    "DeletePlanView": {
+      "preconditions": [
+        "activeScenario"
+      ],
+      "intent": {
+        "expect": []
+      },
+      "confirm": "Deletes the saved view {id} of this plan."
+    },
+    "PublishSharedView": {
+      "preconditions": [],
+      "intent": {
+        "expect": []
+      }
+    },
+    "DeleteSharedView": {
+      "preconditions": [],
+      "intent": {
+        "expect": []
+      },
+      "confirm": "Deletes the saved view {id} of the Shared library, for every plan on this server."
     }
   }
 }

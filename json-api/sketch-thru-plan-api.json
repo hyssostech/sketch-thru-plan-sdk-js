@@ -9938,6 +9938,770 @@
       ]
     },
     {
+      "name": "GetPlanViews",
+      "description": "Return This plan's saved views (STP-1821): the filters its planners saved in the session's active scenario, stored and replicated with the plan. Read them after connecting and after NewScenario (a new or loaded plan replaces them all, without a PlanViewDeleted for each), and follow PlanViewAdded, PlanViewModified and PlanViewDeleted. A view written by a newer STP is returned too, whatever its format version. Read-only. Engines before STP-1821 answer No handler (success=false).",
+      "x-stpSafety": "read",
+      "x-stpEmits": [],
+      "params": [],
+      "result": {
+        "name": "views",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SavedView"
+          }
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "no active scenario, or a plan with no saved view",
+          "outcome": "accepted",
+          "note": "success, result []"
+        }
+      ],
+      "examples": [
+        {
+          "name": "GetPlanViews",
+          "description": "A plan with one view. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [],
+          "result": {
+            "name": "views",
+            "value": [
+              {
+                "id": "v1",
+                "name": "Friends",
+                "filter": {
+                  "v": 2,
+                  "id": "v1",
+                  "name": "Friends",
+                  "description": "Ours",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "friend"
+                  }
+                },
+                "author": "alice",
+                "stamp": "vSTAMP1",
+                "written": "2026-12-25T10:30:01.0000000Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AddPlanView",
+      "description": "Add a saved view to This plan (STP-1821), under the id sent. The engine does not check that the name is free in the plan: a client that wants unique names checks GetPlanViews first. Answers a PlanViewResult: done with the stored view, stale when the plan holds that id, no_scenario when the session has no active scenario. A write that ran answers success true, refused or not: check status. This differs from PublishNaming, which answers success false for a stale base. success is false only when the call failed or could not be read (a view the engine cannot read). Engines before STP-1821 answer No handler (success=false).",
+      "x-stpSafety": "write",
+      "x-stpEmits": [
+        {
+          "event": "PlanViewAdded",
+          "when": "if",
+          "condition": "the answer is done",
+          "to": "session"
+        },
+        {
+          "event": "StpMessage",
+          "when": "if",
+          "condition": "the call fails (success false); a refusal by status sends none",
+          "to": "caller"
+        }
+      ],
+      "params": [
+        {
+          "name": "view",
+          "description": "The view: its id, name and filter.",
+          "schema": {
+            "$ref": "#/components/schemas/SavedViewInput"
+          }
+        }
+      ],
+      "result": {
+        "name": "viewResult",
+        "schema": {
+          "$ref": "#/components/schemas/PlanViewResult"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "a view the engine cannot read (an unknown attribute, a newer format version, no name, more than one view)",
+          "outcome": "refused",
+          "message": "AddPlanView: the view cannot be read: unknown attribute 'colour'",
+          "note": "success false; the reason is the filter file reader's own"
+        }
+      ],
+      "examples": [
+        {
+          "name": "AddPlanView",
+          "description": "A new view, and what another client of the session hears. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [
+            {
+              "name": "view",
+              "value": {
+                "id": "v1",
+                "name": "Friends",
+                "filter": {
+                  "v": 2,
+                  "id": "v1",
+                  "name": "Friends",
+                  "description": "Ours",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "friend"
+                  }
+                }
+              }
+            }
+          ],
+          "result": {
+            "name": "viewResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "view": {
+                "id": "v1",
+                "name": "Friends",
+                "filter": {
+                  "v": 2,
+                  "id": "v1",
+                  "name": "Friends",
+                  "description": "Ours",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "friend"
+                  }
+                },
+                "author": "alice",
+                "stamp": "vSTAMP1",
+                "written": "2026-12-25T10:30:01.0000000Z"
+              }
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PlanViewAdded",
+              "params": {
+                "poid": "v1",
+                "view": {
+                  "id": "v1",
+                  "name": "Friends",
+                  "filter": {
+                    "v": 2,
+                    "id": "v1",
+                    "name": "Friends",
+                    "description": "Ours",
+                    "filter": {
+                      "op": "eq",
+                      "attr": "affiliation",
+                      "value": "friend"
+                    }
+                  },
+                  "author": "alice",
+                  "stamp": "vSTAMP1",
+                  "written": "2026-12-25T10:30:01.0000000Z"
+                },
+                "isUndo": false,
+                "batchId": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UpdatePlanView",
+      "description": "Replace a saved view of This plan (STP-1821), found by its id; a rename is an update with another name. It is stored only while baseStamp is still the stored version's stamp. Answers a PlanViewResult: done with the stored view, stale with the version someone else wrote (nothing is stored: re-apply the change to it and send its stamp), gone when the plan no longer holds it. A write that ran answers success true, refused or not: check status. This differs from PublishNaming, which answers success false for a stale base. success is false only when the call failed or could not be read (a blank baseStamp, a view the engine cannot read). Engines before STP-1821 answer No handler (success=false).",
+      "x-stpSafety": "write",
+      "x-stpEmits": [
+        {
+          "event": "PlanViewModified",
+          "when": "if",
+          "condition": "the answer is done and the view changed",
+          "to": "session"
+        },
+        {
+          "event": "StpMessage",
+          "when": "if",
+          "condition": "the call fails (success false); a refusal by status sends none",
+          "to": "caller"
+        }
+      ],
+      "params": [
+        {
+          "name": "view",
+          "description": "The view: its id, name and filter.",
+          "schema": {
+            "$ref": "#/components/schemas/SavedViewInput"
+          }
+        },
+        {
+          "name": "baseStamp",
+          "description": "The stamp of the version the change was made from (SavedView stamp). Required: a blank one fails the call.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "viewResult",
+        "schema": {
+          "$ref": "#/components/schemas/PlanViewResult"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "someone wrote the view since it was read",
+          "outcome": "refused",
+          "message": "'Foes' was changed by bob at 2026-12-25 10:30 UTC since you read it. Nothing was stored.",
+          "note": "success true, status stale, with the version they wrote"
+        },
+        {
+          "when": "blank or missing baseStamp",
+          "outcome": "refused",
+          "message": "UpdatePlanView: missing 'baseStamp' - send the stamp of the version the change was made from",
+          "note": "success false; the message names the method called"
+        }
+      ],
+      "examples": [
+        {
+          "name": "UpdatePlanView",
+          "description": "A view renamed and changed at its stored stamp. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [
+            {
+              "name": "view",
+              "value": {
+                "id": "v1",
+                "name": "Foes",
+                "filter": {
+                  "v": 2,
+                  "id": "v1",
+                  "name": "Foes",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "hostile"
+                  }
+                }
+              }
+            },
+            {
+              "name": "baseStamp",
+              "value": "vSTAMP1"
+            }
+          ],
+          "result": {
+            "name": "viewResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "view": {
+                "id": "v1",
+                "name": "Foes",
+                "filter": {
+                  "v": 2,
+                  "id": "v1",
+                  "name": "Foes",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "hostile"
+                  }
+                },
+                "author": "bob",
+                "stamp": "vSTAMP2",
+                "written": "2026-12-25T10:30:02.0000000Z"
+              }
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PlanViewModified",
+              "params": {
+                "poid": "v1",
+                "view": {
+                  "id": "v1",
+                  "name": "Foes",
+                  "filter": {
+                    "v": 2,
+                    "id": "v1",
+                    "name": "Foes",
+                    "filter": {
+                      "op": "eq",
+                      "attr": "affiliation",
+                      "value": "hostile"
+                    }
+                  },
+                  "author": "bob",
+                  "stamp": "vSTAMP2",
+                  "written": "2026-12-25T10:30:02.0000000Z"
+                },
+                "isUndo": false,
+                "batchId": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "UpdatePlanView at an old stamp",
+          "description": "Someone else changed the view first: nothing is stored. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [
+            {
+              "name": "view",
+              "value": {
+                "id": "v1",
+                "name": "Mine",
+                "filter": {
+                  "v": 2,
+                  "id": "v1",
+                  "name": "Mine",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "friend"
+                  }
+                }
+              }
+            },
+            {
+              "name": "baseStamp",
+              "value": "vSTAMP1"
+            }
+          ],
+          "result": {
+            "name": "viewResult",
+            "value": {
+              "status": "stale",
+              "message": "'Foes' was changed by bob at 2026-12-25 10:30 UTC since you read it. Nothing was stored.",
+              "view": {
+                "id": "v1",
+                "name": "Foes",
+                "filter": {
+                  "v": 2,
+                  "id": "v1",
+                  "name": "Foes",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "hostile"
+                  }
+                },
+                "author": "bob",
+                "stamp": "vSTAMP2",
+                "written": "2026-12-25T10:30:02.0000000Z"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DeletePlanView",
+      "description": "Delete a saved view of This plan (STP-1821), only while baseStamp is still the stored version's stamp. Answers a PlanViewResult: done, stale with the version someone else wrote (nothing is deleted), gone when the plan no longer holds it. A write that ran answers success true, refused or not: check status. This differs from PublishNaming, which answers success false for a stale base. success is false only when the call failed or could not be read (a blank id or baseStamp). Engines before STP-1821 answer No handler (success=false).",
+      "x-stpSafety": "destructive",
+      "x-stpEmits": [
+        {
+          "event": "PlanViewDeleted",
+          "when": "if",
+          "condition": "the answer is done",
+          "to": "session"
+        },
+        {
+          "event": "StpMessage",
+          "when": "if",
+          "condition": "the call fails (success false); a refusal by status sends none",
+          "to": "caller"
+        }
+      ],
+      "params": [
+        {
+          "name": "id",
+          "description": "The view's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "baseStamp",
+          "description": "The stamp of the version the change was made from (SavedView stamp). Required: a blank one fails the call.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "viewResult",
+        "schema": {
+          "$ref": "#/components/schemas/PlanViewResult"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "the plan no longer holds the view",
+          "outcome": "refused",
+          "message": "The view is no longer in this plan: someone deleted it. Nothing was stored.",
+          "note": "success true, status gone"
+        }
+      ],
+      "examples": [
+        {
+          "name": "DeletePlanView",
+          "description": "A view deleted at its stored stamp. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [
+            {
+              "name": "id",
+              "value": "v1"
+            },
+            {
+              "name": "baseStamp",
+              "value": "vSTAMP2"
+            }
+          ],
+          "result": {
+            "name": "viewResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "view": null
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PlanViewDeleted",
+              "params": {
+                "poid": "v1",
+                "isUndo": false,
+                "batchId": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ListSharedViews",
+      "description": "Return the Shared library (STP-1821): the saved views every plan on this server sees, kept by the engine outside any plan. available is false, with the reason, when this server has none it can use. Follow it with SharedViewChanged. Needs no active scenario. Read-only. Engines before STP-1821 answer No handler (success=false).",
+      "x-stpSafety": "read",
+      "x-stpEmits": [],
+      "params": [],
+      "result": {
+        "name": "library",
+        "schema": {
+          "$ref": "#/components/schemas/SharedViewList"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "a server whose library folder cannot be used, or an engine without a Shared library",
+          "outcome": "accepted",
+          "note": "success, available false with the reason, views []"
+        }
+      ],
+      "examples": [
+        {
+          "name": "ListSharedViews",
+          "description": "A library of one view. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [],
+          "result": {
+            "name": "library",
+            "value": {
+              "available": true,
+              "reason": null,
+              "views": [
+                {
+                  "id": "s1",
+                  "name": "Friends",
+                  "filter": {
+                    "v": 2,
+                    "id": "s1",
+                    "name": "Friends",
+                    "filter": {
+                      "op": "eq",
+                      "attr": "affiliation",
+                      "value": "friend"
+                    }
+                  },
+                  "author": "alice",
+                  "stamp": "vSTAMP3",
+                  "written": "2026-12-25T10:30:03.0000000Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PublishSharedView",
+      "description": "Publish a saved view to the Shared library (STP-1821), for every plan on this server: a new view with a blank baseStamp, or a change of the one that has its id at that version's stamp. A view that picks tasks or hides symbols of one plan is refused. Needs no active scenario. Answers a SharedViewResult: done with the stored view, or why nothing was stored. A write that ran answers success true, refused or not: check status. This differs from PublishNaming, which answers success false for a stale base. success is false only when the call failed or could not be read (a view the engine cannot read). Engines before STP-1821 answer No handler (success=false).",
+      "x-stpSafety": "write",
+      "x-stpEmits": [
+        {
+          "event": "SharedViewChanged",
+          "when": "if",
+          "condition": "the answer is done; it goes to every client of the server, whatever its session",
+          "to": "session"
+        },
+        {
+          "event": "StpMessage",
+          "when": "if",
+          "condition": "the call fails (success false); a refusal by status sends none",
+          "to": "caller"
+        }
+      ],
+      "params": [
+        {
+          "name": "view",
+          "description": "The view: its id, name and filter.",
+          "schema": {
+            "$ref": "#/components/schemas/SavedViewInput"
+          }
+        },
+        {
+          "name": "baseStamp",
+          "description": "The stamp of the version the change was made from (SavedView stamp); blank or absent for a view the library does not hold.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "viewResult",
+        "schema": {
+          "$ref": "#/components/schemas/SharedViewResult"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "another view of the library has the name, ignoring case",
+          "outcome": "refused",
+          "message": "Another view of the Shared library is named 'Friends'. Nothing was stored.",
+          "note": "success true, status name_taken, with the view that has it"
+        },
+        {
+          "when": "a view that picks tasks or hides symbols of one plan",
+          "outcome": "refused",
+          "message": "'Hides one' is this plan only (it picks tasks or hides symbols of one plan): the Shared library does not take it. Nothing was stored.",
+          "note": "success true, status plan_only"
+        }
+      ],
+      "examples": [
+        {
+          "name": "PublishSharedView",
+          "description": "A new view, and what another client hears. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [
+            {
+              "name": "view",
+              "value": {
+                "id": "s1",
+                "name": "Friends",
+                "filter": {
+                  "v": 2,
+                  "id": "s1",
+                  "name": "Friends",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "friend"
+                  }
+                }
+              }
+            },
+            {
+              "name": "baseStamp",
+              "value": ""
+            }
+          ],
+          "result": {
+            "name": "viewResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "view": {
+                "id": "s1",
+                "name": "Friends",
+                "filter": {
+                  "v": 2,
+                  "id": "s1",
+                  "name": "Friends",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "friend"
+                  }
+                },
+                "author": "alice",
+                "stamp": "vSTAMP3",
+                "written": "2026-12-25T10:30:03.0000000Z"
+              }
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "SharedViewChanged",
+              "params": {
+                "action": "added",
+                "id": "s1",
+                "view": {
+                  "id": "s1",
+                  "name": "Friends",
+                  "filter": {
+                    "v": 2,
+                    "id": "s1",
+                    "name": "Friends",
+                    "filter": {
+                      "op": "eq",
+                      "attr": "affiliation",
+                      "value": "friend"
+                    }
+                  },
+                  "author": "alice",
+                  "stamp": "vSTAMP3",
+                  "written": "2026-12-25T10:30:03.0000000Z"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "PublishSharedView with a taken name",
+          "description": "Another view has the name: nothing is stored. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [
+            {
+              "name": "view",
+              "value": {
+                "id": "s2",
+                "name": "FRIENDS",
+                "filter": {
+                  "v": 2,
+                  "id": "s2",
+                  "name": "FRIENDS",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "friend"
+                  }
+                }
+              }
+            },
+            {
+              "name": "baseStamp",
+              "value": ""
+            }
+          ],
+          "result": {
+            "name": "viewResult",
+            "value": {
+              "status": "name_taken",
+              "message": "Another view of the Shared library is named 'Friends'. Nothing was stored.",
+              "view": {
+                "id": "s1",
+                "name": "Friends",
+                "filter": {
+                  "v": 2,
+                  "id": "s1",
+                  "name": "Friends",
+                  "filter": {
+                    "op": "eq",
+                    "attr": "affiliation",
+                    "value": "friend"
+                  }
+                },
+                "author": "alice",
+                "stamp": "vSTAMP3",
+                "written": "2026-12-25T10:30:03.0000000Z"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "DeleteSharedView",
+      "description": "Delete a saved view of the Shared library (STP-1821), for every plan on this server, only while baseStamp is still the stored version's stamp. Needs no active scenario. Answers a SharedViewResult: done, stale with the version someone else wrote (nothing is deleted), gone when the library no longer holds it. A write that ran answers success true, refused or not: check status. This differs from PublishNaming, which answers success false for a stale base. success is false only when the call failed or could not be read (a blank id or baseStamp). Engines before STP-1821 answer No handler (success=false).",
+      "x-stpSafety": "destructive",
+      "x-stpEmits": [
+        {
+          "event": "SharedViewChanged",
+          "when": "if",
+          "condition": "the answer is done; it goes to every client of the server, whatever its session",
+          "to": "session"
+        },
+        {
+          "event": "StpMessage",
+          "when": "if",
+          "condition": "the call fails (success false); a refusal by status sends none",
+          "to": "caller"
+        }
+      ],
+      "params": [
+        {
+          "name": "id",
+          "description": "The view's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "baseStamp",
+          "description": "The stamp of the version the change was made from (SavedView stamp). Required: a blank one fails the call.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "viewResult",
+        "schema": {
+          "$ref": "#/components/schemas/SharedViewResult"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "blank or missing baseStamp",
+          "outcome": "refused",
+          "message": "DeleteSharedView: missing 'baseStamp' - send the stamp of the version the change was made from",
+          "note": "success false"
+        }
+      ],
+      "examples": [
+        {
+          "name": "DeleteSharedView",
+          "description": "A view deleted at its stored stamp, and what another client hears. Recorded from the engine's own code; stamps and times replaced.",
+          "params": [
+            {
+              "name": "id",
+              "value": "s1"
+            },
+            {
+              "name": "baseStamp",
+              "value": "vSTAMP3"
+            }
+          ],
+          "result": {
+            "name": "viewResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "view": null
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "SharedViewChanged",
+              "params": {
+                "action": "deleted",
+                "id": "s1",
+                "view": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "SearchSymbol",
       "description": "Find the symbols whose names or spoken phrases match a typed text (STP-1373), best first: what a symbol editor's search box or a type-and-sketch flow lists. Answered by the SDK itself from the symbol index it loads (sketch-thru-plan-symbol-index.schema.json; the index ships with STP, by default in its installation directory) - the engine never receives it, so it works offline and costs no round trip. Ranking, the same in every SDK, reproduces STP's own symbol search: the text's words (case ignored, stop words dropped) must all match a symbol's phrases, tried in passes - exactly, as prefixes, by stem (Snowball English), by stem prefix, then within edits - and the first pass that finds anything answers; a text whose words find nothing together is searched word by word and the results merged. Within a pass, results are ordered by a tf-idf relevance score over the phrases (the classic Lucene similarity STP's search uses), equal scores by key - except that an entry whose phrase is exactly the text (case and spacing ignored) ranks first. Each result names the gesture that places the symbol (a point, or a tactical graphic's line, area, arrow ...) and its default affiliation (hostile for the symbols users place as enemy by default); `speech` is the phrase that matched. No match, or a text of only stop words or spaces, answers []. Read-only.",
       "x-layer": "client",
@@ -11561,6 +12325,221 @@
           "target",
           "effects"
         ]
+      },
+      "FilterFileEntry": {
+        "type": "object",
+        "description": "A saved view as one entry of an STP filter file, the same in My library, in a plan, in the Shared library and in an export. Its filter and parts follow the filter file format of the SDKs (StpFilterFile): build and read them there. A reader skips an entry whose v is newer than it knows.",
+        "properties": {
+          "v": {
+            "type": "integer",
+            "description": "The entry's format version."
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "What the view is for."
+          },
+          "filter": {
+            "type": "object",
+            "description": "The filter expression. An entry has a filter, parts or both.",
+            "additionalProperties": true
+          },
+          "parts": {
+            "type": "array",
+            "description": "The parts chosen in the Filter pane.",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      },
+      "SavedViewInput": {
+        "type": "object",
+        "description": "A saved view as a client sends it. A SavedView can be sent back as it was read: its author, stamp and written are ignored.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The view's stable id, chosen by its creator. Wins over the entry's own."
+          },
+          "name": {
+            "type": "string",
+            "description": "The view's name. Wins over the entry's own, so a rename changes only this."
+          },
+          "filter": {
+            "$ref": "#/components/schemas/FilterFileEntry"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "filter"
+        ]
+      },
+      "SavedView": {
+        "type": "object",
+        "description": "A saved view of This plan or of the Shared library, as STP holds it.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The stable id; a rename keeps it."
+          },
+          "name": {
+            "type": "string",
+            "description": "The view's name; it wins over the entry's own."
+          },
+          "filter": {
+            "description": "The view; null when the stored one is damaged.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FilterFileEntry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "author": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who wrote this version: the user the client registered with, else the client."
+          },
+          "stamp": {
+            "type": "string",
+            "description": "This version's stamp, changed by every write: the baseStamp of a later change or delete."
+          },
+          "written": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When this version was written (UTC, ISO 8601)."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "filter",
+          "author",
+          "stamp",
+          "written"
+        ]
+      },
+      "PlanViewResult": {
+        "type": "object",
+        "description": "What became of a write to This plan's saved views.",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "done",
+              "stale",
+              "gone",
+              "no_scenario"
+            ],
+            "description": "done; or refused with nothing stored: stale (someone wrote the view since it was read, or an add of an id the plan holds), gone (no longer in the plan), no_scenario (the session has no active scenario)."
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it was refused, to show the user; null when done."
+          },
+          "view": {
+            "description": "The view as STP holds it now; null when it holds none.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SavedView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "view"
+        ]
+      },
+      "SharedViewResult": {
+        "type": "object",
+        "description": "What became of a write to the Shared library.",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "done",
+              "stale",
+              "gone",
+              "name_taken",
+              "plan_only",
+              "invalid",
+              "unavailable"
+            ],
+            "description": "done; or refused with nothing stored: stale (someone wrote the view since it was read, or a blank baseStamp for an id the library holds), gone (no longer in the library), name_taken (another view has the name, ignoring case), plan_only (it picks tasks or hides symbols of one plan), invalid, unavailable (this server has no Shared library it can use)."
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it was refused, to show the user; null when done."
+          },
+          "view": {
+            "description": "The view as STP holds it now (for name_taken, the one that has the name); null when it holds none.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SavedView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "view"
+        ]
+      },
+      "SharedViewList": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "False when this server has no Shared library it can use."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it is not available; null when it is."
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedView"
+            },
+            "description": "The views, by name; empty when not available."
+          }
+        },
+        "required": [
+          "available",
+          "reason",
+          "views"
+        ]
       }
     }
   },
@@ -12669,6 +13648,149 @@
             "items": {
               "$ref": "#/components/schemas/NamingIssue"
             }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PlanViewAdded",
+      "description": "Emitted when a saved view is added to This plan (STP-1821), by any client of the session.",
+      "params": [
+        {
+          "name": "poid",
+          "description": "The view's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "view",
+          "description": "The view as stored.",
+          "schema": {
+            "$ref": "#/components/schemas/SavedView"
+          }
+        },
+        {
+          "name": "isUndo",
+          "description": "True if this event is the result of an undo operation.",
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "batchId",
+          "description": "The change set (STP-1265) the change arrived in; null outside one.",
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PlanViewModified",
+      "description": "Emitted when a saved view of This plan changes (STP-1821), a rename included, by any client of the session.",
+      "params": [
+        {
+          "name": "poid",
+          "description": "The view's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "view",
+          "description": "The view as stored.",
+          "schema": {
+            "$ref": "#/components/schemas/SavedView"
+          }
+        },
+        {
+          "name": "isUndo",
+          "description": "True if this event is the result of an undo operation.",
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "batchId",
+          "description": "The change set (STP-1265) the change arrived in; null outside one.",
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PlanViewDeleted",
+      "description": "Emitted when a saved view of This plan is deleted (STP-1821), by any client of the session. A new or loaded plan drops its views without it: read them again on NewScenario.",
+      "params": [
+        {
+          "name": "poid",
+          "description": "The view's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "isUndo",
+          "description": "True if this event is the result of an undo operation.",
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "batchId",
+          "description": "The change set (STP-1265) the change arrived in; null outside one.",
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SharedViewChanged",
+      "description": "Emitted when a view of the Shared library is added, modified or deleted (STP-1821), by any client of the server, whatever its session.",
+      "params": [
+        {
+          "name": "action",
+          "description": "What happened to the view.",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "added",
+              "modified",
+              "deleted"
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "description": "The view's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "view",
+          "description": "The view as stored; null for a delete.",
+          "schema": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SavedView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       ]

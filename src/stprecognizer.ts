@@ -5,6 +5,17 @@ import * as StpType from './stptypes';
 import { StpMessageLevel } from './stptypes';
 import { StpC2SIMProxy } from './stpc2simproxy';
 import StpC2SIMOptions from './stpc2simoptions';
+import type { StpSavedFilter } from './filters/stpfilterfile';
+import {
+  StpPlanViewStatus,
+  StpSharedViewList,
+  StpSharedViewStatus,
+  StpStoredView,
+  StpStoredViewWire,
+  StpViewResult,
+  storedView,
+  viewParam
+} from './filters/stpviews';
 
 /**
  * Commands and events to interact with STP
@@ -303,6 +314,20 @@ export class StpRecognizer{
       // STP-1260: a comment's edit or delete
       const pp = msg.params as StpType.StpTaskHistoryItem;
       this.onTaskEventModified(pp.poid, pp.entry, batchOf(msg.params));
+    } else if (msg.method === 'PlanViewAdded' && this.onPlanViewAdded) {
+      // STP-1821: a saved view of This plan
+      const pp = msg.params as { poid: string; view: StpStoredViewWire; isUndo: boolean };
+      this.onPlanViewAdded(pp.poid, StpStoredView.of(pp.view), pp.isUndo, batchOf(msg.params));
+    } else if (msg.method === 'PlanViewModified' && this.onPlanViewModified) {
+      const pp = msg.params as { poid: string; view: StpStoredViewWire; isUndo: boolean };
+      this.onPlanViewModified(pp.poid, StpStoredView.of(pp.view), pp.isUndo, batchOf(msg.params));
+    } else if (msg.method === 'PlanViewDeleted' && this.onPlanViewDeleted) {
+      const pp = msg.params as { poid: string; isUndo: boolean };
+      this.onPlanViewDeleted(pp.poid, pp.isUndo, batchOf(msg.params));
+    } else if (msg.method === 'SharedViewChanged' && this.onSharedViewChanged) {
+      // STP-1821: a view of the engine's Shared library
+      const pp = msg.params as { action: 'added' | 'modified' | 'deleted'; id: string; view: StpStoredViewWire | null };
+      this.onSharedViewChanged(pp.action, pp.id, storedView(pp.view));
     } else if (msg.method === 'NewScenario' && this.onNewScenario) {
       this.onNewScenario();
     } else if (msg.method === 'InkProcessed' && this.onInkProcessed) {
@@ -1073,6 +1098,91 @@ export class StpRecognizer{
   }
   //#endregion
 
+  //#region Saved views (STP-1821)
+  /**
+   * This plan's saved views, as STP holds them now. Follow changes with onPlanViewAdded, onPlanViewModified and
+   * onPlanViewDeleted; a new or loaded plan (onNewScenario) replaces them all without a delete for each.
+   * @param timeout - Optional timeout in seconds
+   */
+  async getPlanViews(timeout?: number): Promise<StpStoredView[]> {
+    const views: StpStoredViewWire[] = await this.requestStp('GetPlanViews', {}, timeout);
+    return views.map(StpStoredView.of);
+  }
+
+  /**
+   * Add a view to This plan, under its id. STP does not check that its name is free in the plan.
+   * @param view - The view
+   * @param timeout - Optional timeout in seconds
+   * @returns `done` with the stored view, or why it was refused (`stale`: the plan holds that id; `no_scenario`)
+   * @throws When the view cannot be saved, or the call failed
+   */
+  async addPlanView(view: StpSavedFilter, timeout?: number): Promise<StpViewResult<StpPlanViewStatus>> {
+    return this.writeView('AddPlanView', { view: viewParam(view) }, timeout);
+  }
+
+  /**
+   * Replace the view of This plan that has `view`'s id. A rename is an update with another name.
+   * @param view - The view as it is to be stored
+   * @param baseStamp - The stamp of the version the change was made from
+   * @param timeout - Optional timeout in seconds
+   * @returns `done` with the stored view; `stale` with the version someone else wrote; or `gone`
+   * @throws When the view cannot be saved, `baseStamp` is blank, or the call failed
+   */
+  async updatePlanView(view: StpSavedFilter, baseStamp: string, timeout?: number): Promise<StpViewResult<StpPlanViewStatus>> {
+    return this.writeView('UpdatePlanView', { view: viewParam(view), baseStamp }, timeout);
+  }
+
+  /**
+   * Delete a view of This plan.
+   * @param id - The view's id
+   * @param baseStamp - The stamp of the version that was read
+   * @param timeout - Optional timeout in seconds
+   * @returns `done`; `stale` with the version someone else wrote; or `gone`
+   * @throws When `id` or `baseStamp` is blank, or the call failed
+   */
+  async deletePlanView(id: string, baseStamp: string, timeout?: number): Promise<StpViewResult<StpPlanViewStatus>> {
+    return this.writeView('DeletePlanView', { id, baseStamp }, timeout);
+  }
+
+  /**
+   * The Shared library: the views every plan on this server sees. Follow changes with onSharedViewChanged.
+   * @param timeout - Optional timeout in seconds
+   */
+  async listSharedViews(timeout?: number): Promise<StpSharedViewList> {
+    const list = await this.requestStp('ListSharedViews', {}, timeout);
+    return { ...list, views: list.views.map(StpStoredView.of) };
+  }
+
+  /**
+   * Publish a view to the Shared library: a new one, or a change of the one that has its id.
+   * @param view - The view
+   * @param baseStamp - The stamp of the version the change was made from; leave it out for a view the library does not hold
+   * @param timeout - Optional timeout in seconds
+   * @returns `done` with the stored view, or why it was refused
+   * @throws When the view cannot be saved, or the call failed
+   */
+  async publishSharedView(view: StpSavedFilter, baseStamp = '', timeout?: number): Promise<StpViewResult<StpSharedViewStatus>> {
+    return this.writeView('PublishSharedView', { view: viewParam(view), baseStamp }, timeout);
+  }
+
+  /**
+   * Delete a view of the Shared library, for every plan on this server.
+   * @param id - The view's id
+   * @param baseStamp - The stamp of the version that was read
+   * @param timeout - Optional timeout in seconds
+   * @returns `done`, or why it was refused
+   * @throws When `id` or `baseStamp` is blank, or the call failed
+   */
+  async deleteSharedView(id: string, baseStamp: string, timeout?: number): Promise<StpViewResult<StpSharedViewStatus>> {
+    return this.writeView('DeleteSharedView', { id, baseStamp }, timeout);
+  }
+
+  private async writeView<Status extends string>(name: string, params: object, timeout?: number): Promise<StpViewResult<Status>> {
+    const answer = await this.requestStp(name, params, timeout);
+    return { ...answer, view: storedView(answer.view) };
+  }
+  //#endregion
+
   //#region Task commands
   /**
    * Request that a task be added by STP. The actual addition should only happen when STP responds with TaskAdded
@@ -1595,6 +1705,30 @@ export class StpRecognizer{
    * @param batchId - The change set the change arrived in; undefined outside one
    */
   onTaskEventModified: ((poid: string, entry: StpType.StpTaskHistoryEntry, batchId?: string) => void) | undefined;
+  //#endregion
+
+  //#region Handlers - Saved views (STP-1821)
+  /**
+   * A saved view was added to This plan, by any client of the session
+   * @param poid - The view's id
+   * @param view - The view as stored
+   * @param isUndo - True if this event is the result of an undo operation
+   * @param batchId - The change set the change arrived in; undefined outside one
+   */
+  onPlanViewAdded: ((poid: string, view: StpStoredView, isUndo: boolean, batchId?: string) => void) | undefined;
+  /**
+   * A saved view of This plan was changed, by any client of the session. Parameters as onPlanViewAdded
+   */
+  onPlanViewModified: ((poid: string, view: StpStoredView, isUndo: boolean, batchId?: string) => void) | undefined;
+  /**
+   * A saved view of This plan was deleted, by any client of the session
+   */
+  onPlanViewDeleted: ((poid: string, isUndo: boolean, batchId?: string) => void) | undefined;
+  /**
+   * A view of the Shared library was added, modified or deleted, by any client of the server, whatever its session
+   * @param view - The view as stored; null for a delete
+   */
+  onSharedViewChanged: ((action: 'added' | 'modified' | 'deleted', id: string, view: StpStoredView | null) => void) | undefined;
   //#endregion
 
   //#region Stp raised notifications

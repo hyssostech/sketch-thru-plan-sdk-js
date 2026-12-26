@@ -1,0 +1,518 @@
+{
+  "about": "Recorded from the bridge arms over the real Keeper and Shared library (STP Keeper.Tests ViewBridgeTests). Stamps and times are replaced.",
+  "planStatuses": [
+    "done",
+    "stale",
+    "gone",
+    "no_scenario"
+  ],
+  "sharedStatuses": [
+    "done",
+    "stale",
+    "gone",
+    "name_taken",
+    "plan_only",
+    "invalid",
+    "unavailable"
+  ],
+  "steps": [
+    {
+      "name": "add",
+      "request": {
+        "method": "AddPlanView",
+        "params": {
+          "view": {
+            "id": "v1",
+            "name": "Friends",
+            "filter": {
+              "v": 2,
+              "id": "v1",
+              "name": "Friends",
+              "description": "Ours",
+              "filter": {
+                "op": "eq",
+                "attr": "affiliation",
+                "value": "friend"
+              }
+            }
+          }
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "view": {
+          "id": "v1",
+          "name": "Friends",
+          "filter": {
+            "v": 2,
+            "id": "v1",
+            "name": "Friends",
+            "description": "Ours",
+            "filter": {
+              "op": "eq",
+              "attr": "affiliation",
+              "value": "friend"
+            }
+          },
+          "author": "alice",
+          "stamp": "vSTAMP1",
+          "written": "2026-12-25T10:30:01.0000000Z"
+        }
+      },
+      "peerHears": [
+        {
+          "method": "PlanViewAdded",
+          "params": {
+            "poid": "v1",
+            "view": {
+              "id": "v1",
+              "name": "Friends",
+              "filter": {
+                "v": 2,
+                "id": "v1",
+                "name": "Friends",
+                "description": "Ours",
+                "filter": {
+                  "op": "eq",
+                  "attr": "affiliation",
+                  "value": "friend"
+                }
+              },
+              "author": "alice",
+              "stamp": "vSTAMP1",
+              "written": "2026-12-25T10:30:01.0000000Z"
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "get",
+      "request": {
+        "method": "GetPlanViews",
+        "params": {}
+      },
+      "success": true,
+      "result": [
+        {
+          "id": "v1",
+          "name": "Friends",
+          "filter": {
+            "v": 2,
+            "id": "v1",
+            "name": "Friends",
+            "description": "Ours",
+            "filter": {
+              "op": "eq",
+              "attr": "affiliation",
+              "value": "friend"
+            }
+          },
+          "author": "alice",
+          "stamp": "vSTAMP1",
+          "written": "2026-12-25T10:30:01.0000000Z"
+        }
+      ],
+      "peerHears": []
+    },
+    {
+      "name": "update",
+      "request": {
+        "method": "UpdatePlanView",
+        "params": {
+          "view": {
+            "id": "v1",
+            "name": "Foes",
+            "filter": {
+              "v": 2,
+              "id": "v1",
+              "name": "Foes",
+              "filter": {
+                "op": "eq",
+                "attr": "affiliation",
+                "value": "hostile"
+              }
+            }
+          },
+          "baseStamp": "vSTAMP1"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "view": {
+          "id": "v1",
+          "name": "Foes",
+          "filter": {
+            "v": 2,
+            "id": "v1",
+            "name": "Foes",
+            "filter": {
+              "op": "eq",
+              "attr": "affiliation",
+              "value": "hostile"
+            }
+          },
+          "author": "bob",
+          "stamp": "vSTAMP2",
+          "written": "2026-12-25T10:30:02.0000000Z"
+        }
+      },
+      "peerHears": [
+        {
+          "method": "PlanViewModified",
+          "params": {
+            "poid": "v1",
+            "view": {
+              "id": "v1",
+              "name": "Foes",
+              "filter": {
+                "v": 2,
+                "id": "v1",
+                "name": "Foes",
+                "filter": {
+                  "op": "eq",
+                  "attr": "affiliation",
+                  "value": "hostile"
+                }
+              },
+              "author": "bob",
+              "stamp": "vSTAMP2",
+              "written": "2026-12-25T10:30:02.0000000Z"
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "update, stale",
+      "request": {
+        "method": "UpdatePlanView",
+        "params": {
+          "view": {
+            "id": "v1",
+            "name": "Mine",
+            "filter": {
+              "v": 2,
+              "id": "v1",
+              "name": "Mine",
+              "filter": {
+                "op": "eq",
+                "attr": "affiliation",
+                "value": "friend"
+              }
+            }
+          },
+          "baseStamp": "vSTAMP1"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "stale",
+        "message": "'Foes' was changed by bob at 2026-12-25 10:30 UTC since you read it. Nothing was stored.",
+        "view": {
+          "id": "v1",
+          "name": "Foes",
+          "filter": {
+            "v": 2,
+            "id": "v1",
+            "name": "Foes",
+            "filter": {
+              "op": "eq",
+              "attr": "affiliation",
+              "value": "hostile"
+            }
+          },
+          "author": "bob",
+          "stamp": "vSTAMP2",
+          "written": "2026-12-25T10:30:02.0000000Z"
+        }
+      },
+      "peerHears": []
+    },
+    {
+      "name": "update, blank stamp",
+      "request": {
+        "method": "UpdatePlanView",
+        "params": {
+          "view": {
+            "id": "v1",
+            "name": "Mine",
+            "filter": {
+              "v": 2,
+              "id": "v1",
+              "name": "Mine",
+              "filter": {
+                "op": "eq",
+                "attr": "affiliation",
+                "value": "friend"
+              }
+            }
+          },
+          "baseStamp": ""
+        }
+      },
+      "success": false,
+      "result": "UpdatePlanView: missing 'baseStamp' - send the stamp of the version the change was made from",
+      "peerHears": []
+    },
+    {
+      "name": "delete",
+      "request": {
+        "method": "DeletePlanView",
+        "params": {
+          "id": "v1",
+          "baseStamp": "vSTAMP2"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "view": null
+      },
+      "peerHears": [
+        {
+          "method": "PlanViewDeleted",
+          "params": {
+            "poid": "v1",
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete, gone",
+      "request": {
+        "method": "DeletePlanView",
+        "params": {
+          "id": "v1",
+          "baseStamp": "vSTAMP2"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "gone",
+        "message": "The view is no longer in this plan: someone deleted it. Nothing was stored.",
+        "view": null
+      },
+      "peerHears": []
+    },
+    {
+      "name": "publish",
+      "request": {
+        "method": "PublishSharedView",
+        "params": {
+          "view": {
+            "id": "s1",
+            "name": "Friends",
+            "filter": {
+              "v": 2,
+              "id": "s1",
+              "name": "Friends",
+              "filter": {
+                "op": "eq",
+                "attr": "affiliation",
+                "value": "friend"
+              }
+            }
+          },
+          "baseStamp": ""
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "view": {
+          "id": "s1",
+          "name": "Friends",
+          "filter": {
+            "v": 2,
+            "id": "s1",
+            "name": "Friends",
+            "filter": {
+              "op": "eq",
+              "attr": "affiliation",
+              "value": "friend"
+            }
+          },
+          "author": "alice",
+          "stamp": "vSTAMP3",
+          "written": "2026-12-25T10:30:03.0000000Z"
+        }
+      },
+      "peerHears": [
+        {
+          "method": "SharedViewChanged",
+          "params": {
+            "action": "added",
+            "id": "s1",
+            "view": {
+              "id": "s1",
+              "name": "Friends",
+              "filter": {
+                "v": 2,
+                "id": "s1",
+                "name": "Friends",
+                "filter": {
+                  "op": "eq",
+                  "attr": "affiliation",
+                  "value": "friend"
+                }
+              },
+              "author": "alice",
+              "stamp": "vSTAMP3",
+              "written": "2026-12-25T10:30:03.0000000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "publish, name taken",
+      "request": {
+        "method": "PublishSharedView",
+        "params": {
+          "view": {
+            "id": "s2",
+            "name": "FRIENDS",
+            "filter": {
+              "v": 2,
+              "id": "s2",
+              "name": "FRIENDS",
+              "filter": {
+                "op": "eq",
+                "attr": "affiliation",
+                "value": "friend"
+              }
+            }
+          },
+          "baseStamp": ""
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "name_taken",
+        "message": "Another view of the Shared library is named 'Friends'. Nothing was stored.",
+        "view": {
+          "id": "s1",
+          "name": "Friends",
+          "filter": {
+            "v": 2,
+            "id": "s1",
+            "name": "Friends",
+            "filter": {
+              "op": "eq",
+              "attr": "affiliation",
+              "value": "friend"
+            }
+          },
+          "author": "alice",
+          "stamp": "vSTAMP3",
+          "written": "2026-12-25T10:30:03.0000000Z"
+        }
+      },
+      "peerHears": []
+    },
+    {
+      "name": "publish, plan only",
+      "request": {
+        "method": "PublishSharedView",
+        "params": {
+          "view": {
+            "id": "p1",
+            "name": "Hides one",
+            "filter": {
+              "v": 2,
+              "id": "p1",
+              "name": "Hides one",
+              "parts": [
+                {
+                  "kind": "hidden",
+                  "ids": [
+                    "idS1"
+                  ]
+                }
+              ]
+            }
+          },
+          "baseStamp": ""
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "plan_only",
+        "message": "'Hides one' is this plan only (it picks tasks or hides symbols of one plan): the Shared library does not take it. Nothing was stored.",
+        "view": null
+      },
+      "peerHears": []
+    },
+    {
+      "name": "list",
+      "request": {
+        "method": "ListSharedViews",
+        "params": {}
+      },
+      "success": true,
+      "result": {
+        "available": true,
+        "reason": null,
+        "views": [
+          {
+            "id": "s1",
+            "name": "Friends",
+            "filter": {
+              "v": 2,
+              "id": "s1",
+              "name": "Friends",
+              "filter": {
+                "op": "eq",
+                "attr": "affiliation",
+                "value": "friend"
+              }
+            },
+            "author": "alice",
+            "stamp": "vSTAMP3",
+            "written": "2026-12-25T10:30:03.0000000Z"
+          }
+        ]
+      },
+      "peerHears": []
+    },
+    {
+      "name": "delete shared",
+      "request": {
+        "method": "DeleteSharedView",
+        "params": {
+          "id": "s1",
+          "baseStamp": "vSTAMP3"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "view": null
+      },
+      "peerHears": [
+        {
+          "method": "SharedViewChanged",
+          "params": {
+            "action": "deleted",
+            "id": "s1",
+            "view": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2216 @@
+{
+  "about": "Generated from the C# SDK by SDK/Tests/StpFilterJsContractTests.cs (STP-1821). Do not edit. A text that ends in ... is .NET's or Newtonsoft's: only the words before the dots are STP's.",
+  "newestEntryVersion": 4,
+  "filters": [
+    {
+      "name": "eq",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "eq, another case and spaces",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\" FRIEND \"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\" FRIEND \"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "eq, keys in another order and one unknown",
+      "json": "{\"value\":\"friend\",\"note\":1,\"attr\":\"affiliation\",\"op\":\"eq\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "eq, unknown value",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"frend\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"frend\"}",
+      "errors": [
+        "'frend' is not a affiliation value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, a letter that only looks like the name's",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"fr\\u0131end\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"fr\u0131end\"}",
+      "errors": [
+        "'fr\u0131end' is not a affiliation value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, a number for an enum",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":3}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"3\"}",
+      "errors": [
+        "'3' is not a affiliation value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, true for an enum",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":true}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"True\"}",
+      "errors": [
+        "'True' is not a affiliation value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, no value",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":null}",
+      "errors": [
+        "'eq' on affiliation has no values"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, blank value",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"  \"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"  \"}",
+      "errors": [
+        "'eq' on affiliation has no values"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, a value that is a list",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":[\"friend\"]}",
+      "refused": "a filter value is text, a number, {\"slot\":...} or {\"designator\":...}"
+    },
+    {
+      "name": "eq, unknown attribute",
+      "json": "{\"op\":\"eq\",\"attr\":\"colour\",\"value\":\"red\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"colour\",\"value\":\"red\"}",
+      "errors": [
+        "unknown attribute 'colour'"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, no attribute",
+      "json": "{\"op\":\"eq\",\"value\":\"red\"}",
+      "written": "{\"op\":\"eq\",\"attr\":null,\"value\":\"red\"}",
+      "errors": [
+        "unknown attribute ''"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, an attribute in another case",
+      "json": "{\"op\":\"eq\",\"attr\":\"Affiliation\",\"value\":\"friend\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"Affiliation\",\"value\":\"friend\"}",
+      "errors": [
+        "unknown attribute 'Affiliation'"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, a property of a symbol",
+      "json": "{\"op\":\"eq\",\"attr\":\"designator1\",\"value\":\"2-66 AR\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"designator1\",\"value\":\"2-66 AR\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "eq, the kind the editor offers",
+      "json": "{\"op\":\"eq\",\"attr\":\"symbol_set\",\"value\":\"air_missile\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"symbol_set\",\"value\":\"air_missile\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "eq, a slot",
+      "json": "{\"op\":\"eq\",\"attr\":\"creator_role\",\"value\":{\"slot\":\"my_role\"}}",
+      "written": "{\"op\":\"eq\",\"attr\":\"creator_role\",\"value\":{\"slot\":\"my_role\"}}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "eq, an unknown slot",
+      "json": "{\"op\":\"eq\",\"attr\":\"creator_role\",\"value\":{\"slot\":\"your_role\"}}",
+      "written": "{\"op\":\"eq\",\"attr\":\"creator_role\",\"value\":{\"slot\":\"your_role\"}}",
+      "errors": [
+        "unknown slot 'your_role'"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, a slot of another attribute",
+      "json": "{\"op\":\"eq\",\"attr\":\"echelon\",\"value\":{\"slot\":\"my_role\"}}",
+      "written": "{\"op\":\"eq\",\"attr\":\"echelon\",\"value\":{\"slot\":\"my_role\"}}",
+      "errors": [
+        "slot 'my_role' does not fill echelon"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, a designator",
+      "json": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":{\"designator\":\"2-66 AR\"}}",
+      "written": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":{\"designator\":\"2-66 AR\"}}",
+      "errors": [
+        "a designator names a unit; only 'subtree' takes one"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, a COA by poid",
+      "json": "{\"op\":\"eq\",\"attr\":\"coa\",\"value\":\" idC1 \"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"coa\",\"value\":\" idC1 \"}",
+      "errors": [],
+      "planIds": [
+        "COA idC1"
+      ]
+    },
+    {
+      "name": "eq, a property that holds plan ids",
+      "json": "{\"op\":\"eq\",\"attr\":\"poid\",\"value\":\"idS1\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"poid\",\"value\":\"idS1\"}",
+      "errors": [],
+      "planIds": [
+        "Identifier idS1"
+      ]
+    },
+    {
+      "name": "eq, a number",
+      "json": "{\"op\":\"eq\",\"attr\":\"confidence\",\"value\":0.5}",
+      "written": "{\"op\":\"eq\",\"attr\":\"confidence\",\"value\":0.5}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "eq, a number as text",
+      "json": "{\"op\":\"eq\",\"attr\":\"confidence\",\"value\":\" 0.50 \"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"confidence\",\"value\":0.50}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "eq, a number that is not one",
+      "json": "{\"op\":\"eq\",\"attr\":\"confidence\",\"value\":\"high\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"confidence\",\"value\":\"high\"}",
+      "errors": [
+        "'high' is not a confidence value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "eq, a needs-review view",
+      "json": "{\"op\":\"eq\",\"attr\":\"needs_review\",\"value\":\"yes\"}",
+      "written": "{\"op\":\"eq\",\"attr\":\"needs_review\",\"value\":\"yes\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "in",
+      "json": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[\"friend\",\"hostile\"]}",
+      "written": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[\"friend\",\"hostile\"]}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "in, no values",
+      "json": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[]}",
+      "written": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[]}",
+      "errors": [
+        "'in' on affiliation has no values"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "in, values that are not a list",
+      "json": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":\"friend\"}",
+      "written": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[]}",
+      "errors": [
+        "'in' on affiliation has no values"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "in, a blank among them",
+      "json": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[\"friend\",null,\"\"]}",
+      "written": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[\"friend\",null,\"\"]}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "in, two wrong",
+      "json": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[\"frend\",\"foe\"]}",
+      "written": "{\"op\":\"in\",\"attr\":\"affiliation\",\"values\":[\"frend\",\"foe\"]}",
+      "errors": [
+        "'frend' is not a affiliation value",
+        "'foe' is not a affiliation value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "in, a time as STP wrote it",
+      "json": "{\"op\":\"in\",\"attr\":\"time_from\",\"values\":[\"1030\",\"251030ZDEC26\"]}",
+      "written": "{\"op\":\"in\",\"attr\":\"time_from\",\"values\":[\"1030\",\"251030ZDEC26\"]}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "in, an ISO instant",
+      "json": "{\"op\":\"in\",\"attr\":\"time_from\",\"values\":[\"2026-12-25T10:30:00Z\"]}",
+      "isoText": true,
+      "written": "{\"op\":\"in\",\"attr\":\"time_from\",\"values\":[\"12/25/2026 10:30:00\"]}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, ISO instants",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\"2026-12-25T10:30:00Z\",\"max\":\"2026-12-25T10:30:00.5Z\"}",
+      "isoText": true,
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\"12/25/2026 10:30:00\",\"max\":\"12/25/2026 10:30:00\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, ISO instants, min above max",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\"2026-12-26T00:00:00Z\",\"max\":\"2026-12-25T00:00:00Z\"}",
+      "isoText": true,
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\"12/26/2026 00:00:00\",\"max\":\"12/25/2026 00:00:00\"}",
+      "errors": [
+        "'range' on time_from: min is above max"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, echelons",
+      "json": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":\"company\",\"max\":\"brigade\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":\"company\",\"max\":\"brigade\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, an alias of the same rank",
+      "json": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":\"battery\",\"max\":\"company\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":\"battery\",\"max\":\"company\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, min above max",
+      "json": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":\"brigade\",\"max\":\"company\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":\"brigade\",\"max\":\"company\"}",
+      "errors": [
+        "'range' on echelon: min is above max"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, open below",
+      "json": "{\"op\":\"range\",\"attr\":\"echelon\",\"max\":\"company\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"echelon\",\"max\":\"company\"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, no ends",
+      "json": "{\"op\":\"range\",\"attr\":\"echelon\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"echelon\"}",
+      "errors": [
+        "'range' on echelon has neither min nor max"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, a blank end",
+      "json": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":\"\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":\"\"}",
+      "errors": [
+        "'' is not a echelon value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, an attribute with no order",
+      "json": "{\"op\":\"range\",\"attr\":\"affiliation\",\"min\":\"friend\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"affiliation\",\"min\":\"friend\"}",
+      "errors": [
+        "'range' needs an ordered attribute; affiliation is not"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, unknown attribute",
+      "json": "{\"op\":\"range\",\"attr\":\"size\",\"min\":\"1\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"size\",\"min\":\"1\"}",
+      "errors": [
+        "unknown attribute 'size'"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, a slot",
+      "json": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":{\"slot\":\"echelon_minus_2\"},\"max\":{\"slot\":\"selected_unit_echelon\"}}",
+      "written": "{\"op\":\"range\",\"attr\":\"echelon\",\"min\":{\"slot\":\"echelon_minus_2\"},\"max\":{\"slot\":\"selected_unit_echelon\"}}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, numbers",
+      "json": "{\"op\":\"range\",\"attr\":\"confidence\",\"min\":0.25,\"max\":\"1e0\"}",
+      "written": "{\"op\":\"range\",\"attr\":\"confidence\",\"min\":0.25,\"max\":1.0}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, numbers, min above max",
+      "json": "{\"op\":\"range\",\"attr\":\"confidence\",\"min\":0.9,\"max\":0.5}",
+      "written": "{\"op\":\"range\",\"attr\":\"confidence\",\"min\":0.9,\"max\":0.5}",
+      "errors": [
+        "'range' on confidence: min is above max"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "subtree, a poid",
+      "json": "{\"op\":\"subtree\",\"poid\":\"idU1\"}",
+      "written": "{\"op\":\"subtree\",\"poid\":\"idU1\",\"includeRoot\":true}",
+      "errors": [],
+      "planIds": [
+        "unit idU1"
+      ]
+    },
+    {
+      "name": "subtree, a poid between spaces .NET trims",
+      "json": "{\"op\":\"subtree\",\"poid\":\"\\u0085 idU1\\u3000\"}",
+      "written": "{\"op\":\"subtree\",\"poid\":\"\\u0085 idU1\u3000\",\"includeRoot\":true}",
+      "errors": [],
+      "planIds": [
+        "unit idU1"
+      ]
+    },
+    {
+      "name": "subtree, a poid after a mark .NET does not trim",
+      "json": "{\"op\":\"subtree\",\"poid\":\"\\ufeffidU1\"}",
+      "written": "{\"op\":\"subtree\",\"poid\":\"\ufeffidU1\",\"includeRoot\":true}",
+      "errors": [],
+      "planIds": [
+        "unit \ufeffidU1"
+      ]
+    },
+    {
+      "name": "subtree, a slot, without the unit itself",
+      "json": "{\"op\":\"subtree\",\"unit\":{\"slot\":\"selected_unit\"},\"includeRoot\":false}",
+      "written": "{\"op\":\"subtree\",\"unit\":{\"slot\":\"selected_unit\"},\"includeRoot\":false}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "subtree, a designator",
+      "json": "{\"op\":\"subtree\",\"unit\":{\"designator\":\"2-66 AR\"}}",
+      "written": "{\"op\":\"subtree\",\"unit\":{\"designator\":\"2-66 AR\"},\"includeRoot\":true}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "subtree, a blank designator",
+      "json": "{\"op\":\"subtree\",\"unit\":{\"designator\":\" \"}}",
+      "written": "{\"op\":\"subtree\",\"unit\":{\"designator\":\" \"},\"includeRoot\":true}",
+      "errors": [
+        "'subtree' has a blank designator"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "subtree, a slot that is no unit",
+      "json": "{\"op\":\"subtree\",\"unit\":{\"slot\":\"my_role\"}}",
+      "written": "{\"op\":\"subtree\",\"unit\":{\"slot\":\"my_role\"},\"includeRoot\":true}",
+      "errors": [
+        "slot 'my_role' does not name a unit"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "subtree, an unknown slot",
+      "json": "{\"op\":\"subtree\",\"unit\":{\"slot\":\"some_unit\"}}",
+      "written": "{\"op\":\"subtree\",\"unit\":{\"slot\":\"some_unit\"},\"includeRoot\":true}",
+      "errors": [
+        "unknown slot 'some_unit'"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "subtree, nothing named",
+      "json": "{\"op\":\"subtree\"}",
+      "written": "{\"op\":\"subtree\",\"poid\":null,\"includeRoot\":true}",
+      "errors": [
+        "'subtree' has no poid"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "subtree, a poid and a unit",
+      "json": "{\"op\":\"subtree\",\"poid\":\"idU1\",\"unit\":{\"slot\":\"selected_unit\"}}",
+      "written": "{\"op\":\"subtree\",\"unit\":{\"slot\":\"selected_unit\"},\"includeRoot\":true}",
+      "errors": [
+        "'subtree' has both a poid and a unit"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "and, or, not",
+      "json": "{\"op\":\"and\",\"args\":[{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},{\"op\":\"or\",\"args\":[{\"op\":\"not\",\"arg\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"op\":\"subtree\",\"poid\":\"idU1\"}]}]}",
+      "written": "{\"op\":\"and\",\"args\":[{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},{\"op\":\"or\",\"args\":[{\"op\":\"not\",\"arg\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"op\":\"subtree\",\"poid\":\"idU1\",\"includeRoot\":true}]}]}",
+      "errors": [],
+      "planIds": [
+        "unit idU1"
+      ]
+    },
+    {
+      "name": "and, no arguments",
+      "json": "{\"op\":\"and\",\"args\":[]}",
+      "written": "{\"op\":\"and\",\"args\":[]}",
+      "errors": [
+        "'and' has no arguments"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "and, two problems below",
+      "json": "{\"op\":\"and\",\"args\":[{\"op\":\"eq\",\"attr\":\"colour\",\"value\":\"red\"},{\"op\":\"range\",\"attr\":\"echelon\"}]}",
+      "written": "{\"op\":\"and\",\"args\":[{\"op\":\"eq\",\"attr\":\"colour\",\"value\":\"red\"},{\"op\":\"range\",\"attr\":\"echelon\"}]}",
+      "errors": [
+        "unknown attribute 'colour'",
+        "'range' on echelon has neither min nor max"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "not, no argument",
+      "json": "{\"op\":\"not\"}",
+      "refused": "'not' has no argument"
+    },
+    {
+      "name": "not an object",
+      "json": "[\"eq\"]",
+      "refused": "a filter node is not a JSON object"
+    },
+    {
+      "name": "no op",
+      "json": "{\"attr\":\"affiliation\"}",
+      "refused": "a filter node has no op"
+    },
+    {
+      "name": "unknown op",
+      "json": "{\"op\":\"near\",\"attr\":\"affiliation\"}",
+      "refused": "unknown op 'near'"
+    },
+    {
+      "name": "empty text",
+      "json": " ",
+      "refused": "a filter is empty"
+    },
+    {
+      "name": "not JSON",
+      "json": "{\"op\":",
+      "refused": "a filter is not valid JSON: ..."
+    },
+    {
+      "name": "echelon_by_task",
+      "json": "{\"op\":\"in\",\"attr\":\"echelon_by_task\",\"values\":[\"none\",\"battalion\"]}",
+      "written": "{\"op\":\"in\",\"attr\":\"echelon_by_task\",\"values\":[\"none\",\"battalion\"]}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, a time end '2026-12-25'",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-12-25 \"}",
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-12-25 \"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, a time end '2026-12-25T10:30'",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-12-25T10:30 \"}",
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-12-25T10:30 \"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, a time end '2026-12-25 10:30:15'",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-12-25 10:30:15 \"}",
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-12-25 10:30:15 \"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, a time end '12/25/2026 10:30:15'",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 12/25/2026 10:30:15 \"}",
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 12/25/2026 10:30:15 \"}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "range, a time end '2026-02-30'",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-02-30 \"}",
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-02-30 \"}",
+      "errors": [
+        "' 2026-02-30 ' is not a time_from value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, a time end '2026-12-25T24:00'",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-12-25T24:00 \"}",
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 2026-12-25T24:00 \"}",
+      "errors": [
+        "' 2026-12-25T24:00 ' is not a time_from value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, a time end '1030'",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 1030 \"}",
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 1030 \"}",
+      "errors": [
+        "' 1030 ' is not a time_from value"
+      ],
+      "planIds": []
+    },
+    {
+      "name": "range, a time end '251030ZDEC26'",
+      "json": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 251030ZDEC26 \"}",
+      "written": "{\"op\":\"range\",\"attr\":\"time_from\",\"min\":\" 251030ZDEC26 \"}",
+      "errors": [
+        "' 251030ZDEC26 ' is not a time_from value"
+      ],
+      "planIds": []
+    }
+  ],
+  "files": [
+    {
+      "name": "a file of two",
+      "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"v\":2,\"id\":\"b2\",\"name\":\"Other\",\"description\":\"What it is for\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        },
+        {
+          "id": "b2",
+          "name": "Other",
+          "description": "What it is for",
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"b2\",\"name\":\"Other\",\"description\":\"What it is for\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "an empty file",
+      "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[]}",
+      "filters": [],
+      "skipped": []
+    },
+    {
+      "name": "one entry on its own",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "a version 1 entry does not read parts",
+      "text": "{\"v\":1,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "an unversioned entry gets an id from its name",
+      "text": "{\"name\":\"Friendly only\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [
+        {
+          "id": "3f7fdd298a2b619b4e3c9fe1e403779a",
+          "name": "Friendly only",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"3f7fdd298a2b619b4e3c9fe1e403779a\",\"name\":\"Friendly only\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "an unversioned entry, a name past ASCII",
+      "text": "{\"name\":\"\\u00c9quipe \\ud83d\\ude80 \\u6771\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [
+        {
+          "id": "97849984557a9c72257253409df49aa4",
+          "name": "\u00c9quipe \ud83d\ude80 \u6771",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"97849984557a9c72257253409df49aa4\",\"name\":\"\u00c9quipe \ud83d\ude80 \u6771\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "an unversioned entry, a long name",
+      "text": "{\"name\":\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [
+        {
+          "id": "273f16c0051bb9f837ffcfd6d168fa95",
+          "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"273f16c0051bb9f837ffcfd6d168fa95\",\"name\":\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "an unversioned entry with no name",
+      "text": "{\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": null,
+          "reason": "it has no id"
+        }
+      ]
+    },
+    {
+      "name": "a file of a newer version",
+      "text": "{\"format\":\"stp-filters\",\"v\":3,\"filters\":[]}",
+      "refused": "the file was written by a newer STP (filter format 3); update STP to read it"
+    },
+    {
+      "name": "a file whose version is text",
+      "text": "{\"format\":\"stp-filters\",\"v\":\"2\",\"filters\":[]}",
+      "refused": "the file was written by a newer STP (filter format 2); update STP to read it"
+    },
+    {
+      "name": "a file of no version",
+      "text": "{\"format\":\"stp-filters\",\"filters\":[{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "another format",
+      "text": "{\"format\":\"other\",\"v\":2,\"filters\":[]}",
+      "refused": "not a filter file"
+    },
+    {
+      "name": "filters that are not a list",
+      "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":{}}",
+      "refused": "not a filter file"
+    },
+    {
+      "name": "an object that is no filter",
+      "text": "{\"a\":1}",
+      "refused": "not a filter file"
+    },
+    {
+      "name": "a list",
+      "text": "[]",
+      "refused": "not a filter file"
+    },
+    {
+      "name": "blank",
+      "text": "  ",
+      "refused": "not a filter file"
+    },
+    {
+      "name": "not JSON",
+      "text": "{\"format\":",
+      "refused": "not a filter file: ..."
+    },
+    {
+      "name": "entries skipped, the rest read",
+      "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":99,\"id\":\"n1\",\"name\":\"Newer\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},7,{\"v\":\"2\",\"id\":\"x\",\"name\":\"Text version\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"v\":2,\"name\":\"No id\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"v\":2,\"id\":\"x2\",\"name\":\" \",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"v\":2,\"id\":\"x3\",\"name\":\"Nothing\"},{\"v\":2,\"id\":\"x4\",\"name\":\"No parts\",\"parts\":[]},{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"v\":2,\"id\":\"a1\",\"name\":\"Twice\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"v\":2,\"id\":\"x5\",\"name\":\"Unknown op\",\"filter\":{\"op\":\"near\"}},{\"v\":2,\"id\":\"x6\",\"name\":\"Unknown attribute\",\"filter\":{\"op\":\"eq\",\"attr\":\"colour\",\"value\":\"red\"}},{\"v\":2,\"id\":\"x7\",\"name\":\"A plan id\",\"filter\":{\"op\":\"subtree\",\"poid\":\"idU1\"}},{\"v\":2,\"id\":\"x8\",\"name\":\"Two plan ids\",\"filter\":{\"op\":\"and\",\"args\":[{\"op\":\"subtree\",\"poid\":\"idU1\"},{\"op\":\"eq\",\"attr\":\"coa\",\"value\":\"idC\"}]}},{\"v\":2,\"id\":\"last\",\"name\":\"Last\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        },
+        {
+          "id": "last",
+          "name": "Last",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"last\",\"name\":\"Last\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "Newer",
+          "reason": "it was written by a newer STP (filter format 99); update STP to read it"
+        },
+        {
+          "index": 1,
+          "name": null,
+          "reason": "it is not a filter"
+        },
+        {
+          "index": 2,
+          "name": "Text version",
+          "reason": "its format version is not a number"
+        },
+        {
+          "index": 3,
+          "name": "No id",
+          "reason": "it has no id"
+        },
+        {
+          "index": 4,
+          "name": null,
+          "reason": "it has no name"
+        },
+        {
+          "index": 5,
+          "name": "Nothing",
+          "reason": "it has no filter"
+        },
+        {
+          "index": 6,
+          "name": "No parts",
+          "reason": "it has no filter"
+        },
+        {
+          "index": 8,
+          "name": "Twice",
+          "reason": "the file holds its id twice"
+        },
+        {
+          "index": 9,
+          "name": "Unknown op",
+          "reason": "unknown op 'near'"
+        },
+        {
+          "index": 10,
+          "name": "Unknown attribute",
+          "reason": "unknown attribute 'colour'"
+        },
+        {
+          "index": 11,
+          "name": "A plan id",
+          "reason": "it names unit idU1 by an id that means something in one plan only; use a slot or a designator"
+        },
+        {
+          "index": 12,
+          "name": "Two plan ids",
+          "reason": "it names unit idU1, COA idC by an id that means something in one plan only; use a slot or a designator"
+        }
+      ]
+    },
+    {
+      "name": "a description that is blank",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"description\":\"  \",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "a numeric id and name",
+      "text": "{\"v\":2,\"id\":7,\"name\":12,\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [
+        {
+          "id": "7",
+          "name": "12",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"7\",\"name\":\"12\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "a name that is an ISO instant",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"2026-12-25T10:30:00Z\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "isoText": true,
+      "filters": [
+        {
+          "id": "a1",
+          "name": "12/25/2026 10:30:00",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"12/25/2026 10:30:00\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "a name of a space .NET knows",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"\\u0085\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": null,
+          "reason": "it has no name"
+        }
+      ]
+    },
+    {
+      "name": "a name of a mark .NET takes as text",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"\\ufeff\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "\ufeff",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"\ufeff\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "an echelon_by_task view beside another",
+      "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":2,\"id\":\"e1\",\"name\":\"By task\",\"filter\":{\"op\":\"eq\",\"attr\":\"echelon_by_task\",\"value\":\"none\"}},{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "filters": [
+        {
+          "id": "e1",
+          "name": "By task",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"echelon_by_task\",\"value\":\"none\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"e1\",\"name\":\"By task\",\"filter\":{\"op\":\"eq\",\"attr\":\"echelon_by_task\",\"value\":\"none\"}}"
+        },
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: column",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"taskOrg\",\"column\":\"aff\",\"header\":\"Affiliation\",\"values\":[\"b\",\"B\",\"a\",\"b\"],\"blanks\":true}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"column\",\"pane\":\"taskOrg\",\"column\":\"aff\",\"header\":\"Affiliation\",\"values\":[\"B\",\"a\",\"b\"],\"blanks\":true}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"taskOrg\",\"column\":\"aff\",\"header\":\"Affiliation\",\"values\":[\"B\",\"a\",\"b\"],\"blanks\":true}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: column, no header, with its condition",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"aff\",\"values\":[],\"condition\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"aff\",\"header\":\"aff\",\"values\":[],\"condition\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"aff\",\"header\":\"aff\",\"values\":[],\"condition\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: column, a condition that is wrong",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"taskPane\",\"column\":\"aff\",\"values\":[\"a\"],\"condition\":{\"op\":\"eq\",\"attr\":\"colour\",\"value\":\"red\"}}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "unknown attribute 'colour'"
+        }
+      ]
+    },
+    {
+      "name": "part: column, unknown pane",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"map\",\"column\":\"aff\",\"values\":[]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: 'map' is not a pane"
+        }
+      ]
+    },
+    {
+      "name": "part: column, no column",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"taskOrg\",\"values\":[]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a column part needs a column"
+        }
+      ]
+    },
+    {
+      "name": "part: column, no values",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"taskOrg\",\"column\":\"aff\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a column part has no values"
+        }
+      ]
+    },
+    {
+      "name": "part: slots",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: slots, as text",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":\"2\",\"to\":\"5\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: slots, backwards",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":5,\"to\":2}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: slots 5-2 are not a range"
+        }
+      ]
+    },
+    {
+      "name": "part: slots, no end",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":5}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: ..."
+        }
+      ]
+    },
+    {
+      "name": "part: slots, not a number",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":\"a\",\"to\":2}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: ..."
+        }
+      ]
+    },
+    {
+      "name": "part: chips",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: chips, no key",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"label\":\"Hostile\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a filter part needs a key"
+        }
+      ]
+    },
+    {
+      "name": "part: chips, no label",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\" \"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a filter part needs a label"
+        }
+      ]
+    },
+    {
+      "name": "part: unit",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"designator\":\" 2-66 AR \"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"designator\":\"2-66 AR\"}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"designator\":\"2-66 AR\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: unit, none",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a filter part needs a designator"
+        }
+      ]
+    },
+    {
+      "name": "part: units",
+      "text": "{\"v\":3,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"2-66 AR\",\"subordinates\":false},{\"designator\":\" 1-10 IN\"},{\"designator\":\"2-66 AR\"},{\"designator\":\"1-10 IN\",\"subordinates\":true}]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":true},{\"designator\":\"2-66 AR\",\"subordinates\":true},{\"designator\":\"2-66 AR\",\"subordinates\":false}]}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":3,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":true},{\"designator\":\"2-66 AR\",\"subordinates\":true},{\"designator\":\"2-66 AR\",\"subordinates\":false}]}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: units, one with its subordinates",
+      "text": "{\"v\":3,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"2-66 AR\",\"subordinates\":true}]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"designator\":\"2-66 AR\"}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"designator\":\"2-66 AR\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: units, a blank one",
+      "text": "{\"v\":3,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\" \"}]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a unit part holds a blank designator"
+        }
+      ]
+    },
+    {
+      "name": "part: units, none",
+      "text": "{\"v\":3,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a unit part needs at least one unit"
+        }
+      ]
+    },
+    {
+      "name": "part: units, not an object",
+      "text": "{\"v\":3,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[\"2-66 AR\"]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "an item of a unit part is not an object"
+        }
+      ]
+    },
+    {
+      "name": "part: preset",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"preset\",\"id\":\"p1\",\"label\":\"Friendly\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"preset\",\"id\":\"p1\",\"label\":\"Friendly\"}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"preset\",\"id\":\"p1\",\"label\":\"Friendly\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: preset, no id",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"preset\",\"label\":\"Friendly\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a filter part needs a id"
+        }
+      ]
+    },
+    {
+      "name": "part: tasks",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[{\"id\":\" t2 \",\"shown\":\" Seize \"},{\"id\":\"t1\"},{\"id\":\"t2\",\"shown\":\"Later\"},{\"id\":\"t1\",\"shown\":\"Hold\",\"more\":1}]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Hold\"},{\"id\":\"t2\",\"shown\":\"Seize\"}]}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Hold\"},{\"id\":\"t2\",\"shown\":\"Seize\"}]}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: tasks, no items",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a tasks part has no items"
+        }
+      ]
+    },
+    {
+      "name": "part: tasks, an empty list",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a part of ids needs at least one"
+        }
+      ]
+    },
+    {
+      "name": "part: tasks, a blank id",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[{\"shown\":\"Seize\"}]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a part of ids holds a blank id"
+        }
+      ]
+    },
+    {
+      "name": "part: tasks, not an object",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[\"t1\"]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "an item of a tasks part is not an object"
+        }
+      ]
+    },
+    {
+      "name": "part: hidden",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"hidden\",\"ids\":[\"s2\",\" s1\",\"s2\"]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"hidden\",\"ids\":[\"s1\",\"s2\"]}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"hidden\",\"ids\":[\"s1\",\"s2\"]}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: hidden, no ids",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"hidden\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a hidden part has no ids"
+        }
+      ]
+    },
+    {
+      "name": "part: hidden, an empty list",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"hidden\",\"ids\":[]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a part of ids needs at least one"
+        }
+      ]
+    },
+    {
+      "name": "part: condition",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: condition, a plan id",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"coa\",\"value\":\"idC\"}}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "it names COA idC by an id that means something in one plan only; use a slot or a designator"
+        }
+      ]
+    },
+    {
+      "name": "part: condition, no filter",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"condition\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a condition part has no filter"
+        }
+      ]
+    },
+    {
+      "name": "part: conditions is never a part",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"conditions\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'conditions' is not a kind of filter part"
+        }
+      ]
+    },
+    {
+      "name": "part: unknown kind",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"weather\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'weather' is not a kind of filter part"
+        }
+      ]
+    },
+    {
+      "name": "part: no kind",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'' is not a kind of filter part"
+        }
+      ]
+    },
+    {
+      "name": "part: not an object",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[3]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not an object"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: chips have no mode of their own",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\",\"mode\":\"dim\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a chips part has no mode of its own"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: chip families",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\",\"dim\":[\"Status\",\"Affiliation\",\" \",\"Status\"]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}",
+              "restDimmed": false,
+              "dimmedChips": [
+                "Affiliation",
+                "Status"
+              ]
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\",\"dim\":[\"Affiliation\",\"Status\"]}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: dim: chip families, none",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\",\"dim\":[]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k1\",\"label\":\"Hostile\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: dim: families on a part that is not chips",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"dim\":[\"Affiliation\"]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a slots part has no chip families"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: hide is not written, nor read",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"hide\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'hide' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: a mode that is null",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":null}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "part: dim: a mode in another case",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"Dim\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'Dim' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "dim example: a view that dims its Slots, and one that hides",
+      "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"parts\": [\n        {\n          \"kind\": \"slots\",\n          \"from\": 2,\n          \"to\": 5,\n          \"mode\": \"dim\"\n        }\n      ]\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
+      "filters": [
+        {
+          "id": "d",
+          "name": "Dimmed",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"d\",\"name\":\"Dimmed\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}"
+        },
+        {
+          "id": "h",
+          "name": "Hidden",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"h\",\"name\":\"Hidden\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: a view that dims its Chips, and one that hides",
+      "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"parts\": [\n        {\n          \"kind\": \"chips\",\n          \"key\": \"k\",\n          \"label\": \"Friendly\",\n          \"dim\": [\n            \"Affiliation\"\n          ]\n        }\n      ]\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
+      "filters": [
+        {
+          "id": "d",
+          "name": "Dimmed",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\"}",
+              "restDimmed": false,
+              "dimmedChips": [
+                "Affiliation"
+              ]
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"d\",\"name\":\"Dimmed\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":[\"Affiliation\"]}]}"
+        },
+        {
+          "id": "h",
+          "name": "Hidden",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"h\",\"name\":\"Hidden\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: a view that dims its conditions, and one that hides",
+      "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"description\": \"why\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      },\n      \"filterMode\": \"dim\"\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
+      "filters": [
+        {
+          "id": "d",
+          "name": "Dimmed",
+          "description": "why",
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": true,
+          "parts": [],
+          "written": "{\"v\":4,\"id\":\"d\",\"name\":\"Dimmed\",\"description\":\"why\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"dim\"}"
+        },
+        {
+          "id": "h",
+          "name": "Hidden",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"h\",\"name\":\"Hidden\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: a view that dims its Unit, and one that hides",
+      "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"parts\": [\n        {\n          \"kind\": \"unit\",\n          \"units\": [\n            {\n              \"designator\": \"1-10 IN\",\n              \"subordinates\": false\n            }\n          ],\n          \"mode\": \"dim\"\n        }\n      ]\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
+      "filters": [
+        {
+          "id": "d",
+          "name": "Dimmed",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}]}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"d\",\"name\":\"Dimmed\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}],\"mode\":\"dim\"}]}"
+        },
+        {
+          "id": "h",
+          "name": "Hidden",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"h\",\"name\":\"Hidden\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"Phase\",\"header\":\"Phase\",\"values\":[\"1\"],\"blanks\":true,\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"Phase\",\"header\":\"Phase\",\"values\":[\"1\"],\"blanks\":true,\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"Phase\",\"header\":\"Phase\",\"values\":[\"1\"],\"blanks\":true}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"column\",\"pane\":\"syncMatrix\",\"column\":\"Phase\",\"header\":\"Phase\",\"values\":[\"1\"],\"blanks\":true,\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"unit\",\"designator\":\"2-66 AR\",\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"designator\":\"2-66 AR\",\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"designator\":\"2-66 AR\"}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"designator\":\"2-66 AR\",\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}],\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}],\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}]}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"unit\",\"units\":[{\"designator\":\"1-10 IN\",\"subordinates\":false}],\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"preset\",\"id\":\"friendly\",\"label\":\"Friendly\",\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"preset\",\"id\":\"friendly\",\"label\":\"Friendly\",\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"preset\",\"id\":\"friendly\",\"label\":\"Friendly\"}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"preset\",\"id\":\"friendly\",\"label\":\"Friendly\",\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Seize OBJ GOLD\"}],\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Seize OBJ GOLD\"}],\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Seize OBJ GOLD\"}]}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\",\"shown\":\"Seize OBJ GOLD\"}],\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: {\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"mode\":\"dim\"}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim example: chip families that are \"Affiliation\"",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":\"Affiliation\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'Affiliation' is not a list of dimmed chip families"
+        }
+      ]
+    },
+    {
+      "name": "dim example: chip families that are true",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":true}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'True' is not a list of dimmed chip families"
+        }
+      ]
+    },
+    {
+      "name": "dim example: chip families that are null",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":null}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'' is not a list of dimmed chip families"
+        }
+      ]
+    },
+    {
+      "name": "dim example: chip families that are {}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"chips\",\"key\":\"k\",\"label\":\"Friendly\",\"dim\":{}}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'{}' is not a list of dimmed chip families"
+        }
+      ]
+    },
+    {
+      "name": "dim example: conditions with the mode \"blink\"",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"blink\"}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'blink' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "dim example: conditions with the mode {}",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":{}}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'{}' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "dim: the expression, and a part that hides",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"dim\",\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": true,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":0,\"to\":3}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"dim\",\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim: a mode of the expression that is null",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":null}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'' is not a mode of a filter part"
+        }
+      ]
+    },
+    {
+      "name": "dim: a mode with no expression",
+      "text": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filterMode\":\"dim\",\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":0,\"to\":3}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":0,\"to\":3}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim: in an entry of version 2",
+      "text": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "dim: one view skipped, the next read",
+      "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":4,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"},\"filterMode\":\"blink\"},{\"v\":2,\"id\":\"b2\",\"name\":\"Next\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "filters": [
+        {
+          "id": "b2",
+          "name": "Next",
+          "description": null,
+          "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+          "restDimmed": false,
+          "parts": [],
+          "written": "{\"v\":2,\"id\":\"b2\",\"name\":\"Next\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+        }
+      ],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "'blink' is not a mode of a filter part"
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "under another id and name",
+      "entry": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "id": "p1",
+      "viewName": "Renamed",
+      "view": {
+        "id": "p1",
+        "name": "Renamed",
+        "description": null,
+        "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+        "restDimmed": false,
+        "parts": [],
+        "written": "{\"v\":2,\"id\":\"p1\",\"name\":\"Renamed\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+      }
+    },
+    {
+      "name": "a blank name keeps the entry's own",
+      "entry": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "id": "p1",
+      "viewName": " ",
+      "view": {
+        "id": "p1",
+        "name": "View",
+        "description": null,
+        "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+        "restDimmed": false,
+        "parts": [],
+        "written": "{\"v\":2,\"id\":\"p1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}"
+      }
+    },
+    {
+      "name": "no id",
+      "entry": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "id": " ",
+      "viewName": "Renamed",
+      "view": null
+    },
+    {
+      "name": "no entry",
+      "entry": null,
+      "id": "p1",
+      "viewName": "Renamed",
+      "view": null
+    },
+    {
+      "name": "damaged",
+      "entry": "{",
+      "id": "p1",
+      "viewName": "Renamed",
+      "view": null
+    },
+    {
+      "name": "an entry skipped",
+      "entry": "{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"near\"}}",
+      "id": "p1",
+      "viewName": "Renamed",
+      "view": null
+    },
+    {
+      "name": "by a newer STP",
+      "entry": "{\"v\":99,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}",
+      "id": "p1",
+      "viewName": "Renamed",
+      "view": null
+    },
+    {
+      "name": "several",
+      "entry": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}},{\"v\":2,\"id\":\"b2\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}",
+      "id": "p1",
+      "viewName": "Renamed",
+      "view": null
+    }
+  ],
+  "writes": [
+    {
+      "name": "a view",
+      "id": "a1",
+      "viewName": "View",
+      "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+      "parts": [],
+      "written": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"filter\":{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}}]}"
+    },
+    {
+      "name": "no id",
+      "id": null,
+      "viewName": "View",
+      "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+      "parts": [],
+      "refused": "'View' cannot be saved: it has no id"
+    },
+    {
+      "name": "no name",
+      "id": "a1",
+      "viewName": " ",
+      "filter": "{\"op\":\"eq\",\"attr\":\"affiliation\",\"value\":\"friend\"}",
+      "parts": [],
+      "refused": "' ' cannot be saved: it has no name"
+    },
+    {
+      "name": "an invalid expression and an invalid part",
+      "id": "a1",
+      "viewName": "View",
+      "filter": "{\"op\":\"and\",\"args\":[]}",
+      "parts": [
+        "{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"colour\",\"value\":\"red\"}}"
+      ],
+      "refused": "'View' cannot be saved: 'and' has no arguments; unknown attribute 'colour'"
+    },
+    {
+      "name": "plan ids in the expression and a part",
+      "id": "a1",
+      "viewName": "View",
+      "filter": "{\"op\":\"subtree\",\"poid\":\"idU1\"}",
+      "parts": [
+        "{\"kind\":\"condition\",\"filter\":{\"op\":\"eq\",\"attr\":\"coa\",\"value\":\"idC\"}}"
+      ],
+      "refused": "'View' cannot be saved: it names unit idU1, COA idC by an id that means something in one plan only; use a slot or a designator"
+    },
+    {
+      "name": "picked tasks are saved",
+      "id": "a1",
+      "viewName": "View",
+      "filter": null,
+      "parts": [
+        "{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\"}]}"
+      ],
+      "written": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":2,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"tasks\",\"items\":[{\"id\":\"t1\"}]}]}]}"
+    }
+  ]
+}
