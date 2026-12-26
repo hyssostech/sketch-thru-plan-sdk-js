@@ -1,4 +1,20 @@
 # Sketch-Thru-Plan Change Log
+## Unreleased
+- OpenRPC contract 0.9.14 (STP-1823): `NamingLayerEffect` gains `plans_unknown` (global target:
+  the engine could not tell a plan's identity, so it gives no `sessions_reached` count). A refused
+  `PublishNaming` notice's plan-layer `plan_id` names the plan loaded now; a client ends its plan
+  edit only on a non-empty id that differs from its own. Naming descriptions talk about the loaded
+  plan, not the session (naming has two scopes, global and plan).
+- OpenRPC contract 0.9.13 (STP-1823): the PublishNaming refusal texts match the engine's reworded
+  ones (a loaded plan, not a session), `sessions_reached` counts distinct loaded plans (wire name
+  kept), and a GetNaming example carries `stored`, `plan_id` and `also_stored`.
+- OpenRPC contract: `NamingLayerStamp` gains two optional plan-layer fields, `publish_id` and
+  `also_stored_publishes` (STP-1823). An engine names each plan publish, so a client waiting for
+  the store matches its own publish by id, not by stamp, which another publish of the same names
+  shares. Both are absent from an older engine's notices; a client then matches by stamp as before
+- OpenRPC contract: `NamingLayerStamp` documents the plan-layer acknowledgement fields the engine
+  already sends, `stored`, `plan_id` and `also_stored` (STP-1823), all optional. The `layer`
+  description names the two naming scopes, global and plan.
 ## Version 0.6.17 - BREAKING: task enum values now match the wire
 - BREAKING: `TaskWhat`, `TaskHow`, `TaskWhy` and `TaskROE` values are now the engine's
   member names, which is what the engine sends: `"ambush"` -> `"AMBUSH"`,
