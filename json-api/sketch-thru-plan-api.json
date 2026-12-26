@@ -9577,7 +9577,7 @@
       "examples": [
         {
           "name": "GetNaming, a plan publish the store has not taken yet (illustrative)",
-          "description": "STP-1823: right after a plan publish, before the plan's store has taken it. stored is false until it has (the clients of that plan then get NamingChanged with stored true); plan_id names the loaded plan the layer belongs to; also_stored lists an earlier publish to the same plan that the store took after this one came in. Stamps and ids invented.",
+          "description": "STP-1823: right after a plan publish, before the plan's store has taken it. stored is false until it has (the clients of that plan then get NamingChanged with stored true); plan_id names the loaded plan the layer belongs to. Stamps and ids invented.",
           "params": [],
           "result": {
             "name": "notice",
@@ -9595,10 +9595,7 @@
                   "layer": "plan",
                   "stamp": "7c211433f0207159",
                   "stored": false,
-                  "plan_id": "0f3c9a52-6d1e-4b7a-9c2e-5a8d41f07b63",
-                  "also_stored": [
-                    "c4ca4238a0b92382"
-                  ]
+                  "plan_id": "0f3c9a52-6d1e-4b7a-9c2e-5a8d41f07b63"
                 }
               ],
               "word_lists": [],
@@ -9654,7 +9651,7 @@
     },
     {
       "name": "PublishNaming",
-      "description": "Publish a naming customization layer (STP-1706): target global (the server's layer, in force in every plan loaded on this engine), plan (the loaded plan, saved and replicated with its plan data). layer replaces the target layer whole. baseStamp is the target layer's stamp the edit started from (from GetNaming's or NamingChanged's layers; empty for a layer that did not exist): if someone published in between, nothing is stored and the answer is status stale_base with the current notice - reload, re-apply the edits and publish again. With checkOnly nothing is stored and effects say what would change (for global, how many distinct loaded plans it reaches): show that to the author before a global publish. Blocked items are left out and listed in the notice's issues; the rest applies. A plan publish needs a loaded plan (a scenario created or loaded): without one it is refused, checkOnly included, and nothing is stored; a global publish needs no scenario. Answers a NamingPublishResult; success is true for applied and check_only, false for stale_base and refused (the result still carries the status, message and notice). An applied publish that changes a loaded plan's effective convention sends NamingChanged to the clients of that plan - for global, to the clients of every loaded plan it reaches. Engines before STP-1706 answer No handler (success=false).",
+      "description": "Publish a naming customization layer (STP-1706): target global (the server's layer, in force in every plan loaded on this engine), plan (the loaded plan, saved and replicated with its plan data). layer replaces the target layer whole. baseStamp is the target layer's stamp the edit started from (from GetNaming's or NamingChanged's layers; empty for a layer that did not exist; for plan, optionally STAMP@PLAN_ID, see baseStamp): if someone published in between, nothing is stored and the answer is status stale_base with the current notice - reload, re-apply the edits and publish again. With checkOnly nothing is stored and effects say what would change (for global, how many distinct loaded plans it reaches): show that to the author before a global publish. Blocked items are left out and listed in the notice's issues; the rest applies. A plan publish needs a loaded plan (a scenario created or loaded): without one it is refused, checkOnly included, and nothing is stored; a global publish needs no scenario. Answers a NamingPublishResult; success is true for applied and check_only, false for stale_base and refused (the result still carries the status, message and notice). An applied publish that changes a loaded plan's effective convention sends NamingChanged to the clients of that plan - for global, to the clients of every loaded plan it reaches. Engines before STP-1706 answer No handler (success=false).",
       "x-stpSafety": "destructive",
       "x-stpEmits": [
         {
@@ -9684,7 +9681,7 @@
         },
         {
           "name": "baseStamp",
-          "description": "The stamp of the target layer the edit started from; empty (or absent) for a layer published for the first time.",
+          "description": "The stamp of the target layer the edit started from; empty (or absent) for a layer published for the first time. A plan publish may add the plan it was edited in, as STAMP@PLAN_ID (PLAN_ID is the scenario's poid, as plan_id gives it; STP-1823): the engine then refuses the publish into any other plan. Without the suffix the publish is not checked against the plan (as before naming P3). A malformed suffix is refused: an empty PLAN_ID, one with a space or a comma, a second @, or a suffix on a global stamp. Still a string.",
           "schema": {
             "type": "string"
           }
@@ -11890,14 +11887,7 @@
           },
           "plan_id": {
             "type": "string",
-            "description": "Plan layer only, optional (STP-1823): the identity of the plan the layer belongs to (its scenario's poid), empty when no plan is loaded. stored and also_stored are about that plan: two plans without names have the same stamp. Absent when the engine does not know it, from every other layer and from every stamp."
-          },
-          "also_stored": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Plan layer only, optional (STP-1823): the stamps of plan publishes to this plan that its store took after another publish had come in before the store answered - stored and superseded, not lost. Absent when there is none, and from every stamp."
+            "description": "Plan layer only, optional (STP-1823): the identity of the plan the layer belongs to (its scenario's poid), empty when no plan is loaded. stored is about that plan: two plans without names have the same stamp. Absent when the engine does not know it, from every other layer and from every stamp."
           },
           "publish_id": {
             "type": "string",
@@ -11908,7 +11898,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Plan layer only, optional (STP-1823): the ids (publish_id) of earlier publishes to this plan that the store has taken since, though another publish is the plan's layer now. A client waiting on an id treats its publish as stored when the id is here; the stamps in also_stored are not matched for such a client, since another publish of the same names has the same stamp."
+            "description": "Plan layer only, optional (STP-1823): the ids (publish_id) of earlier publishes to this plan that the store has taken since, though another publish is the plan's layer now. A client waiting on an id treats its publish as stored when the id is here; it does not match by stamp, since another publish of the same names has the same stamp."
           }
         },
         "required": [
