@@ -51,22 +51,22 @@
     "sketch-thru-plan-sdk": "^0.6.15 || ^0.7.0"
   },
   "devDependencies": {
-    "cpx2": "^9.0.3",
+    "cpx2": "^9.1.1",
     "sketch-thru-plan-sdk": "file:../../.."
   },
   "dependencies": {
-    "agent-base": "^9.0.0",
+    "agent-base": "^9.0.1",
     "asn1.js-rfc2560": "^5.0.1",
     "asn1.js-rfc5280": "^3.0.0",
     "async-disk-cache": "^2.1.0",
-    "bufferutil": "^4.1.0",
-    "https-proxy-agent": "^9.1.0",
+    "bufferutil": "^4.3.0",
+    "https-proxy-agent": "^9.1.1",
     "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
     "simple-lru-cache": "^0.0.2",
     "url-parse": "^1.5.10",
-    "utf-8-validate": "^6.0.6",
+    "utf-8-validate": "^6.2.0",
     "uuid": "^14.0.3",
-    "ws": "^8.22.0",
+    "ws": "^8.23.4",
     "xmlhttprequest-ts": "^1.0.1"
   }
 }
