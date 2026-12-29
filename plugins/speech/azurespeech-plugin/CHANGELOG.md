@@ -1,5 +1,9 @@
 # Sketch-Thru-Plan Microsoft Cognitive Services Speech Plugin Change Log
 
+## Version 0.3.6
+- Accepts `sketch-thru-plan-sdk` 0.7.0 beside 0.6.15 and later: the peer is now `^0.6.15 || ^0.7.0`. No source change
+- `microsoft-cognitiveservices-speech-sdk` `^1.48.0` -> `^1.53.0`, `uuid` `^14.0.2` -> `^14.0.3`, `ws` `^8.19.0` -> `^8.22.0`
+
 ## Version 0.3.5
 - `uuid` `^13.0.0` -> `^14.0.2`, `agent-base` `^7.1.4` -> `^9.0.0`,
   `https-proxy-agent` `^7.0.6` -> `^9.1.0`. All three are runtime dependencies,

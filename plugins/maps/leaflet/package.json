@@ -1,6 +1,6 @@
 {
   "name": "@hyssostech/leaflet-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "files": [
     "dist",
     "src",
@@ -35,7 +35,7 @@
     "publish:dry": "npm run build && npm pack"
   },
   "peerDependencies": {
-    "sketch-thru-plan-sdk": "^0.6.15"
+    "sketch-thru-plan-sdk": "^0.6.15 || ^0.7.0"
   },
   "devDependencies": {
     "sketch-thru-plan-sdk": "file:../../.."

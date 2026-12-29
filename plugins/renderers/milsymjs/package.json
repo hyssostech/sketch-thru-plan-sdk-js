@@ -1,6 +1,6 @@
 {
   "name": "@hyssostech/jmsrenderer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
   "scripts": {
@@ -20,7 +20,7 @@
     "bundle:umd:dev": "rollup build/jmsrenderer.js --file dist/jmsrenderer-bundle-dev.js --format umd --name JmsRenderer --plugin @rollup/plugin-node-resolve --plugin @rollup/plugin-commonjs"
   },
   "peerDependencies": {
-    "sketch-thru-plan-sdk": "^0.6.15"
+    "sketch-thru-plan-sdk": "^0.6.15 || ^0.7.0"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^16.0.3",

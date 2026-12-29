@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const text = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const json = (path: string) => JSON.parse(text(path));
@@ -29,5 +29,19 @@ describe('the version documents agree', () => {
   it('the lockfile carries the same version', () => {
     const lock = json('../package-lock.json');
     expect([lock.version, lock.packages[''].version]).toEqual([version, version]);
+  });
+
+  it('every plugin accepts this SDK version as its peer, so npm installs the two together', () => {
+    const [major, minor] = version.split('.');
+    const root = new URL('../plugins/', import.meta.url);
+    const manifests = readdirSync(root, { recursive: true, encoding: 'utf8' })
+      .map((p) => p.replace(/\\/g, '/'))
+      .filter((p) => /^[^/]+\/[^/]+\/package\.json$/.test(p));
+    expect(manifests).toHaveLength(8);
+    const refusing = manifests
+      .map((p) => json(`../plugins/${p}`))
+      .filter((p) => !p.peerDependencies['sketch-thru-plan-sdk'].split(' || ').includes(`^${major}.${minor}.0`))
+      .map((p) => p.name);
+    expect(refusing).toEqual([]);
   });
 });

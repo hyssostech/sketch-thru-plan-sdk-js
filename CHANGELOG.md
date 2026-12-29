@@ -2,6 +2,10 @@
 ## Version 0.7.0 - STP 5.12.1 surface; a clear refusal from an older STP
 - Works with STP 5.9.9 and later; the newest surface needs STP 5.12.1. Contract 0.9.14. The README has the table.
   0.6.17 was not published, so this version also carries its changes, the BREAKING one included
+- Upgrade the plugins together with the SDK: plugins published before this version accept only SDK 0.6.x, so npm
+  refuses them beside 0.7.0 (`ERESOLVE`). The first versions that accept 0.7.0 are arcgis 0.1.5, googlemaps 0.1.3,
+  leaflet 0.1.2, jmsrenderer 0.1.1, awsspeech 0.1.3, azurespeech 0.3.6 and voskspeech 0.1.2. They still accept
+  0.6.15 and later 0.6 versions (STP-2103)
 - Unit naming (STP 5.12.1, STP-2103), matching `HyssosTech.Sdk.STP` 0.7.0: `getNaming`, `publishNaming`,
   `onNamingChanged` and the naming types (`NamingNotice`, `NamingTarget`, `NamingPublishResult` and their parts). A
   publish answered `stale_base` or `refused` returns its result; any other refusal rejects

@@ -1,6 +1,6 @@
 {
   "name": "@hyssostech/azurespeech-plugin",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Microsoft Cognitive Services Speech plugin for Sketch-thru-Plan",
   "files": [
     "CHANGELOG.md",
@@ -48,7 +48,7 @@
   "author": "Hyssos Tech",
   "license": "MIT",
   "peerDependencies": {
-    "sketch-thru-plan-sdk": "^0.6.15"
+    "sketch-thru-plan-sdk": "^0.6.15 || ^0.7.0"
   },
   "devDependencies": {
     "cpx2": "^9.0.3",

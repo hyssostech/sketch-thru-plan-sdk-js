@@ -1,5 +1,9 @@
 # Sketch-Thru-Plan Amazon Transcribe Streaming Speech Plugin Change Log
 
+## Version 0.1.3
+- Accepts `sketch-thru-plan-sdk` 0.7.0 beside 0.6.15 and later: the peer is now `^0.6.15 || ^0.7.0`. No source change
+- `@aws-sdk/client-transcribe-streaming` moved from `^3.1130.0` to `^3.1156.0`
+
 ## Version 0.1.2
 - `@aws-sdk/client-transcribe-streaming` moved from `^3.998.0` to `^3.1130.0`
 - Declares a `files` array, so the built `dist/` cannot be dropped at pack time.

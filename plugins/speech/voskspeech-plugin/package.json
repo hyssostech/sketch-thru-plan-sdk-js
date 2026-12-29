@@ -1,6 +1,6 @@
 {
   "name": "@hyssostech/voskspeech-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Vosk offline speech recognition plugin for Sketch-thru-Plan. Runs entirely in-browser via WebAssembly using a domain-adapted Kaldi model.",
   "main": "dist/stpvoskspeech-bundle-min.js",
   "types": "dist/stpvoskspeech-bundle.d.ts",
@@ -37,7 +37,7 @@
   "author": "Hyssos Tech",
   "license": "MIT",
   "peerDependencies": {
-    "sketch-thru-plan-sdk": "^0.6.15"
+    "sketch-thru-plan-sdk": "^0.6.15 || ^0.7.0"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.3",
