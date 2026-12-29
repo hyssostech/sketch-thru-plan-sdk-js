@@ -1,5 +1,6 @@
 import { IStpConnector } from './interfaces/IStpConnector';
-import { StpRefusalError } from './stperrors';
+import { StpMethodNotServedError, StpRefusalError } from './stperrors';
+import { stpReleaseServing } from './stpreleases';
 import { SymbolSearch, symbolIndexUrlFor } from './symbolsearch';
 
 /**
@@ -12,8 +13,10 @@ export class StpWebSocketsConnector implements IStpConnector {
    * dispatch a method, so there is frequently no text to relay; say what is known rather than
    * rejecting with an empty value that tells the caller nothing.
    * @param result - the `result` field of the RequestResponse, often null
+   * @param method - the method that was refused, when known
+   * @returns A {@link StpMethodNotServedError} when STP does not serve `method`, else a {@link StpRefusalError}
    */
-  static refusalError(result: any): Error {
+  static refusalError(result: any, method?: string): Error {
     if (result instanceof Error) return result;
     let text = '';
     if (typeof result === 'string') text = result;
@@ -24,12 +27,29 @@ export class StpWebSocketsConnector implements IStpConnector {
       text = typeof result.message === 'string' ? result.message : JSON.stringify(result);
     }
     text = text.trim();
-    return new StpRefusalError(
-      text !== ''
-        ? text
-        : 'STP refused the request and gave no reason. The usual cause is a method this engine does not dispatch; check the engine log for "No handler for method".',
-      result
-    );
+    const release = method && stpReleaseServing(method);
+    if (text === '') {
+      const noReason =
+        'STP refused the request and gave no reason. The usual cause is a method this engine does not dispatch; check the engine log for "No handler for method".';
+      // Every STP serves Register, so a bare refusal of it means something else
+      if (!method || method === 'Register') return new StpRefusalError(noReason, result, method);
+      const first = release
+        ? `STP ${release} is the first release that serves it.`
+        : 'The first STP release that serves it is not documented.';
+      return new StpMethodNotServedError(`${noReason} The method is ${method}; ${first}`, result, method);
+    }
+    if (method && text.startsWith(`No handler for method '${method}'`)) {
+      const first = release
+        ? `STP ${release} is the first release that does.`
+        : 'The first STP release that does is not documented.';
+      return new StpMethodNotServedError(
+        `This STP does not serve ${method}. ${first} STP said: ${text}`,
+        result,
+        method,
+        text
+      );
+    }
+    return new StpRefusalError(text, result, method);
   }
 
   //#region Websocket used to communicate to STP
@@ -214,7 +234,7 @@ export class StpWebSocketsConnector implements IStpConnector {
               // `null` - no Error, no message, no stack - which is how the COA calls this SDK
               // sends but the engine never dispatches stayed invisible. Engines from 2026-09 put
               // the reason in the result; keep that text, and supply one when there is none.
-              tracker.responseFuture.reject(StpWebSocketsConnector.refusalError(params.result));
+              tracker.responseFuture.reject(StpWebSocketsConnector.refusalError(params.result, tracker.method));
             }
           }
         }
@@ -383,7 +403,8 @@ export class StpWebSocketsConnector implements IStpConnector {
       );
     }
     // Create object to track responses 
-    let tracker: Tracker = new Tracker();
+    const method = StpWebSocketsConnector.methodOf(message);
+    let tracker: Tracker = new Tracker(method);
 
     // Send the message and wait for response
     return this.promiseWithTimeout<any>(
@@ -412,8 +433,26 @@ export class StpWebSocketsConnector implements IStpConnector {
         tracker.responseFuture
           .then( (value: any) => resolve(value))
           .catch( (reason: any) => reject(reason));
-      })
+      }),
+      StpWebSocketsConnector.timeoutText(method)
     );
+  }
+
+  /** The method a JSON-RPC message calls, or undefined when it has none */
+  private static methodOf(message: string): string | undefined {
+    try {
+      const method = JSON.parse(message)?.method;
+      return typeof method === 'string' ? method : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  private static timeoutText(method: string | undefined): string {
+    if (!method) return 'Operation timed out';
+    const release = stpReleaseServing(method);
+    const first = release ? ` STP ${release} is the first release that serves it.` : '';
+    return `Operation timed out: STP did not answer ${method}.${first}`;
   }
   //#endregion
 
@@ -442,10 +481,12 @@ export class StpWebSocketsConnector implements IStpConnector {
    * Limits the amount of time a promise has to resolve/reject
    * @param timeout Timeout in seconds
    * @param promise Promise that will be aborted if timeout is exceeded
+   * @param timeoutText Message of the error a timeout rejects with
    */
   private promiseWithTimeout<T>(
     timeout: number,
-    promise: Promise<T>
+    promise: Promise<T>,
+    timeoutText: string = 'Operation timed out'
   ): Promise<T | any> {
     // Returns the promise that first resolves/rejects - that bounds the execution time to be that of the timeout,
     // as that would "win the race" and force a rejection error in case the other promise still did not produce results
@@ -454,7 +495,7 @@ export class StpWebSocketsConnector implements IStpConnector {
       new Promise((resolve, reject) => {
         let id = setTimeout(() => {
           clearTimeout(id);
-          reject(new Error('Operation timed out'));
+          reject(new Error(timeoutText));
         }, timeout * 1000);
       })
     ]);
@@ -481,8 +522,9 @@ class Tracker {
 
   /**
    * Adds a new response tracker
+   * @param method - The method the request calls, when known
    */
-  constructor() {
+  constructor(readonly method?: string) {
     this.cookie = Tracker.lastCookie++;
     this.responseFuture = new Future<any>();
     Tracker.trackedResponses.push(this);

@@ -13,6 +13,17 @@ Plans designed in STP are executable with little additional user intervention ot
 * Sketch-thru-Plan (STP) Engine (v5.9.9+) running on an accessible Windows server or locally (for development)
 * Most samples will require a PC or Mac with a working microphone, mouse or stylus
 
+### Which STP releases a version works with
+
+| SDK version | Contract version | Newest STP surface | STP floor |
+|---|---|---|---|
+| 0.7.0 | 0.9.14 | 5.12.1 | 5.9.9 |
+| 0.6.16 | 0.4.0 | before 5.12 | 5.9.9 |
+
+A version works with every STP release from its floor up, but an older STP does not serve the methods and events that
+are newer than it. An app that stays on an older SDK version is not affected by a newer one. See
+[Calling an older STP](#calling-an-older-stp).
+
 ## Accessing the SDK functionality
 
 You can get the SDK from npm:
@@ -108,6 +119,61 @@ const results = symbols.search('lantern');   // best first: key, codes, name, sp
 
 `SymbolSearch.fromIndex(json)` takes an index the app already has. Without a readable index both throw
 `SymbolIndexUnavailableError` ("symbol index not available: ..."), never an empty answer.
+
+### Unit naming
+
+STP 5.12.1 and later. `getNaming()` reads the naming convention in force: its full difference from the shipped
+baseline, and the stamp of each layer in it. `publishNaming(target, layer, baseStamp, checkOnly)` replaces the
+`global` or `plan` layer whole, or removes it when `layer` is null. `onNamingChanged` gives the whole convention again
+after each change:
+
+```javascript
+stpsdk.onNamingChanged = (notice) => showNames(notice);
+await stpsdk.connect('MyApp', 10);
+
+const naming = await stpsdk.getNaming();
+const base = naming.layers.find((l) => l.layer === 'global')?.stamp; // undefined when the server has no layer yet
+const layer = { word_lists: [{ name: 'MISCELLANEOUSDESIGNATORS', mode: 'extend', entries: ['COBALT'] }] };
+
+const check = await stpsdk.publishNaming('global', layer, base, true); // stores nothing: check.effects says what would change
+if (check.status === 'check_only') await stpsdk.publishNaming('global', layer, base);
+```
+
+A publish that STP answers with `stale_base` (someone published since `base`) or `refused` stores nothing and returns
+its result: read `status`.
+
+### Saved views and filters
+
+STP 5.12.1 and later serve plan views (`getPlanViews`, `addPlanView`, `updatePlanView`, `deletePlanView`) and shared
+views (`listSharedViews`, `publishSharedView`, `deleteSharedView`). `StpFilter`, `StpSavedFilter` and `StpFilterFile`
+read, check and write the filters in them and need no engine. When a newer STP wrote a filter this version cannot
+read, `StpFilterFile` skips that filter and gives the reason in `skipped`.
+
+### Calling an older STP
+
+A method that the connected STP does not serve rejects with `StpMethodNotServedError`:
+
+```javascript
+try {
+  await stpsdk.getNaming();
+} catch (e) {
+  if (e instanceof StpSDK.StpMethodNotServedError) {
+    // "This STP does not serve GetNaming. STP 5.12.1 is the first release that does. ..."
+    console.warn(e.method, e.firstRelease, e.engineReason);
+  } else throw e;
+}
+```
+
+* When STP refuses without a reason, the error has the same type, and its message gives this as the likely cause.
+* Any other refusal is a `StpRefusalError` with STP's own text. `StpMethodNotServedError` extends it.
+* A request STP never answers times out, and the message names the method.
+* An event is not refused: an older STP just never sends it. Before relying on `onNamingChanged`, call `getNaming`; before
+  the plan view events, `getPlanViews`; before `onSharedViewChanged`, `listSharedViews`.
+* A method that sends without waiting for an answer cannot report that an older STP ignored it.
+
+`stpReleaseServing('NamingChanged')` returns the first STP release that serves a method or event, or `undefined` when no
+public release note says. The full table is
+[sketch-thru-plan-releases.json](json-api/sketch-thru-plan-releases.json).
 
 ## Plugins and reusable components
 

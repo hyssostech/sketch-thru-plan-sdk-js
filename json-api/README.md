@@ -304,6 +304,14 @@ phrases, placing gesture and default affiliation.
   and the reference ranking - STP's own Presenter search - is held to them in the STP
   repository.
 
+## STP releases
+
+[sketch-thru-plan-releases.json](sketch-thru-plan-releases.json) names the first STP release that serves each method,
+event and SDK surface, with the public release notes it was read from (`source`). The contract itself does not carry
+this. Names under `UNKNOWN` are older than those notes: no public note says which release first served them. It names
+the contract version it was checked against (`contract`), and `test/contract.releases.vitest.ts` checks that it lists
+every method and event of the contract once. The SDKs use it to say which release a refused method needs.
+
 ## Call validations
 
 [sketch-thru-plan-validations.json](sketch-thru-plan-validations.json) is a data-driven rule set

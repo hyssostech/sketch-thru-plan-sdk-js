@@ -1,5 +1,21 @@
 # Sketch-Thru-Plan Change Log
-## Unreleased
+## Version 0.7.0 - STP 5.12.1 surface; a clear refusal from an older STP
+- Works with STP 5.9.9 and later; the newest surface needs STP 5.12.1. Contract 0.9.14. The README has the table.
+  0.6.17 was not published, so this version also carries its changes, the BREAKING one included
+- Unit naming (STP 5.12.1, STP-2103), matching `HyssosTech.Sdk.STP` 0.7.0: `getNaming`, `publishNaming`,
+  `onNamingChanged` and the naming types (`NamingNotice`, `NamingTarget`, `NamingPublishResult` and their parts). A
+  publish answered `stale_base` or `refused` returns its result; any other refusal rejects
+- Saved views (STP 5.12.1, STP-1821): `getPlanViews`, `addPlanView`, `updatePlanView`, `deletePlanView`,
+  `listSharedViews`, `publishSharedView`, `deleteSharedView`, and the plan and shared view events
+- Filters (STP-1821): `StpFilter`, `StpFilterPart`, `StpSavedFilter`, `StpFilterFile` and `StpStoredView` read, check
+  and write STP's filters in the client
+- Calling an older STP (STP-2103): a method the connected STP does not serve now rejects with
+  `StpMethodNotServedError`, which names the method and the first STP release that serves it. Other refusals are a
+  `StpRefusalError`, with STP's text unchanged. Both extend `Error`, so existing handlers still work
+- A request STP never answers now says which method: "Operation timed out: STP did not answer GetNaming. ..." The
+  message still starts with "Operation timed out", but code that compared the whole text must change
+- `stpReleaseServing(name)` gives the first STP release that serves a method or event, from the new
+  `json-api/sketch-thru-plan-releases.json`. It is `undefined` where no public release note says
 - OpenRPC contract (STP-1823, Q782): `NamingLayerStamp.also_stored`, the stamp list, is gone; the
   engine sends `publish_id` and `also_stored_publishes` instead. A plan `PublishNaming` `baseStamp`
   may carry the plan as `STAMP@PLAN_ID`: the engine then refuses a publish into any other plan.

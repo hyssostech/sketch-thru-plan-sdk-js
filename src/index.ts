@@ -4,6 +4,7 @@ export * from './stptypes';
 export * from './stpc2simoptions';
 export * from './stpnaming';
 export * from './stperrors';
+export * from './stpreleases';
 export * from './filters/index';
 export * from './symbolsearch';
 export * from './porter2stemmer';
