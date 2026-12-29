@@ -1,4 +1,5 @@
 import { IStpConnector } from './interfaces/IStpConnector';
+import { StpRefusalError } from './stperrors';
 import { SymbolSearch, symbolIndexUrlFor } from './symbolsearch';
 
 /**
@@ -23,10 +24,11 @@ export class StpWebSocketsConnector implements IStpConnector {
       text = typeof result.message === 'string' ? result.message : JSON.stringify(result);
     }
     text = text.trim();
-    return new Error(
+    return new StpRefusalError(
       text !== ''
         ? text
-        : 'STP refused the request and gave no reason. The usual cause is a method this engine does not dispatch; check the engine log for "No handler for method".'
+        : 'STP refused the request and gave no reason. The usual cause is a method this engine does not dispatch; check the engine log for "No handler for method".',
+      result
     );
   }
 

@@ -1,0 +1,519 @@
+{
+  "about": "Recorded from the bridge's request handler over a real SDK client and the engine's own naming handlers (STP Keeper.Tests NamingAnswersRecordingTests). The engine's shipped MISCELLANEOUSDESIGNATORS list was emptied for the recording. Stamps and publish ids are replaced; sessions and plan ids are synthetic. \"get, plan publish pending\" follows a plan publish (CAT) its store had not taken. In \"publish plan\" the store took the write after the answer, and peerHears holds both notices.",
+  "steps": [
+    {
+      "name": "get",
+      "request": {
+        "method": "GetNaming",
+        "params": {}
+      },
+      "success": true,
+      "result": {
+        "schema": 1,
+        "scope": "sample-session-1",
+        "stamp": "vSTAMP1",
+        "baseline_stamp": "vSTAMP2",
+        "layers": [
+          {
+            "layer": "global",
+            "stamp": "vSTAMP3"
+          },
+          {
+            "layer": "plan",
+            "stamp": "vSTAMP3",
+            "stored": true,
+            "plan_id": "sample-plan-1"
+          },
+          {
+            "layer": "session",
+            "stamp": "vSTAMP3"
+          }
+        ],
+        "word_lists": [],
+        "naming_rows": [],
+        "registrations": [],
+        "issues": []
+      },
+      "peerHears": []
+    },
+    {
+      "name": "get, plan publish pending",
+      "request": {
+        "method": "GetNaming",
+        "params": {}
+      },
+      "success": true,
+      "result": {
+        "schema": 1,
+        "scope": "sample-session-2",
+        "stamp": "vSTAMP4",
+        "baseline_stamp": "vSTAMP2",
+        "layers": [
+          {
+            "layer": "global",
+            "stamp": "vSTAMP3"
+          },
+          {
+            "layer": "plan",
+            "stamp": "vSTAMP5",
+            "stored": false,
+            "plan_id": "sample-plan-2",
+            "publish_id": "vPUBLISH1"
+          },
+          {
+            "layer": "session",
+            "stamp": "vSTAMP3"
+          }
+        ],
+        "word_lists": [
+          {
+            "name": "MISCELLANEOUSDESIGNATORS",
+            "is_new": false,
+            "entries": [
+              "CAT"
+            ],
+            "added": [
+              "CAT"
+            ],
+            "removed": []
+          }
+        ],
+        "naming_rows": [],
+        "registrations": [],
+        "issues": []
+      },
+      "peerHears": []
+    },
+    {
+      "name": "publish plan",
+      "request": {
+        "method": "PublishNaming",
+        "params": {
+          "target": "plan",
+          "baseStamp": "",
+          "checkOnly": false,
+          "layer": {
+            "word_lists": [
+              {
+                "name": "MISCELLANEOUSDESIGNATORS",
+                "mode": "extend",
+                "entries": [
+                  "CAT"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "success": true,
+      "result": {
+        "schema": 1,
+        "status": "applied",
+        "target": "plan",
+        "notice": {
+          "schema": 1,
+          "scope": "sample-session-1",
+          "stamp": "vSTAMP4",
+          "baseline_stamp": "vSTAMP2",
+          "layers": [
+            {
+              "layer": "global",
+              "stamp": "vSTAMP3"
+            },
+            {
+              "layer": "plan",
+              "stamp": "vSTAMP5",
+              "stored": false,
+              "plan_id": "sample-plan-1",
+              "publish_id": "vPUBLISH2"
+            },
+            {
+              "layer": "session",
+              "stamp": "vSTAMP3"
+            }
+          ],
+          "word_lists": [
+            {
+              "name": "MISCELLANEOUSDESIGNATORS",
+              "is_new": false,
+              "entries": [
+                "CAT"
+              ],
+              "added": [
+                "CAT"
+              ],
+              "removed": []
+            }
+          ],
+          "naming_rows": [],
+          "registrations": [],
+          "issues": []
+        },
+        "effects": [
+          {
+            "layer": "plan",
+            "current_stamp": "vSTAMP3",
+            "new_stamp": "vSTAMP5",
+            "effective_stamp": "vSTAMP4",
+            "lists_added": [],
+            "lists_changed": [
+              "MISCELLANEOUSDESIGNATORS"
+            ],
+            "lists_removed": [],
+            "rows_changed": [],
+            "words_added": [
+              "MISCELLANEOUSDESIGNATORS: CAT"
+            ],
+            "words_removed": []
+          }
+        ]
+      },
+      "peerHears": [
+        {
+          "method": "NamingChanged",
+          "params": {
+            "schema": 1,
+            "scope": "sample-session-1",
+            "stamp": "vSTAMP4",
+            "baseline_stamp": "vSTAMP2",
+            "layers": [
+              {
+                "layer": "global",
+                "stamp": "vSTAMP3"
+              },
+              {
+                "layer": "plan",
+                "stamp": "vSTAMP5",
+                "stored": false,
+                "plan_id": "sample-plan-1",
+                "publish_id": "vPUBLISH2"
+              },
+              {
+                "layer": "session",
+                "stamp": "vSTAMP3"
+              }
+            ],
+            "word_lists": [
+              {
+                "name": "MISCELLANEOUSDESIGNATORS",
+                "is_new": false,
+                "entries": [
+                  "CAT"
+                ],
+                "added": [
+                  "CAT"
+                ],
+                "removed": []
+              }
+            ],
+            "naming_rows": [],
+            "registrations": [],
+            "issues": []
+          }
+        },
+        {
+          "method": "NamingChanged",
+          "params": {
+            "schema": 1,
+            "scope": "sample-session-1",
+            "stamp": "vSTAMP4",
+            "baseline_stamp": "vSTAMP2",
+            "layers": [
+              {
+                "layer": "global",
+                "stamp": "vSTAMP3"
+              },
+              {
+                "layer": "plan",
+                "stamp": "vSTAMP5",
+                "stored": true,
+                "plan_id": "sample-plan-1",
+                "publish_id": "vPUBLISH2"
+              },
+              {
+                "layer": "session",
+                "stamp": "vSTAMP3"
+              }
+            ],
+            "word_lists": [
+              {
+                "name": "MISCELLANEOUSDESIGNATORS",
+                "is_new": false,
+                "entries": [
+                  "CAT"
+                ],
+                "added": [
+                  "CAT"
+                ],
+                "removed": []
+              }
+            ],
+            "naming_rows": [],
+            "registrations": [],
+            "issues": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "publish plan, no scenario",
+      "request": {
+        "method": "PublishNaming",
+        "params": {
+          "target": "plan",
+          "baseStamp": "",
+          "checkOnly": false,
+          "layer": {
+            "word_lists": [
+              {
+                "name": "MISCELLANEOUSDESIGNATORS",
+                "mode": "extend",
+                "entries": [
+                  "CAT"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "success": false,
+      "result": {
+        "schema": 1,
+        "status": "refused",
+        "target": "plan",
+        "message": "a plan publish needs a loaded plan (no scenario is created or loaded) - nothing published; create or load a scenario, or publish to global",
+        "notice": {
+          "schema": 1,
+          "scope": "sample-session-3",
+          "stamp": "vSTAMP1",
+          "baseline_stamp": "vSTAMP2",
+          "layers": [
+            {
+              "layer": "global",
+              "stamp": "vSTAMP3"
+            },
+            {
+              "layer": "plan",
+              "stamp": "vSTAMP3",
+              "stored": true,
+              "plan_id": ""
+            },
+            {
+              "layer": "session",
+              "stamp": "vSTAMP3"
+            }
+          ],
+          "word_lists": [],
+          "naming_rows": [],
+          "registrations": [],
+          "issues": []
+        },
+        "effects": []
+      },
+      "peerHears": []
+    },
+    {
+      "name": "publish global, no layer",
+      "request": {
+        "method": "PublishNaming",
+        "params": {
+          "target": "global",
+          "baseStamp": "",
+          "checkOnly": false
+        }
+      },
+      "success": true,
+      "result": {
+        "schema": 1,
+        "status": "applied",
+        "target": "global",
+        "notice": {
+          "schema": 1,
+          "scope": "sample-session-1",
+          "stamp": "vSTAMP4",
+          "baseline_stamp": "vSTAMP2",
+          "layers": [
+            {
+              "layer": "global",
+              "stamp": "vSTAMP3"
+            },
+            {
+              "layer": "plan",
+              "stamp": "vSTAMP5",
+              "stored": true,
+              "plan_id": "sample-plan-1",
+              "publish_id": "vPUBLISH2"
+            },
+            {
+              "layer": "session",
+              "stamp": "vSTAMP3"
+            }
+          ],
+          "word_lists": [
+            {
+              "name": "MISCELLANEOUSDESIGNATORS",
+              "is_new": false,
+              "entries": [
+                "CAT"
+              ],
+              "added": [
+                "CAT"
+              ],
+              "removed": []
+            }
+          ],
+          "naming_rows": [],
+          "registrations": [],
+          "issues": []
+        },
+        "effects": [
+          {
+            "layer": "global",
+            "current_stamp": "vSTAMP3",
+            "new_stamp": "vSTAMP3",
+            "effective_stamp": "vSTAMP4",
+            "lists_added": [],
+            "lists_changed": [],
+            "lists_removed": [],
+            "rows_changed": [],
+            "words_added": [],
+            "words_removed": [],
+            "sessions_reached": 0
+          }
+        ]
+      },
+      "peerHears": []
+    },
+    {
+      "name": "publish plan, stale base",
+      "request": {
+        "method": "PublishNaming",
+        "params": {
+          "target": "plan",
+          "baseStamp": "vSTAMP3",
+          "checkOnly": false,
+          "layer": {
+            "word_lists": [
+              {
+                "name": "MISCELLANEOUSDESIGNATORS",
+                "mode": "extend",
+                "entries": [
+                  "CAT"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "success": false,
+      "result": {
+        "schema": 1,
+        "status": "stale_base",
+        "target": "plan",
+        "message": "someone published since you started editing (this plan's layer is now vSTAMP5, not vSTAMP3) - nothing was stored; reload, re-apply your edits and publish again",
+        "notice": {
+          "schema": 1,
+          "scope": "sample-session-1",
+          "stamp": "vSTAMP4",
+          "baseline_stamp": "vSTAMP2",
+          "layers": [
+            {
+              "layer": "global",
+              "stamp": "vSTAMP3"
+            },
+            {
+              "layer": "plan",
+              "stamp": "vSTAMP5",
+              "stored": true,
+              "plan_id": "sample-plan-1",
+              "publish_id": "vPUBLISH2"
+            },
+            {
+              "layer": "session",
+              "stamp": "vSTAMP3"
+            }
+          ],
+          "word_lists": [
+            {
+              "name": "MISCELLANEOUSDESIGNATORS",
+              "is_new": false,
+              "entries": [
+                "CAT"
+              ],
+              "added": [
+                "CAT"
+              ],
+              "removed": []
+            }
+          ],
+          "naming_rows": [],
+          "registrations": [],
+          "issues": []
+        },
+        "effects": []
+      },
+      "peerHears": []
+    },
+    {
+      "name": "publish plan, check only",
+      "request": {
+        "method": "PublishNaming",
+        "params": {
+          "target": "plan",
+          "baseStamp": "vSTAMP5",
+          "checkOnly": true
+        }
+      },
+      "success": true,
+      "result": {
+        "schema": 1,
+        "status": "check_only",
+        "target": "plan",
+        "notice": {
+          "schema": 1,
+          "scope": "sample-session-1",
+          "stamp": "vSTAMP1",
+          "baseline_stamp": "vSTAMP2",
+          "layers": [
+            {
+              "layer": "global",
+              "stamp": "vSTAMP3"
+            },
+            {
+              "layer": "plan",
+              "stamp": "vSTAMP3",
+              "plan_id": "sample-plan-1"
+            },
+            {
+              "layer": "session",
+              "stamp": "vSTAMP3"
+            }
+          ],
+          "word_lists": [],
+          "naming_rows": [],
+          "registrations": [],
+          "issues": []
+        },
+        "effects": [
+          {
+            "layer": "plan",
+            "current_stamp": "vSTAMP5",
+            "new_stamp": "vSTAMP3",
+            "effective_stamp": "vSTAMP1",
+            "lists_added": [],
+            "lists_changed": [],
+            "lists_removed": [
+              "MISCELLANEOUSDESIGNATORS"
+            ],
+            "rows_changed": [],
+            "words_added": [],
+            "words_removed": [
+              "MISCELLANEOUSDESIGNATORS: CAT"
+            ]
+          }
+        ]
+      },
+      "peerHears": []
+    }
+  ]
+}

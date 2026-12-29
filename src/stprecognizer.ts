@@ -16,6 +16,8 @@ import {
   storedView,
   viewParam
 } from './filters/stpviews';
+import { StpRefusalError } from './stperrors';
+import type { NamingCustomization, NamingNotice, NamingPublishResult, NamingTarget } from './stpnaming';
 
 /**
  * Commands and events to interact with STP
@@ -328,6 +330,10 @@ export class StpRecognizer{
       // STP-1821: a view of the engine's Shared library
       const pp = msg.params as { action: 'added' | 'modified' | 'deleted'; id: string; view: StpStoredViewWire | null };
       this.onSharedViewChanged(pp.action, pp.id, storedView(pp.view));
+    } else if (msg.method === 'NamingChanged' && this.onNamingChanged) {
+      const notice = msg.params as NamingNotice;
+      // The stamp is what a client keys everything it derives by, so a notice without one is of no use
+      if (notice?.stamp) this.onNamingChanged(notice);
     } else if (msg.method === 'NewScenario' && this.onNewScenario) {
       this.onNewScenario();
     } else if (msg.method === 'InkProcessed' && this.onInkProcessed) {
@@ -1183,6 +1189,48 @@ export class StpRecognizer{
   }
   //#endregion
 
+  //#region Naming
+  /**
+   * The naming convention in force in the plan this client has loaded, or the server's when none is: its full difference
+   * from the shipped baseline, with its stamp and each layer's. Follow it with onNamingChanged. An STP before 5.12.1
+   * does not serve this call or send that event, so call this first: its rejection is how a client learns that.
+   * @param timeout - Optional timeout in seconds
+   * @throws {@link StpMethodNotServedError} on an STP that does not serve it
+   */
+  async getNaming(timeout?: number): Promise<NamingNotice> {
+    return this.requestStp('GetNaming', {}, timeout);
+  }
+
+  /**
+   * Publish a naming customization layer. It replaces the target layer whole.
+   * @param target - `global`, the server's layer, or `plan`, the loaded plan's
+   * @param layer - The whole layer; null for the empty one, which removes the target's customizations
+   * @param baseStamp - The target layer's stamp the edit started from; leave it out for a layer that did not exist. For
+   * a plan it may be `STAMP@PLAN_ID`, so that STP refuses the publish into any other plan
+   * @param checkOnly - Store nothing, and answer what would change
+   * @param timeout - Optional timeout in seconds
+   * @returns `applied` or `check_only`; or, with nothing stored, `stale_base` (someone published since `baseStamp`:
+   * reload, edit and publish again) or `refused` (as a plan publish with no plan loaded)
+   * @throws When STP did not take the call at all; {@link StpMethodNotServedError} on an STP that does not serve it
+   */
+  async publishNaming(
+    target: NamingTarget,
+    layer: NamingCustomization | null,
+    baseStamp = '',
+    checkOnly = false,
+    timeout?: number
+  ): Promise<NamingPublishResult> {
+    try {
+      return await this.requestStp('PublishNaming', { target, baseStamp, checkOnly, layer: layer ?? undefined }, timeout);
+    } catch (e) {
+      // STP answers stale_base and refused as failures that carry the whole result
+      const result = e instanceof StpRefusalError ? (e.result as NamingPublishResult | null) : null;
+      if (typeof result?.status === 'string') return result;
+      throw e;
+    }
+  }
+  //#endregion
+
   //#region Task commands
   /**
    * Request that a task be added by STP. The actual addition should only happen when STP responds with TaskAdded
@@ -1729,6 +1777,16 @@ export class StpRecognizer{
    * @param view - The view as stored; null for a delete
    */
   onSharedViewChanged: ((action: 'added' | 'modified' | 'deleted', id: string, view: StpStoredView | null) => void) | undefined;
+  //#endregion
+
+  //#region Naming notifications
+  /**
+   * The naming convention changed: a publish, a word list refresh, or a plan that brought its own layer.
+   * A client gets the server's notice (scope `global`) and that of the plan it has loaded: once one of the plan's has
+   * arrived, ignore the global ones. An STP before 5.12.1 never sends this; see getNaming.
+   * @param notice - The whole convention, so one notice is enough to rebuild from
+   */
+  onNamingChanged: ((notice: NamingNotice) => void) | undefined;
   //#endregion
 
   //#region Stp raised notifications
