@@ -8,7 +8,8 @@
 - Saved views (STP 5.12.1, STP-1821): `getPlanViews`, `addPlanView`, `updatePlanView`, `deletePlanView`,
   `listSharedViews`, `publishSharedView`, `deleteSharedView`, and the plan and shared view events
 - Filters (STP-1821): `StpFilter`, `StpFilterPart`, `StpSavedFilter`, `StpFilterFile` and `StpStoredView` read, check
-  and write STP's filters in the client
+  and write STP's filters in the client. `HyssosTech.Sdk.STP` 0.7.0 has the same classes, and a filter file written by
+  one SDK reads the same in the other (STP-2103)
 - Calling an older STP (STP-2103): a method the connected STP does not serve now rejects with
   `StpMethodNotServedError`, which names the method and the first STP release that serves it. Other refusals are a
   `StpRefusalError`, with STP's text unchanged. Both extend `Error`, so existing handlers still work

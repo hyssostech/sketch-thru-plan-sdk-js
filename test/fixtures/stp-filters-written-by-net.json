@@ -1,0 +1,632 @@
+{
+  "format": "stp-filters",
+  "v": 2,
+  "filters": [
+    {
+      "v": 2,
+      "id": "v0",
+      "name": "View 0",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v1",
+      "name": "View 1",
+      "description": "What it is for",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v2",
+      "name": "View 2",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v3",
+      "name": "View 3",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v4",
+      "name": "View 4",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v5",
+      "name": "View 5",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v6",
+      "name": "View 6",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v7",
+      "name": "View 7",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v8",
+      "name": "View 8",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v9",
+      "name": "View 9",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v10",
+      "name": "View 10",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v11",
+      "name": "View 11",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v12",
+      "name": "View 12",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v13",
+      "name": "View 13",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v14",
+      "name": "View 14",
+      "filter": {
+        "op": "eq",
+        "attr": "echelon_by_task",
+        "value": "none"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v15",
+      "name": "View 15",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 2,
+      "id": "v16",
+      "name": "View 16",
+      "parts": [
+        {
+          "kind": "column",
+          "pane": "taskOrg",
+          "column": "aff",
+          "header": "Affiliation",
+          "values": [
+            "B",
+            "a",
+            "b"
+          ],
+          "blanks": true
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v17",
+      "name": "View 17",
+      "parts": [
+        {
+          "kind": "column",
+          "pane": "syncMatrix",
+          "column": "aff",
+          "header": "aff",
+          "values": [],
+          "condition": {
+            "op": "eq",
+            "attr": "affiliation",
+            "value": "friend"
+          }
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v18",
+      "name": "View 18",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 2,
+          "to": 5
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v19",
+      "name": "View 19",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 2,
+          "to": 5
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v20",
+      "name": "View 20",
+      "parts": [
+        {
+          "kind": "chips",
+          "key": "k1",
+          "label": "Hostile"
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v21",
+      "name": "View 21",
+      "parts": [
+        {
+          "kind": "unit",
+          "designator": "2-66 AR"
+        }
+      ]
+    },
+    {
+      "v": 3,
+      "id": "v22",
+      "name": "View 22",
+      "parts": [
+        {
+          "kind": "unit",
+          "units": [
+            {
+              "designator": "1-10 IN",
+              "subordinates": true
+            },
+            {
+              "designator": "2-66 AR",
+              "subordinates": true
+            },
+            {
+              "designator": "2-66 AR",
+              "subordinates": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v23",
+      "name": "View 23",
+      "parts": [
+        {
+          "kind": "unit",
+          "designator": "2-66 AR"
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v24",
+      "name": "View 24",
+      "parts": [
+        {
+          "kind": "preset",
+          "id": "p1",
+          "label": "Friendly"
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v25",
+      "name": "View 25",
+      "parts": [
+        {
+          "kind": "tasks",
+          "items": [
+            {
+              "id": "t1",
+              "shown": "Hold"
+            },
+            {
+              "id": "t2",
+              "shown": "Seize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v26",
+      "name": "View 26",
+      "parts": [
+        {
+          "kind": "hidden",
+          "ids": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v27",
+      "name": "View 27",
+      "parts": [
+        {
+          "kind": "condition",
+          "filter": {
+            "op": "eq",
+            "attr": "affiliation",
+            "value": "friend"
+          }
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v28",
+      "name": "View 28",
+      "parts": [
+        {
+          "kind": "chips",
+          "key": "k1",
+          "label": "Hostile",
+          "dim": [
+            "Affiliation",
+            "Status"
+          ]
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v29",
+      "name": "View 29",
+      "parts": [
+        {
+          "kind": "chips",
+          "key": "k1",
+          "label": "Hostile"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v30",
+      "name": "View 30",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 2,
+          "to": 5,
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v31",
+      "name": "View 31",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 4,
+      "id": "v32",
+      "name": "View 32",
+      "parts": [
+        {
+          "kind": "chips",
+          "key": "k",
+          "label": "Friendly",
+          "dim": [
+            "Affiliation"
+          ]
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v33",
+      "name": "View 33",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 4,
+      "id": "v34",
+      "name": "View 34",
+      "description": "why",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      },
+      "filterMode": "dim"
+    },
+    {
+      "v": 2,
+      "id": "v35",
+      "name": "View 35",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 4,
+      "id": "v36",
+      "name": "View 36",
+      "parts": [
+        {
+          "kind": "unit",
+          "units": [
+            {
+              "designator": "1-10 IN",
+              "subordinates": false
+            }
+          ],
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v37",
+      "name": "View 37",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 4,
+      "id": "v38",
+      "name": "View 38",
+      "parts": [
+        {
+          "kind": "column",
+          "pane": "syncMatrix",
+          "column": "Phase",
+          "header": "Phase",
+          "values": [
+            "1"
+          ],
+          "blanks": true,
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v39",
+      "name": "View 39",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 2,
+          "to": 5,
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v40",
+      "name": "View 40",
+      "parts": [
+        {
+          "kind": "unit",
+          "designator": "2-66 AR",
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v41",
+      "name": "View 41",
+      "parts": [
+        {
+          "kind": "unit",
+          "units": [
+            {
+              "designator": "1-10 IN",
+              "subordinates": false
+            }
+          ],
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v42",
+      "name": "View 42",
+      "parts": [
+        {
+          "kind": "preset",
+          "id": "friendly",
+          "label": "Friendly",
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v43",
+      "name": "View 43",
+      "parts": [
+        {
+          "kind": "tasks",
+          "items": [
+            {
+              "id": "t1",
+              "shown": "Seize OBJ GOLD"
+            }
+          ],
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v44",
+      "name": "View 44",
+      "parts": [
+        {
+          "kind": "condition",
+          "filter": {
+            "op": "eq",
+            "attr": "affiliation",
+            "value": "friend"
+          },
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v45",
+      "name": "View 45",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      },
+      "filterMode": "dim",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 0,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v46",
+      "name": "View 46",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 0,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v47",
+      "name": "View 47",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 2,
+          "to": 5,
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v48",
+      "name": "View 48",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    }
+  ]
+}

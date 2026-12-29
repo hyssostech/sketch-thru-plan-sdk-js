@@ -146,8 +146,15 @@ its result: read `status`.
 
 STP 5.12.1 and later serve plan views (`getPlanViews`, `addPlanView`, `updatePlanView`, `deletePlanView`) and shared
 views (`listSharedViews`, `publishSharedView`, `deleteSharedView`). `StpFilter`, `StpSavedFilter` and `StpFilterFile`
-read, check and write the filters in them and need no engine. When a newer STP wrote a filter this version cannot
-read, `StpFilterFile` skips that filter and gives the reason in `skipped`.
+read, check and write the filters in them and need no engine. The .NET SDK has the same classes, and a filter file
+written by one SDK reads the same in the other.
+
+* When a newer STP wrote a filter this version cannot read, `StpFilterFile` skips that filter and gives the reason in
+  `skipped`.
+* The typed classes write only what that SDK version knows. A key that a newer STP added to a filter is read past and
+  is not written back. A key that must survive an older client comes with a raised entry version: an older SDK then
+  skips that filter instead of changing it.
+* Skip reasons and validation errors are texts for people. They may be reworded, so do not compare these texts in code.
 
 ### Calling an older STP
 
