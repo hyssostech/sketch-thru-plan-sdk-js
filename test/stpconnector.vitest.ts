@@ -76,13 +76,15 @@ describe('StpWebSocketsConnector (mocked)', () => {
     await expect(connector.request('{"method":"Fail"}')).rejects.toThrow('BAD');
   });
 
-  it('onerror dispatch triggers user-readable error message', async () => {
+  // STP-2120: a socket that fails is also closed, and the close is what reports and retries
+  it('a socket error alone on a live connection reports nothing', async () => {
     const connector = new StpWebSocketsConnector(WS_URL);
     const messages: string[] = [];
     connector.onError = (m) => messages.push(m);
     await connector.connect('ServiceName', ['Foo']);
     // Simulate an error from the socket after connection
     connector.socket?.onerror?.({} as any);
-    expect(messages.some((m) => m.includes('Error connecting to STP'))).toBe(true);
+    expect(messages).toEqual([]);
+    expect(connector.isConnected).toBe(true);
   });
 });

@@ -198,6 +198,17 @@ if (added.status === 'done') {
   keep their ids there.
 * To bring a deleted phase back, add it again under its `poid`.
 
+### Lost connections and sessions
+
+A connection that is lost after `connect` succeeded is retried until it is back or `disconnect()` is called: at once,
+then after 1, 2, 5, 10, 20 and 40 seconds, then every 60 seconds. A `connect` that fails is not retried.
+
+`onStpMessage` gets one Error message per loss, "Lost connection to STP. Retrying until it is back; check that the
+service is running", when the attempt made at once fails. There is no message when the connection is back.
+
+A session passed to `connect` is the one registered again. A client that passed none sends none, and so follows the
+default session in force each time it registers.
+
 ### Calling an older STP
 
 A method that the connected STP does not serve rejects with `StpMethodNotServedError`:

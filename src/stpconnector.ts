@@ -66,6 +66,7 @@ export class StpWebSocketsConnector implements IStpConnector {
   solvables: string[] | undefined;
   timeout: number | undefined;
   machineId: string | undefined;
+  /** The session STP answered the last registration with */
   sessionId: string | undefined;
   /**
    * The person using this client, as a display name (STP-1260): the task history names them as the author of the
@@ -73,6 +74,22 @@ export class StpWebSocketsConnector implements IStpConnector {
    * that registers without one cannot add comments.
    */
   user: string | undefined;
+  //#endregion
+
+  //#region Reconnection state
+  /** The session the application named, the only one ever sent to STP (STP-2120) */
+  private namedSessionId: string | undefined;
+  /** True from the loss of the connection until it is registered again, or disconnect() */
+  private lost: boolean = false;
+  private lossReported: boolean = false;
+  private retryCount: number = 0;
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Changes whenever the attempts already under way are to be abandoned */
+  private attempt: number = 0;
+  /** The socket STP last accepted a registration on; only its loss is retried */
+  private registeredSocket: WebSocket | null = null;
+  /** A socket that is still connecting */
+  private pendingSocket: WebSocket | undefined;
   //#endregion
 
   //#region Connection status accesssors
@@ -96,6 +113,8 @@ export class StpWebSocketsConnector implements IStpConnector {
 
   //#region Constants
   readonly DEFAULT_TIMEOUT: number = 30;
+  /** Seconds waited after each failed attempt to reconnect; the last one repeats */
+  private static readonly RETRY_DELAYS: number[] = [1, 2, 5, 10, 20, 40, 60];
   //#endregion
 
   //#region Construction
@@ -119,12 +138,18 @@ export class StpWebSocketsConnector implements IStpConnector {
    * @param sessionId - Optional session Id to use. If not provided:
    *  1. the suffix to the WebSocket connection string is used 
    *  2. otherwise STP assigns its default session (the host's id)
+   * A session named here is the one registered from then on, until another is named. A client that
+   * named none sends none, so it follows the default in force each time it registers.
    * @returns The actual sessionId used - the one provided here or a default set by STP
    *
    * If this instance is ALREADY connected, the existing connection is kept and the
    * registration is updated in place with the supplied `solvables` (and `machineId` /
    * `sessionId` when given) - equivalent to calling `updateSolvables`. No second socket
    * is opened, and the returned sessionId is the one in force after that update.
+   *
+   * A connection that is lost afterwards is retried until it is back or disconnect() is called
+   * (STP-2120): at once, then after 1, 2, 5, 10, 20 and 40 seconds, then every 60 seconds. onError is
+   * told once per loss, when the attempt made at once fails. A connect() that fails is not retried.
    */
   async connect(
     serviceName: string,
@@ -157,16 +182,15 @@ export class StpWebSocketsConnector implements IStpConnector {
       // effect, the live connection is left alone, and the caller gets the
       // session id that is actually current.
       //
-      // The reconnect path is unaffected: it self-calls from socket.onclose,
-      // where the socket is CLOSED, so isConnected is false and this branch
-      // does not fire.
-      if (this.isConnected) {
+      // While a lost connection is being retried, an open socket is one of those
+      // attempts, not yet registered: this call takes over from it instead.
+      if (this.isConnected && !this.lost) {
         this.serviceName = serviceName;
         if (machineId != null) {
           this.machineId = machineId;
         }
         if (sessionId != null) {
-          this.sessionId = sessionId;
+          this.namedSessionId = sessionId;
         }
         try {
           resolve(await this.updateSolvables(solvables, timeout));
@@ -187,106 +211,178 @@ export class StpWebSocketsConnector implements IStpConnector {
         this.machineId = machineId;
       }
       if (sessionId != null) {
-        this.sessionId = sessionId;
+        this.namedSessionId = sessionId;
       }
 
-      // Connect and register
+      // The application's attempt replaces any retry under way
+      if (this.lost) this.abandonAttempts();
+      const attempt = this.attempt;
       try {
-        this.socket = await this.promiseWithTimeout<WebSocket>(
-          timeout,
-          this.tryConnect(this.connstring)
-        );
+        const answered = await this.openAndRegister(timeout, attempt);
+        this.lost = false;
+        // Return the sessionId used
+        resolve(answered);
       } catch (e) {
-        reject(new Error('Failed to connect: ' + (e as Error).message));
-        return;
+        // A loss not yet recovered from is still being retried
+        if (this.lost && attempt === this.attempt) {
+          this.scheduleRetry();
+        }
+        reject(e);
       }
-      // STP-1383: SymbolSearch.load() with no URL uses the index this bridge serves.
-      SymbolSearch.connectedIndexUrl = this.symbolIndexUrl;
-
-      // Setup the client event handlers that propagate the socket state
-      this.socket!.onmessage = (ev) => {
-        // Deal with meta-messages 
-        // Parse message into the generic (JsonRPC) { method: 'name', params: {}} envelope
-        const msg = JSON.parse(ev.data) as {
-          method: string;
-          params: object;
-        };
-        if (msg.method === "RequestResponse") {
-          // Extract request response parameters
-          const params = msg.params as {
-            cookie: number;
-            success: boolean;
-            result: any;
-          }
-          // Look for tracker matching the cookie parameter
-          let index: number = Tracker.trackedResponses.findIndex(t => t.cookie === params.cookie);
-          let tracker: Tracker | undefined = Tracker.trackedResponses.find(t => t.cookie === params.cookie);
-          if (index > -1) {
-            // Extract the tracker from the array
-            let tracker: Tracker = Tracker.trackedResponses.splice(index, 1)[0];
-            // Resolve the future with the result
-            if (params.success) {
-              tracker.responseFuture.resolve(params.result);
-            }
-            else {
-              // STP answers a method it cannot dispatch with success:false and a null result.
-              // Rejecting with that raw value handed the caller a rejection whose reason was
-              // `null` - no Error, no message, no stack - which is how the COA calls this SDK
-              // sends but the engine never dispatches stayed invisible. Engines from 2026-09 put
-              // the reason in the result; keep that text, and supply one when there is none.
-              tracker.responseFuture.reject(StpWebSocketsConnector.refusalError(params.result, tracker.method));
-            }
-          }
-        }
-        else {
-          // Pass message through to subscribers (normally the stp sdk)
-          if (this.onInform) this.onInform(ev.data);
-        }
-      };
-
-      this.socket!.onerror = (ev) => {
-        if (this.onError) {
-          this.onError(
-            'Error connecting to STP. Check that the service is running and refresh page to retry'
-          );
-        }
-      };
-
-      this.socket!.onclose = async (ev) => {
-        // Attempt to reconnect if it is not already in the process of doing so
-        if (!this.isConnecting) {
-          try {
-            // Reconnect using the original saved connection parameters
-            await this.connect(
-              this.serviceName!,
-              this.solvables!,
-              this.timeout,
-              this.machineId
-            );
-          } catch (error) {
-            if (this.onError) {
-              // Add a user readable reason
-              this.onError(
-                'Lost connection to STP. Check that the service is running and refresh page to retry'
-              );
-            }
-          }
-        }
-      };
-
-      // Registration - subscribe to events, save session id used (might have been set by a default)
-      // NB: registration relies on `request`, which only works if `onmessage` has been 
-      try {
-        this.sessionId = await this.register(timeout);
-      } catch (e) {
-        reject(new Error('Failed to register with STP: ' + (e as Error).message));
-        return;
-      }
-
-
-      // Return the sessionId used
-      resolve(this.sessionId);
     });
+  }
+
+  /**
+   * Open a socket, attach the handlers and register, once
+   * @param timeout - Seconds allowed for each of the two steps
+   * @param attempt - The value of this.attempt when this started; if it has changed, give up
+   */
+  private async openAndRegister(timeout: number, attempt: number): Promise<string> {
+    let socket: WebSocket;
+    let opening: WebSocket | undefined;
+    try {
+      socket = await this.promiseWithTimeout<WebSocket>(
+        timeout,
+        this.tryConnect(this.connstring, (s) => {
+          opening = s;
+          this.pendingSocket = s;
+        })
+      );
+    } catch (e) {
+      // A socket given up on must not open later behind the next attempt
+      opening?.close();
+      throw new Error('Failed to connect: ' + (e as Error).message);
+    }
+    if (attempt !== this.attempt) {
+      socket.close();
+      throw new Error('Failed to connect: abandoned');
+    }
+    this.pendingSocket = undefined;
+    this.socket = socket;
+    // STP-1383: SymbolSearch.load() with no URL uses the index this bridge serves.
+    SymbolSearch.connectedIndexUrl = this.symbolIndexUrl;
+    this.attachHandlers(socket);
+
+    // Registration - subscribe to events, save session id used (might have been set by a default)
+    // NB: registration relies on `request`, which only works if `onmessage` has been 
+    try {
+      const answered = await this.register(timeout);
+      if (attempt !== this.attempt || socket.readyState !== socket.OPEN) {
+        throw new Error('the connection was closed or abandoned');
+      }
+      this.sessionId = answered;
+      return answered;
+    } catch (e) {
+      throw new Error('Failed to register with STP: ' + (e as Error).message);
+    }
+  }
+
+  /** Setup the client event handlers that propagate the socket state */
+  private attachHandlers(socket: WebSocket): void {
+    socket.onmessage = (ev) => {
+      // Deal with meta-messages 
+      // Parse message into the generic (JsonRPC) { method: 'name', params: {}} envelope
+      const msg = JSON.parse(ev.data) as {
+        method: string;
+        params: object;
+      };
+      if (msg.method === "RequestResponse") {
+        // Extract request response parameters
+        const params = msg.params as {
+          cookie: number;
+          success: boolean;
+          result: any;
+        }
+        // Look for tracker matching the cookie parameter
+        let index: number = Tracker.trackedResponses.findIndex(t => t.cookie === params.cookie);
+        let tracker: Tracker | undefined = Tracker.trackedResponses.find(t => t.cookie === params.cookie);
+        if (index > -1) {
+          // Extract the tracker from the array
+          let tracker: Tracker = Tracker.trackedResponses.splice(index, 1)[0];
+          // Resolve the future with the result
+          if (params.success) {
+            tracker.responseFuture.resolve(params.result);
+          }
+          else {
+            // STP answers a method it cannot dispatch with success:false and a null result.
+            // Rejecting with that raw value handed the caller a rejection whose reason was
+            // `null` - no Error, no message, no stack - which is how the COA calls this SDK
+            // sends but the engine never dispatches stayed invisible. Engines from 2026-09 put
+            // the reason in the result; keep that text, and supply one when there is none.
+            tracker.responseFuture.reject(StpWebSocketsConnector.refusalError(params.result, tracker.method));
+          }
+        }
+      }
+      else {
+        // Pass message through to subscribers (normally the stp sdk)
+        if (this.onInform) this.onInform(ev.data);
+      }
+    };
+
+    // Nothing to report here: a socket that fails is also closed, and onclose deals with that
+    socket.onerror = null;
+
+    socket.onclose = () => {
+      if (socket === this.socket && socket === this.registeredSocket && !this.lost) {
+        this.lost = true;
+        this.lossReported = false;
+        this.retryCount = 0;
+        this.retry();
+      }
+    };
+  }
+
+  /** Try once to get a lost connection back, using the original saved connection parameters */
+  private async retry(): Promise<void> {
+    const attempt = this.attempt;
+    try {
+      await this.openAndRegister(this.DEFAULT_TIMEOUT, attempt);
+      this.lost = false;
+    } catch {
+      // Abandoned: disconnect() or the application's own connect() has taken over
+      if (attempt !== this.attempt) return;
+      this.closeSocket();
+      // Scheduled before reporting, so that a throwing handler cannot end the retrying
+      this.scheduleRetry();
+      if (!this.lossReported) {
+        this.lossReported = true;
+        try {
+          this.onError?.(
+            'Lost connection to STP. Retrying until it is back; check that the service is running'
+          );
+        } catch (e) {
+          console.error('The onError handler failed', e);
+        }
+      }
+    }
+  }
+
+  private scheduleRetry(): void {
+    clearTimeout(this.retryTimer);
+    const delays = StpWebSocketsConnector.RETRY_DELAYS;
+    const delay = delays[Math.min(this.retryCount++, delays.length - 1)];
+    this.retryTimer = setTimeout(() => this.retry(), delay * 1000);
+  }
+
+  /** Stop the pending retry and close what an attempt under way has opened */
+  private abandonAttempts(): void {
+    this.attempt++;
+    clearTimeout(this.retryTimer);
+    this.pendingSocket?.close();
+    this.pendingSocket = undefined;
+    if (this.lost) this.closeSocket();
+  }
+
+  /** Close the current socket, if it is still open or opening, without it counting as a loss */
+  private closeSocket(): void {
+    const socket = this.socket;
+    if (
+      socket &&
+      (socket.readyState === socket.OPEN || socket.readyState === socket.CONNECTING)
+    ) {
+      socket.onclose = null;
+      socket.close();
+    }
   }
 
   private register(timeout: number = this.DEFAULT_TIMEOUT): Promise<string> {
@@ -307,14 +403,19 @@ export class StpWebSocketsConnector implements IStpConnector {
         language: 'javascript',
         solvables: this.solvables,
         machineId: this.machineId || null,
-        sessionId: this.sessionId,
+        // STP-2120: only a session the application named; without one STP uses its default
+        ...(this.namedSessionId ? { sessionId: this.namedSessionId } : {}),
         // STP-1260: only when set - an engine before it ignores the key, and a service sends none
         ...(this.user?.trim() ? { user: this.user.trim() } : {})
       }
     };
 
     // Send PubSub system handshake message
-    return this.request(JSON.stringify(msg), timeout);
+    const socket = this.socket;
+    return this.request(JSON.stringify(msg), timeout).then((answered) => {
+      this.registeredSocket = socket;
+      return answered;
+    });
   }
 
   /**
@@ -341,8 +442,8 @@ export class StpWebSocketsConnector implements IStpConnector {
   }
 
   /**
-   * Close the connection to STP. A no-op when there is no socket or it is already
-   * closing / closed.
+   * Close the connection to STP, and stop trying to get a lost one back. A no-op when there is
+   * nothing open and nothing being retried.
    *
    * STP-1070: this used to close only when the socket was NOT open (`!this.isConnected`),
    * so a live connection was left open. The socket's `onclose` handler is detached before
@@ -353,14 +454,9 @@ export class StpWebSocketsConnector implements IStpConnector {
     return this.promiseWithTimeout<void>(
       timeout,
       new Promise<void>((resolve) => {
-        const socket = this.socket;
-        if (
-          socket &&
-          (socket.readyState === socket.OPEN || socket.readyState === socket.CONNECTING)
-        ) {
-          socket.onclose = null;
-          socket.close();
-        }
+        this.abandonAttempts();
+        this.lost = false;
+        this.closeSocket();
         resolve();
       })
     );
@@ -467,10 +563,12 @@ export class StpWebSocketsConnector implements IStpConnector {
    * Try to connect (once) to a websocket endpoint
    * @internal
    * @param connstring - WebSocket endpoint to connect to
+   * @param created - Given the socket before it opens, so that it can be closed
    */
-  private tryConnect(connstring: string): Promise<WebSocket> {
+  private tryConnect(connstring: string, created: (socket: WebSocket) => void): Promise<WebSocket> {
     return new Promise<WebSocket>((resolve, reject) => {
       var socket: WebSocket = new WebSocket(connstring);
+      created(socket);
       socket.onopen = () => resolve(socket);
       socket.onerror = (err) =>
         reject(new Error('Unspecified error communicating with STP'));

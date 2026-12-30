@@ -27,6 +27,16 @@
   message still starts with "Operation timed out", but code that compared the whole text must change
 - `stpReleaseServing(name)` gives the first STP release that serves a method or event, from the new
   `json-api/sketch-thru-plan-releases.json`. It is `undefined` where no public release note says
+- A lost connection is retried until it is back (STP-2120): at once, then after 1, 2, 5, 10, 20 and 40 seconds, then
+  every 60 seconds, registering again each time. Only `disconnect()` stops it. Before, one attempt was made
+- What an application sees on a loss has changed, so code that matches the old texts must change. `onError`
+  (`onStpMessage`, level Error) gets "Lost connection to STP. Retrying until it is back; check that the service is
+  running", once per loss, and only if the attempt made at once fails. "... refresh page to retry" is gone, both as
+  "Lost connection to STP. ..." and as "Error connecting to STP. ...". Nothing is reported when the connection is back
+- A client that named no session no longer sends the one STP gave it: after a reconnect, `refreshSubscriptions` or a
+  repeated `connect`, it follows STP's default session in force then. A named session is sent as named. The connector's
+  `sessionId` is what STP answered; setting it does not name a session, pass it to `connect`
+- `disconnect()` also cancels a `connect()` that is still opening its socket, which then rejects
 - OpenRPC contract (STP-1823, Q782): `NamingLayerStamp.also_stored`, the stamp list, is gone; the
   engine sends `publish_id` and `also_stored_publishes` instead. A plan `PublishNaming` `baseStamp`
   may carry the plan as `STAMP@PLAN_ID`: the engine then refuses a publish into any other plan.

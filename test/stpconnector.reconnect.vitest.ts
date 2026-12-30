@@ -62,6 +62,7 @@ describe('StpWebSocketsConnector reconnect behavior', () => {
 
   it('emits error if cannot reconnect after outage', async () => {
     const { server } = createServer(WS_URL2);
+    let back: Server | undefined;
     const connector = new StpWebSocketsConnector(WS_URL2);
     const messages: string[] = [];
     connector.onError = (m) => messages.push(m);
@@ -73,8 +74,16 @@ describe('StpWebSocketsConnector reconnect behavior', () => {
     server.close();
     await new Promise((r) => setTimeout(r, 60));
 
-    // Should have produced a user-readable error
-    expect(messages.some((m) => m.includes('Lost connection to STP'))).toBe(true);
+    // Should have produced a user-readable error, once
+    expect(messages.filter((m) => m.includes('Lost connection to STP')).length).toBe(1);
+
+    // STP-2120: and it has not given up - the server coming back is enough
+    back = createServer(WS_URL2).server;
+    expect(await waitFor(() => connector.isConnected, 2500)).toBe(true);
+    expect(messages.length).toBe(1);
+
+    await connector.disconnect(1);
+    back.stop();
   });
 
   it('pending request during disconnect rejects on timeout', async () => {
