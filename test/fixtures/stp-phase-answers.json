@@ -1,0 +1,1003 @@
+{
+  "about": "Recorded from the bridge arms over the real Keeper (STP Keeper.Tests PhaseBridgeTests). Given ids, versions and times are replaced. contains: StpPhase.Contains for each row. partShows: which tasks a saved view's phases part keeps in a plan with these phases (STP's PhaseRule).",
+  "statuses": [
+    "done",
+    "stale",
+    "gone",
+    "no_scenario",
+    "name_taken"
+  ],
+  "colorNames": [
+    "teal",
+    "orange",
+    "violet",
+    "magenta",
+    "brown",
+    "indigo"
+  ],
+  "steps": [
+    {
+      "name": "get, none",
+      "request": {
+        "method": "GetPhases",
+        "params": {}
+      },
+      "success": true,
+      "result": [],
+      "peerHears": []
+    },
+    {
+      "name": "add",
+      "request": {
+        "method": "AddPhase",
+        "params": {
+          "phase": {
+            "poid": "p1",
+            "name": "Phase 1",
+            "startTime": 1,
+            "endTime": 4,
+            "color": "magenta",
+            "description": "Shape",
+            "extensions": {
+              "phase_id": "plan-7",
+              "phase_posted_name": "Phase 1",
+              "phase_posted_color": "magenta",
+              "phase_posted_description": "Shape"
+            }
+          }
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "p1",
+          "name": "Phase 1",
+          "startTime": 1,
+          "endTime": 4,
+          "color": "magenta",
+          "description": "Shape",
+          "dbTimestamp": "639334738694424001",
+          "dbCreationTimestamp": "639334738694424001",
+          "dbVersion": "vVERSION1",
+          "extensions": {
+            "phase_id": "plan-7",
+            "phase_posted_name": "Phase 1",
+            "phase_posted_color": "magenta",
+            "phase_posted_description": "Shape"
+          }
+        }
+      },
+      "peerHears": [
+        {
+          "method": "PhaseAdded",
+          "params": {
+            "poid": "p1",
+            "phase": {
+              "fsTYPE": "plan_phase",
+              "poid": "p1",
+              "name": "Phase 1",
+              "startTime": 1,
+              "endTime": 4,
+              "color": "magenta",
+              "description": "Shape",
+              "dbTimestamp": "639334738694424001",
+              "dbCreationTimestamp": "639334738694424001",
+              "dbVersion": "vVERSION1",
+              "extensions": {
+                "phase_id": "plan-7",
+                "phase_posted_name": "Phase 1",
+                "phase_posted_color": "magenta",
+                "phase_posted_description": "Shape"
+              }
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "add, id and colour left to STP",
+      "request": {
+        "method": "AddPhase",
+        "params": {
+          "phase": {
+            "name": "Phase 2",
+            "startTime": 5,
+            "endTime": 9
+          }
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "idGIVEN1",
+          "name": "Phase 2",
+          "startTime": 5,
+          "endTime": 9,
+          "color": "orange",
+          "description": "",
+          "dbTimestamp": "639334738694424002",
+          "dbCreationTimestamp": "639334738694424002",
+          "dbVersion": "vVERSION2"
+        }
+      },
+      "peerHears": [
+        {
+          "method": "PhaseAdded",
+          "params": {
+            "poid": "idGIVEN1",
+            "phase": {
+              "fsTYPE": "plan_phase",
+              "poid": "idGIVEN1",
+              "name": "Phase 2",
+              "startTime": 5,
+              "endTime": 9,
+              "color": "orange",
+              "description": "",
+              "dbTimestamp": "639334738694424002",
+              "dbCreationTimestamp": "639334738694424002",
+              "dbVersion": "vVERSION2"
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "add, name taken",
+      "request": {
+        "method": "AddPhase",
+        "params": {
+          "phase": {
+            "poid": "p3",
+            "name": "PHASE 1",
+            "startTime": 2,
+            "endTime": 5,
+            "color": "teal",
+            "description": "Shape"
+          }
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "name_taken",
+        "message": "Another phase is called Phase 1. Nothing was stored.",
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "p1",
+          "name": "Phase 1",
+          "startTime": 1,
+          "endTime": 4,
+          "color": "magenta",
+          "description": "Shape",
+          "dbTimestamp": "639334738694424001",
+          "dbCreationTimestamp": "639334738694424001",
+          "dbVersion": "vVERSION1",
+          "extensions": {
+            "phase_id": "plan-7",
+            "phase_posted_name": "Phase 1",
+            "phase_posted_color": "magenta",
+            "phase_posted_description": "Shape"
+          }
+        }
+      },
+      "peerHears": []
+    },
+    {
+      "name": "add, unknown colour",
+      "request": {
+        "method": "AddPhase",
+        "params": {
+          "phase": {
+            "poid": "p3",
+            "name": "Phase 3",
+            "startTime": 2,
+            "endTime": 5,
+            "color": "blue",
+            "description": "Shape"
+          }
+        }
+      },
+      "success": false,
+      "result": "AddPhase: 'blue' is not a phase colour: teal, orange, violet, magenta, brown, indigo",
+      "peerHears": []
+    },
+    {
+      "name": "get",
+      "request": {
+        "method": "GetPhases",
+        "params": {}
+      },
+      "success": true,
+      "result": [
+        {
+          "fsTYPE": "plan_phase",
+          "poid": "p1",
+          "name": "Phase 1",
+          "startTime": 1,
+          "endTime": 4,
+          "color": "magenta",
+          "description": "Shape",
+          "dbTimestamp": "639334738694424001",
+          "dbCreationTimestamp": "639334738694424001",
+          "dbVersion": "vVERSION1",
+          "extensions": {
+            "phase_id": "plan-7",
+            "phase_posted_name": "Phase 1",
+            "phase_posted_color": "magenta",
+            "phase_posted_description": "Shape"
+          }
+        },
+        {
+          "fsTYPE": "plan_phase",
+          "poid": "idGIVEN1",
+          "name": "Phase 2",
+          "startTime": 5,
+          "endTime": 9,
+          "color": "orange",
+          "description": "",
+          "dbTimestamp": "639334738694424002",
+          "dbCreationTimestamp": "639334738694424002",
+          "dbVersion": "vVERSION2"
+        }
+      ],
+      "peerHears": []
+    },
+    {
+      "name": "update, extensions left out",
+      "request": {
+        "method": "UpdatePhase",
+        "params": {
+          "phase": {
+            "poid": "p1",
+            "name": "Seize",
+            "startTime": 2,
+            "endTime": 6,
+            "color": "indigo",
+            "description": "Seize the bridge"
+          },
+          "baseVersion": "vVERSION1"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "p1",
+          "name": "Seize",
+          "startTime": 2,
+          "endTime": 6,
+          "color": "indigo",
+          "description": "Seize the bridge",
+          "dbTimestamp": "639334738694424003",
+          "dbCreationTimestamp": "639334738694424001",
+          "dbVersion": "vVERSION3",
+          "extensions": {
+            "phase_id": "plan-7",
+            "phase_posted_name": "Phase 1",
+            "phase_posted_color": "magenta",
+            "phase_posted_description": "Shape"
+          }
+        }
+      },
+      "peerHears": [
+        {
+          "method": "PhaseModified",
+          "params": {
+            "poid": "p1",
+            "phase": {
+              "fsTYPE": "plan_phase",
+              "poid": "p1",
+              "name": "Seize",
+              "startTime": 2,
+              "endTime": 6,
+              "color": "indigo",
+              "description": "Seize the bridge",
+              "dbTimestamp": "639334738694424003",
+              "dbCreationTimestamp": "639334738694424001",
+              "dbVersion": "vVERSION3",
+              "extensions": {
+                "phase_id": "plan-7",
+                "phase_posted_name": "Phase 1",
+                "phase_posted_color": "magenta",
+                "phase_posted_description": "Shape"
+              }
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "update, stale",
+      "request": {
+        "method": "UpdatePhase",
+        "params": {
+          "phase": {
+            "poid": "p1",
+            "name": "Mine",
+            "startTime": 2,
+            "endTime": 5,
+            "color": "teal",
+            "description": "Shape"
+          },
+          "baseVersion": "vVERSION1"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "stale",
+        "message": "'Seize' was changed by someone since you read it. Nothing was stored.",
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "p1",
+          "name": "Seize",
+          "startTime": 2,
+          "endTime": 6,
+          "color": "indigo",
+          "description": "Seize the bridge",
+          "dbTimestamp": "639334738694424003",
+          "dbCreationTimestamp": "639334738694424001",
+          "dbVersion": "vVERSION3",
+          "extensions": {
+            "phase_id": "plan-7",
+            "phase_posted_name": "Phase 1",
+            "phase_posted_color": "magenta",
+            "phase_posted_description": "Shape"
+          }
+        }
+      },
+      "peerHears": []
+    },
+    {
+      "name": "update, blank version",
+      "request": {
+        "method": "UpdatePhase",
+        "params": {
+          "phase": {
+            "poid": "p1",
+            "name": "Mine",
+            "startTime": 2,
+            "endTime": 5,
+            "color": "teal",
+            "description": "Shape"
+          },
+          "baseVersion": ""
+        }
+      },
+      "success": false,
+      "result": "UpdatePhase: missing 'baseVersion' - send the dbVersion of the phase the change was made from",
+      "peerHears": []
+    },
+    {
+      "name": "undo of the update, by the engine",
+      "request": null,
+      "success": null,
+      "result": null,
+      "peerHears": [
+        {
+          "method": "PhaseModified",
+          "params": {
+            "poid": "p1",
+            "phase": {
+              "fsTYPE": "plan_phase",
+              "poid": "p1",
+              "name": "Phase 1",
+              "startTime": 1,
+              "endTime": 4,
+              "color": "magenta",
+              "description": "Shape",
+              "dbTimestamp": "639334738694424001",
+              "dbCreationTimestamp": "639334738694424001",
+              "dbVersion": "vVERSION1",
+              "extensions": {
+                "phase_id": "plan-7",
+                "phase_posted_name": "Phase 1",
+                "phase_posted_color": "magenta",
+                "phase_posted_description": "Shape"
+              }
+            },
+            "isUndo": true,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "update, renamed as it was read",
+      "request": {
+        "method": "UpdatePhase",
+        "params": {
+          "phase": {
+            "poid": "p1",
+            "name": "Breach",
+            "startTime": 1,
+            "endTime": 4,
+            "color": "magenta",
+            "description": "Shape",
+            "extensions": {
+              "phase_id": "plan-7",
+              "phase_posted_name": "Phase 1",
+              "phase_posted_color": "magenta",
+              "phase_posted_description": "Shape"
+            }
+          },
+          "baseVersion": "vVERSION1"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "p1",
+          "name": "Breach",
+          "startTime": 1,
+          "endTime": 4,
+          "color": "magenta",
+          "description": "Shape",
+          "dbTimestamp": "639334738694424004",
+          "dbCreationTimestamp": "639334738694424001",
+          "dbVersion": "vVERSION4",
+          "extensions": {
+            "phase_id": "plan-7",
+            "phase_posted_name": "Phase 1",
+            "phase_posted_color": "magenta",
+            "phase_posted_description": "Shape"
+          }
+        }
+      },
+      "peerHears": [
+        {
+          "method": "PhaseModified",
+          "params": {
+            "poid": "p1",
+            "phase": {
+              "fsTYPE": "plan_phase",
+              "poid": "p1",
+              "name": "Breach",
+              "startTime": 1,
+              "endTime": 4,
+              "color": "magenta",
+              "description": "Shape",
+              "dbTimestamp": "639334738694424004",
+              "dbCreationTimestamp": "639334738694424001",
+              "dbVersion": "vVERSION4",
+              "extensions": {
+                "phase_id": "plan-7",
+                "phase_posted_name": "Phase 1",
+                "phase_posted_color": "magenta",
+                "phase_posted_description": "Shape"
+              }
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete, stale",
+      "request": {
+        "method": "DeletePhase",
+        "params": {
+          "id": "p1",
+          "baseVersion": "vVERSION3"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "stale",
+        "message": "'Breach' was changed by someone since you read it. Nothing was stored.",
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "p1",
+          "name": "Breach",
+          "startTime": 1,
+          "endTime": 4,
+          "color": "magenta",
+          "description": "Shape",
+          "dbTimestamp": "639334738694424004",
+          "dbCreationTimestamp": "639334738694424001",
+          "dbVersion": "vVERSION4",
+          "extensions": {
+            "phase_id": "plan-7",
+            "phase_posted_name": "Phase 1",
+            "phase_posted_color": "magenta",
+            "phase_posted_description": "Shape"
+          }
+        }
+      },
+      "peerHears": []
+    },
+    {
+      "name": "delete",
+      "request": {
+        "method": "DeletePhase",
+        "params": {
+          "id": "p1",
+          "baseVersion": "vVERSION4"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "phase": null
+      },
+      "peerHears": [
+        {
+          "method": "PhaseDeleted",
+          "params": {
+            "poid": "p1",
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete, gone",
+      "request": {
+        "method": "DeletePhase",
+        "params": {
+          "id": "p1",
+          "baseVersion": "vVERSION4"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "gone",
+        "message": "The phase is no longer in this plan: someone deleted it. Nothing was stored.",
+        "phase": null
+      },
+      "peerHears": []
+    },
+    {
+      "name": "update, gone",
+      "request": {
+        "method": "UpdatePhase",
+        "params": {
+          "phase": {
+            "poid": "p1",
+            "name": "Seize",
+            "startTime": 2,
+            "endTime": 5,
+            "color": "teal",
+            "description": "Shape"
+          },
+          "baseVersion": "vVERSION4"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "gone",
+        "message": "'Seize' is no longer in this plan: someone deleted it. Nothing was stored.",
+        "phase": null
+      },
+      "peerHears": []
+    },
+    {
+      "name": "add under a deleted phase's id",
+      "request": {
+        "method": "AddPhase",
+        "params": {
+          "phase": {
+            "poid": "p1",
+            "name": "Phase 1",
+            "startTime": 1,
+            "endTime": 4,
+            "color": "magenta",
+            "description": "Shape"
+          }
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "p1",
+          "name": "Phase 1",
+          "startTime": 1,
+          "endTime": 4,
+          "color": "magenta",
+          "description": "Shape",
+          "dbTimestamp": null,
+          "dbCreationTimestamp": null,
+          "dbVersion": "vVERSION5"
+        }
+      },
+      "peerHears": [
+        {
+          "method": "PhaseAdded",
+          "params": {
+            "poid": "p1",
+            "phase": {
+              "fsTYPE": "plan_phase",
+              "poid": "p1",
+              "name": "Phase 1",
+              "startTime": 1,
+              "endTime": 4,
+              "color": "magenta",
+              "description": "Shape",
+              "dbTimestamp": null,
+              "dbCreationTimestamp": null,
+              "dbVersion": "vVERSION5"
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "a phase whose colour only a later STP knows, stored by another client",
+      "request": null,
+      "success": null,
+      "result": null,
+      "peerHears": [
+        {
+          "method": "PhaseAdded",
+          "params": {
+            "poid": "p9",
+            "phase": {
+              "fsTYPE": "plan_phase",
+              "poid": "p9",
+              "name": "Later",
+              "startTime": 6,
+              "endTime": 9,
+              "color": "puce",
+              "description": "Shape",
+              "dbTimestamp": "639334738694424005",
+              "dbCreationTimestamp": "639334738694424005",
+              "dbVersion": "vVERSION6"
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "update, the stored colour sent back",
+      "request": {
+        "method": "UpdatePhase",
+        "params": {
+          "phase": {
+            "poid": "p9",
+            "name": "Later",
+            "startTime": 7,
+            "endTime": 9,
+            "color": "puce",
+            "description": "Shape"
+          },
+          "baseVersion": "vVERSION6"
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "done",
+        "message": null,
+        "phase": {
+          "fsTYPE": "plan_phase",
+          "poid": "p9",
+          "name": "Later",
+          "startTime": 7,
+          "endTime": 9,
+          "color": "puce",
+          "description": "Shape",
+          "dbTimestamp": "639334738694424006",
+          "dbCreationTimestamp": "639334738694424005",
+          "dbVersion": "vVERSION7"
+        }
+      },
+      "peerHears": [
+        {
+          "method": "PhaseModified",
+          "params": {
+            "poid": "p9",
+            "phase": {
+              "fsTYPE": "plan_phase",
+              "poid": "p9",
+              "name": "Later",
+              "startTime": 7,
+              "endTime": 9,
+              "color": "puce",
+              "description": "Shape",
+              "dbTimestamp": "639334738694424006",
+              "dbCreationTimestamp": "639334738694424005",
+              "dbVersion": "vVERSION7"
+            },
+            "isUndo": false,
+            "batchId": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "add, no plan",
+      "request": {
+        "method": "AddPhase",
+        "params": {
+          "phase": {
+            "poid": "p1",
+            "name": "Phase 1",
+            "startTime": 2,
+            "endTime": 5,
+            "color": "teal",
+            "description": "Shape"
+          }
+        }
+      },
+      "success": true,
+      "result": {
+        "status": "no_scenario",
+        "message": "'Phase 1' was not added: this session has no plan to store it in. Nothing was stored.",
+        "phase": null
+      },
+      "peerHears": []
+    }
+  ],
+  "contains": [
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 4,
+      "taskEnd": 6,
+      "contains": true
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 5,
+      "taskEnd": 5,
+      "contains": true
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 1,
+      "taskEnd": 20,
+      "contains": true
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 2,
+      "taskEnd": 4,
+      "contains": true
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 6,
+      "taskEnd": 9,
+      "contains": true
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 1,
+      "taskEnd": 3,
+      "contains": false
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 7,
+      "taskEnd": 9,
+      "contains": false
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 0,
+      "taskEnd": 0,
+      "contains": true
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 0,
+      "taskEnd": 1,
+      "contains": false
+    },
+    {
+      "startTime": 4,
+      "endTime": 6,
+      "taskStart": 0,
+      "taskEnd": 4,
+      "contains": true
+    },
+    {
+      "startTime": 5,
+      "endTime": 5,
+      "taskStart": 5,
+      "taskEnd": 5,
+      "contains": true
+    },
+    {
+      "startTime": 5,
+      "endTime": 5,
+      "taskStart": 4,
+      "taskEnd": 4,
+      "contains": false
+    },
+    {
+      "startTime": 0,
+      "endTime": 0,
+      "taskStart": 0,
+      "taskEnd": 3,
+      "contains": true
+    },
+    {
+      "startTime": 0,
+      "endTime": 0,
+      "taskStart": 1,
+      "taskEnd": 3,
+      "contains": false
+    }
+  ],
+  "partShows": [
+    {
+      "name": "both phases found",
+      "picked": [
+        {
+          "name": "Phase 1",
+          "id": "p1"
+        },
+        {
+          "name": "Phase 2",
+          "id": null
+        }
+      ],
+      "plan": [
+        {
+          "poid": "p1",
+          "name": "Phase 1",
+          "startTime": 1,
+          "endTime": 4
+        },
+        {
+          "poid": "p2",
+          "name": "Phase 2",
+          "startTime": 5,
+          "endTime": 9
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "startTime": 2,
+          "endTime": 3
+        },
+        {
+          "id": "t2",
+          "startTime": 6,
+          "endTime": 8
+        },
+        {
+          "id": "t3",
+          "startTime": 20,
+          "endTime": 21
+        },
+        {
+          "id": "t4",
+          "startTime": 0,
+          "endTime": 0
+        }
+      ],
+      "found": [
+        "p1",
+        "p2"
+      ],
+      "shows": [
+        "t1",
+        "t2",
+        "t4"
+      ]
+    },
+    {
+      "name": "one found of two narrows",
+      "picked": [
+        {
+          "name": "Phase 1",
+          "id": "p1"
+        },
+        {
+          "name": "Phase 2",
+          "id": null
+        }
+      ],
+      "plan": [
+        {
+          "poid": "p1",
+          "name": "Phase 1",
+          "startTime": 1,
+          "endTime": 4
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "startTime": 2,
+          "endTime": 3
+        },
+        {
+          "id": "t2",
+          "startTime": 6,
+          "endTime": 8
+        },
+        {
+          "id": "t3",
+          "startTime": 20,
+          "endTime": 21
+        },
+        {
+          "id": "t4",
+          "startTime": 0,
+          "endTime": 0
+        }
+      ],
+      "found": [
+        "p1"
+      ],
+      "shows": [
+        "t1",
+        "t4"
+      ]
+    },
+    {
+      "name": "a phase the plan lacks shows nothing",
+      "picked": [
+        {
+          "name": "Phase 1",
+          "id": "p1"
+        },
+        {
+          "name": "Phase 2",
+          "id": null
+        }
+      ],
+      "plan": [],
+      "tasks": [
+        {
+          "id": "t1",
+          "startTime": 2,
+          "endTime": 3
+        },
+        {
+          "id": "t2",
+          "startTime": 6,
+          "endTime": 8
+        },
+        {
+          "id": "t3",
+          "startTime": 20,
+          "endTime": 21
+        },
+        {
+          "id": "t4",
+          "startTime": 0,
+          "endTime": 0
+        }
+      ],
+      "found": [],
+      "shows": []
+    }
+  ]
+}

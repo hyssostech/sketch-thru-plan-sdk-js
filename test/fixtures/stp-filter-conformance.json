@@ -1,6 +1,6 @@
 {
   "about": "Generated from the C# SDK by SDK/Tests/StpFilterJsContractTests.cs (STP-1821). Do not edit. A text that ends in ... is .NET's or Newtonsoft's: only the words before the dots are STP's.",
-  "newestEntryVersion": 4,
+  "newestEntryVersion": 5,
   "filters": [
     {
       "name": "eq",
@@ -517,6 +517,13 @@
       "name": "echelon_by_task",
       "json": "{\"op\":\"in\",\"attr\":\"echelon_by_task\",\"values\":[\"none\",\"battalion\"]}",
       "written": "{\"op\":\"in\",\"attr\":\"echelon_by_task\",\"values\":[\"none\",\"battalion\"]}",
+      "errors": [],
+      "planIds": []
+    },
+    {
+      "name": "phase",
+      "json": "{\"op\":\"in\",\"attr\":\"phase\",\"values\":[\"Phase 1\",\" Phase 2 \"]}",
+      "written": "{\"op\":\"in\",\"attr\":\"phase\",\"values\":[\"Phase 1\",\" Phase 2 \"]}",
       "errors": [],
       "planIds": []
     },
@@ -1637,6 +1644,142 @@
       ]
     },
     {
+      "name": "part: phases",
+      "text": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"name\":\" Phase 2 \",\"id\":\" p2 \"},{\"name\":\"Phase 1\",\"id\":\"p1\",\"more\":1},{\"name\":\"Phase 2 again\",\"id\":\"p2\"}]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 1\",\"id\":\"p1\"},{\"name\":\"Phase 2\",\"id\":\"p2\"}]}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 1\",\"id\":\"p1\"},{\"name\":\"Phase 2\",\"id\":\"p2\"}]}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: phases, two of one name",
+      "text": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p9\"},{\"name\":\"Phase 2\",\"id\":\"p2\"}]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p2\"},{\"name\":\"Phase 2\",\"id\":\"p9\"}]}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p2\"},{\"name\":\"Phase 2\",\"id\":\"p9\"}]}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: phases, no id",
+      "text": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\"},{\"name\":\"Phase 2\",\"id\":\" \"}]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\"}]}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\"}]}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: phases, the rest dimmed",
+      "text": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p2\"}],\"mode\":\"dim\"}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p2\"}]}",
+              "restDimmed": true,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p2\"}],\"mode\":\"dim\"}]}"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "name": "part: phases, no name",
+      "text": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[{\"id\":\"p2\"}]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a phases part holds a phase with no name"
+        }
+      ]
+    },
+    {
+      "name": "part: phases, no items",
+      "text": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\"}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a phases part has no phases"
+        }
+      ]
+    },
+    {
+      "name": "part: phases, an empty list",
+      "text": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a filter part is not valid: a phases part needs at least one phase"
+        }
+      ]
+    },
+    {
+      "name": "part: phases, not an object",
+      "text": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"phases\",\"items\":[\"Phase 2\"]}]}",
+      "filters": [],
+      "skipped": [
+        {
+          "index": 0,
+          "name": "View",
+          "reason": "a phase of a phases part is not an object"
+        }
+      ]
+    },
+    {
       "name": "dim example: a view that dims its Slots, and one that hides",
       "text": "{\n  \"format\": \"stp-filters\",\n  \"v\": 2,\n  \"filters\": [\n    {\n      \"v\": 4,\n      \"id\": \"d\",\n      \"name\": \"Dimmed\",\n      \"parts\": [\n        {\n          \"kind\": \"slots\",\n          \"from\": 2,\n          \"to\": 5,\n          \"mode\": \"dim\"\n        }\n      ]\n    },\n    {\n      \"v\": 2,\n      \"id\": \"h\",\n      \"name\": \"Hidden\",\n      \"filter\": {\n        \"op\": \"eq\",\n        \"attr\": \"affiliation\",\n        \"value\": \"friend\"\n      }\n    }\n  ]\n}",
       "filters": [
@@ -2081,6 +2224,48 @@
           "reason": "'blink' is not a mode of a filter part"
         }
       ]
+    },
+    {
+      "name": "phases beside a window, and a view of the window alone",
+      "text": "{\"format\":\"stp-filters\",\"v\":2,\"filters\":[{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"},{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p2\"}]}]},{\"v\":2,\"id\":\"b2\",\"name\":\"Next\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5}]}]}",
+      "filters": [
+        {
+          "id": "a1",
+          "name": "View",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": true,
+              "dimmedChips": []
+            },
+            {
+              "fields": "{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p2\"}]}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":5,\"id\":\"a1\",\"name\":\"View\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5,\"mode\":\"dim\"},{\"kind\":\"phases\",\"items\":[{\"name\":\"Phase 2\",\"id\":\"p2\"}]}]}"
+        },
+        {
+          "id": "b2",
+          "name": "Next",
+          "description": null,
+          "filter": null,
+          "restDimmed": false,
+          "parts": [
+            {
+              "fields": "{\"kind\":\"slots\",\"from\":2,\"to\":5}",
+              "restDimmed": false,
+              "dimmedChips": []
+            }
+          ],
+          "written": "{\"v\":2,\"id\":\"b2\",\"name\":\"Next\",\"parts\":[{\"kind\":\"slots\",\"from\":2,\"to\":5}]}"
+        }
+      ],
+      "skipped": []
     }
   ],
   "entries": [

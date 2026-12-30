@@ -15,7 +15,25 @@ html, body {
     border: 1px solid gray;
     display: flex;
     align-items: center;
-}#messages {
+}
+/* Over the map, whose own controls go up to z-index 1000 */
+#phases {
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    width: 230px;
+    padding: 6px;
+    z-index: 1001;
+    background-color: lightgrey;
+    border: 1px solid gray;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+#phases input[type='number'] {
+    width: 50px;
+}
+#messages {
     position: absolute;
     top: 30px;
     left: 0;

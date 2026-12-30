@@ -75,4 +75,5 @@ export const STP_FILTER_TABLE: StpFilterTable = {
     {"name":"echelon_minus_1","attribute":"echelon"},
     {"name":"echelon_minus_2","attribute":"echelon"},
   ],
+  phaseColors: ["teal","orange","violet","magenta","brown","indigo"],
 };

@@ -28,6 +28,8 @@ export interface StpFilterSlot {
 export interface StpFilterTable {
   attributes: StpFilterAttribute[];
   slots: StpFilterSlot[];
+  /** The names of the phase colours, in the order new phases take them */
+  phaseColors: string[];
 }
 
 /** Every attribute a filter can test (generated from STP). */

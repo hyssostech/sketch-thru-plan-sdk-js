@@ -20,6 +20,7 @@ const FORMAT = 'stp-filters';
 const FILE_VERSION = 2; // the file, and an entry with nothing newer in it
 const UNITS_VERSION = 3; // an entry with several units, or a unit without its subordinates
 const DIM_VERSION = 4; // an entry that dims what it leaves out
+const PHASES_VERSION = 5; // an entry with phases
 
 /** A file that is not a filter file, or was written by a newer STP. */
 export class StpFilterFileException extends Error {
@@ -134,7 +135,7 @@ const viewFrom = (entry: unknown): StpSavedFilter => {
   if (!isObject(entry)) throw new StpFilterException(T.notAFilter);
   const version = versionOf(entry);
   if (version === null) throw new StpFilterException(T.versionNotANumber);
-  if (version > DIM_VERSION)
+  if (version > PHASES_VERSION)
     throw new StpFilterException(T.newerEntry(version));
   const name = scalar(entry.name);
   const parts = version >= 2 && Array.isArray(entry.parts) ? entry.parts : [];
@@ -155,6 +156,7 @@ const viewFrom = (entry: unknown): StpSavedFilter => {
 
 // The oldest entry version that holds the view, so an older STP reads what it can.
 const versionFor = (view: StpSavedFilter): number => {
+  if (view.parts.some((p) => p.kind === 'phases')) return PHASES_VERSION;
   if (view.filterRestDimmed || view.parts.some((p) => p.hasDim))
     return DIM_VERSION;
   return view.parts.some(needsUnitsVersion) ? UNITS_VERSION : FILE_VERSION;
@@ -181,7 +183,7 @@ const entryOf = (view: StpSavedFilter): JsonObject => {
  */
 export const StpFilterFile = {
   /** The newest entry version this SDK reads. A newer entry is skipped, and the rest of its file is read. */
-  newestEntryVersion: DIM_VERSION,
+  newestEntryVersion: PHASES_VERSION,
 
   /**
    * Reads a filter file. An entry that is newer, invalid, unnamed, without an id, there twice or bound to one plan is

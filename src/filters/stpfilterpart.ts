@@ -21,7 +21,8 @@ export type StpFilterPartKind =
   | 'preset'
   | 'tasks'
   | 'hidden'
-  | 'condition';
+  | 'condition'
+  | 'phases';
 
 /** A unit picked by designator, with or without its subordinates. */
 export interface StpPickedUnit {
@@ -33,6 +34,15 @@ export interface StpPickedUnit {
 export interface StpPickedTask {
   id: string;
   shown: string | null;
+}
+
+/**
+ * A phase that is on, by its name and, as a hint, its id (null: none). To find it in a plan, look for the id first, so a
+ * rename keeps it, and else for the name, ignoring case, so the view reads the same in another plan.
+ */
+export interface StpPickedPhase {
+  name: string;
+  id: string | null;
 }
 
 /** The fields of a part. Which are set depends on its kind; the rest hold their defaults. */
@@ -50,6 +60,7 @@ interface PartData {
   condition?: StpFilter;
   units?: StpPickedUnit[];
   tasks?: StpPickedTask[];
+  phases?: StpPickedPhase[];
 }
 
 const PANES = ['taskOrg', 'taskPane', 'syncMatrix'];
@@ -187,6 +198,27 @@ const tasksFrom = (o: JsonObject): PartData => {
   };
 };
 
+const phasesFrom = (o: JsonObject): PartData => {
+  const picked = list(o.items, T.phasesNoItems)
+    .map((p) => item(p, T.phaseNotObject))
+    .map((p) => ({ name: text(p.name), id: text(p.id) }));
+  if (picked.length === 0) throw notValid(T.phasesNone);
+  const phases = new Map<string, StpPickedPhase>();
+  for (const { name, id } of picked) {
+    if (isBlank(name)) throw notValid(T.phasesNoName);
+    const phase = { name: trim(name), id: isBlank(id) ? null : trim(id) };
+    // One id is one phase, by the first name it had; without an id, one name is one phase.
+    const key = phase.id === null ? `name|${phase.name}` : `id|${phase.id}`;
+    if (!phases.has(key)) phases.set(key, phase);
+  }
+  return {
+    kind: 'phases',
+    phases: [...phases.values()].sort(
+      (a, b) => ordinal(a.name, b.name) || ordinal(a.id ?? '', b.id ?? '')
+    )
+  };
+};
+
 const conditionFrom = (o: JsonObject): PartData => {
   if (!isObject(o.filter)) throw new StpFilterException(T.conditionNoFilter);
   return { kind: 'condition', condition: StpFilter.from(o.filter) };
@@ -222,6 +254,8 @@ const dataFrom = (o: JsonObject): PartData => {
       };
     case 'condition':
       return conditionFrom(o);
+    case 'phases':
+      return phasesFrom(o);
     default:
       throw new StpFilterException(T.partKind(kind));
   }
@@ -249,7 +283,7 @@ const familiesFrom = (o: JsonObject, kind: StpFilterPartKind): string[] => {
 
 /**
  * One part of a saved view: a pane's column filter, the Sync Matrix slots, the quick-filter chips, picked units, a
- * pre-defined Map filter, picked tasks, hidden symbols, or a composed condition.
+ * pre-defined Map filter, picked tasks, hidden symbols, a composed condition, or the plan's phases that are on.
  */
 export class StpFilterPart {
   readonly kind: StpFilterPartKind;
@@ -275,6 +309,8 @@ export class StpFilterPart {
   readonly pickedUnits: readonly StpPickedUnit[];
   /** A tasks part's tasks, in the order of `values` */
   readonly pickedTasks: readonly StpPickedTask[];
+  /** A phases part's phases, in ordinal order of name, then id. A task that is in any of them (StpPhase.contains) passes */
+  readonly pickedPhases: readonly StpPickedPhase[];
   /** True when what fails the part is dimmed and stays; false when it is hidden */
   readonly restDimmed: boolean;
   /** The chip families ("Affiliation") whose rest is dimmed; empty for any other part */
@@ -298,6 +334,7 @@ export class StpFilterPart {
     this.condition = data.condition ?? null;
     this.pickedUnits = data.units ?? [];
     this.pickedTasks = data.tasks ?? [];
+    this.pickedPhases = data.phases ?? [];
     this.restDimmed = restDimmed;
     this.dimmedChips = dimmedChips;
   }
@@ -393,6 +430,13 @@ export const partFields = (part: StpFilterPart): JsonObject => {
       return { kind, ids: part.values };
     case 'condition':
       return { kind, filter: part.condition!.toObject() };
+    case 'phases':
+      return {
+        kind,
+        items: part.pickedPhases.map((p) =>
+          p.id === null ? { name: p.name } : { name: p.name, id: p.id }
+        )
+      };
   }
 };
 

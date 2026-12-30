@@ -1,6 +1,6 @@
 # Sketch-Thru-Plan Change Log
 ## Version 0.7.0 - STP 5.12.1 surface; a clear refusal from an older STP
-- Works with STP 5.9.9 and later; the newest surface needs STP 5.12.1. Contract 0.9.14. The README has the table.
+- Works with STP 5.9.9 and later; the newest surface needs STP 5.12.1. Contract 0.9.15. The README has the table.
   0.6.17 was not published, so this version also carries its changes, the BREAKING one included
 - Upgrade the plugins together with the SDK: plugins published before this version accept only SDK 0.6.x, so npm
   refuses them beside 0.7.0 (`ERESOLVE`). The first versions that accept 0.7.0 are arcgis 0.1.5, googlemaps 0.1.3,
@@ -14,6 +14,12 @@
 - Filters (STP-1821): `StpFilter`, `StpFilterPart`, `StpSavedFilter`, `StpFilterFile` and `StpStoredView` read, check
   and write STP's filters in the client. `HyssosTech.Sdk.STP` 0.7.0 has the same classes, and a filter file written by
   one SDK reads the same in the other (STP-2103)
+- Phases of the plan (STP 5.12.1, STP-2100), matching `HyssosTech.Sdk.STP` 0.7.0: `getPhases`, `addPhase`, `updatePhase`,
+  `deletePhase`, `onPhaseAdded`, `onPhaseModified`, `onPhaseDeleted`, and `StpPhase`, `StpPhaseInput`,
+  `StpPhaseOutcome`, `StpPhaseStatus` and `STP_PHASE_COLORS`. `baseVersion` is the phase's `dbVersion`. The Scenario sample
+  has a phases panel
+- A saved view can hold the phases that are on: `StpFilterPart` reads and writes kind `phases` (`pickedPhases`), in an
+  entry of version 5. An SDK or an STP without phases skips such a view and reads the rest of the file
 - Calling an older STP (STP-2103): a method the connected STP does not serve now rejects with
   `StpMethodNotServedError`, which names the method and the first STP release that serves it. Other refusals are a
   `StpRefusalError`, with STP's text unchanged. Both extend `Error`, so existing handlers still work
@@ -24,6 +30,9 @@
 - OpenRPC contract (STP-1823, Q782): `NamingLayerStamp.also_stored`, the stamp list, is gone; the
   engine sends `publish_id` and `also_stored_publishes` instead. A plan `PublishNaming` `baseStamp`
   may carry the plan as `STAMP@PLAN_ID`: the engine then refuses a publish into any other plan.
+- OpenRPC contract 0.9.15 (STP-2100): methods `GetPhases`, `AddPhase`, `UpdatePhase` and `DeletePhase`, events
+  `PhaseAdded`, `PhaseModified` and `PhaseDeleted`, schemas `Phase`, `PhaseInput` and `PhaseResult`. A phase's `color` is
+  open text; `x-stpKnownValues` lists the names known now. Call-validation rules 1.0.13 cover the three writes
 - OpenRPC contract 0.9.14 (STP-1823): `NamingLayerEffect` gains `plans_unknown` (global target:
   the engine could not tell a plan's identity, so it gives no `sessions_reached` count). A refused
   `PublishNaming` notice's plan-layer `plan_id` names the plan loaded now; a client ends its plan

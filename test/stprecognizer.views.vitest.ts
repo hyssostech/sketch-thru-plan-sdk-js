@@ -1,10 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { StpRecognizer } from '../src/stprecognizer.ts';
-import { StpWebSocketsConnector } from '../src/stpconnector.ts';
-import type { IStpConnector } from '../src/interfaces/IStpConnector';
 import { StpFilter, StpSavedFilter, StpStoredView } from '../src/filters/index.ts';
+import { CONTRACT, read, stepBreaches, wire, type Json } from './recorded-answers.ts';
 
 /**
  * STP-1821 D: the saved views of This plan and of the Shared library. test/fixtures/stp-view-answers.json is recorded from
@@ -12,38 +9,8 @@ import { StpFilter, StpSavedFilter, StpStoredView } from '../src/filters/index.t
  * the session hears. These tests replay it: nothing STP sends is written here.
  */
 
-type Json = Record<string, any>;
-const read = (...file: string[]): Json => JSON.parse(fs.readFileSync(path.join(process.cwd(), ...file), 'utf8'));
 const RECORDED = read('test', 'fixtures', 'stp-view-answers.json');
-const CONTRACT = read('json-api', 'sketch-thru-plan-api.json');
 const stepOf = (name: string): Json => RECORDED.steps.find((s: Json) => s.name === name)!;
-
-type Wire = IStpConnector & { sent: Json[]; solvables: string[] };
-
-// A connector that answers as the WebSockets one does: a refused request rejects with the reason.
-const wire = (step?: Json): Wire => {
-  const w: Wire = {
-    name: undefined,
-    isConnected: false,
-    sent: [],
-    solvables: [],
-    onInform: undefined,
-    onRequest: undefined,
-    onError: undefined,
-    connect: async (_name, solvables) => {
-      Object.assign(w, { isConnected: true, solvables });
-      return 'S';
-    },
-    disconnect: async () => undefined,
-    inform: async () => undefined,
-    request: async (msg: string) => {
-      w.sent.push(JSON.parse(msg));
-      if (!step!.success) throw StpWebSocketsConnector.refusalError(step!.result);
-      return step!.result;
-    }
-  };
-  return w;
-};
 
 const friend = StpFilter.parse('{"op":"eq","attr":"affiliation","value":"friend"}');
 const hostile = StpFilter.parse('{"op":"eq","attr":"affiliation","value":"hostile"}');
@@ -147,37 +114,8 @@ describe('saved view events (STP-1821)', () => {
 });
 
 describe('the contract says what the engine sends (STP-1821)', () => {
-  const resolve = (s: Json): Json => (s.$ref ? CONTRACT.components.schemas[s.$ref.replace('#/components/schemas/', '')] : s);
-  const typeOf = (v: unknown) => (v === null ? 'null' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'integer' : typeof v);
-
-  /** Where `value` breaks `schema`; a property the schema does not list is a breach too. */
-  function breaches(value: any, raw: Json, at: string): string[] {
-    const schema = resolve(raw);
-    if (schema.oneOf) return schema.oneOf.some((s: Json) => breaches(value, s, at).length === 0) ? [] : [`${at}: no oneOf fits`];
-    if (schema.type && ![schema.type].flat().includes(typeOf(value))) return [`${at}: ${typeOf(value)} is not ${schema.type}`];
-    if (schema.enum && !schema.enum.includes(value)) return [`${at}: ${value} is not listed`];
-    if (typeOf(value) === 'array') return value.flatMap((v: any, i: number) => breaches(v, schema.items, `${at}[${i}]`));
-    if (typeOf(value) !== 'object') return [];
-    const missing = (schema.required ?? []).filter((k: string) => !(k in value)).map((k: string) => `${at}.${k} is missing`);
-    if (!schema.properties) return missing;
-    return [...missing, ...Object.keys(value).flatMap((k) =>
-      k in schema.properties ? breaches(value[k], schema.properties[k], `${at}.${k}`) : [`${at}.${k} is not in the contract`])];
-  }
-  const paramBreaches = (params: Json, declared: Json[], at: string) =>
-    breaches(params, { type: 'object', properties: Object.fromEntries(declared.map((p) => [p.name, p.schema])) }, at);
-
   it.each(RECORDED.steps.map((s: Json) => [s.name, s]))('%s: request, answer and events fit it', (_name, step: any) => {
-    const method = CONTRACT.methods.find((m: Json) => m.name === step.request.method);
-    expect(method, step.request.method).toBeDefined();
-    const bad = paramBreaches(step.request.params, method.params, 'params');
-    if (step.success) bad.push(...breaches(step.result, method.result.schema, 'result'));
-    for (const e of step.peerHears) {
-      expect(method['x-stpEmits'].map((x: Json) => x.event)).toContain(e.method);
-      const event = CONTRACT['x-stpEvents'].find((x: Json) => x.name === e.method);
-      bad.push(...paramBreaches(e.params, event.params, e.method));
-      expect(Object.keys(e.params)).toEqual(event.params.map((p: Json) => p.name));
-    }
-    expect(bad).toEqual([]);
+    expect(stepBreaches(step)).toEqual([]);
   });
 
   it("lists the engine's own statuses", () => {

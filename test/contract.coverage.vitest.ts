@@ -20,7 +20,7 @@ const NOT_SENT: Record<string, string> = {
 const NOT_HANDLED: Record<string, string> = {};
 
 const isSent = (name: string) =>
-  new RegExp(`(?:informStp|requestStp|writeView)\\(\\s*['"]${name}['"]|method: ["']${name}["']`).test(SOURCE);
+  new RegExp(`(?:informStp|requestStp|writeView|writePhase)\\(\\s*['"]${name}['"]|method: ["']${name}["']`).test(SOURCE);
 // Dispatched by name, and subscribed to while its handler is set
 const isHandled = (name: string) => {
   if (!new RegExp(`msg\\.method === ['"]${name}['"]`).test(SOURCE)) return false;

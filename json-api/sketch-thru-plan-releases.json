@@ -1,6 +1,6 @@
 {
   "about": "The first STP release that serves each method and event of sketch-thru-plan-api.json, from the public release notes. UNKNOWN: no public text says.",
-  "contract": "0.9.14",
+  "contract": "0.9.15",
   "releases": [
     {
       "release": "5.12.1",
@@ -14,14 +14,21 @@
         "DeletePlanView",
         "ListSharedViews",
         "PublishSharedView",
-        "DeleteSharedView"
+        "DeleteSharedView",
+        "GetPhases",
+        "AddPhase",
+        "UpdatePhase",
+        "DeletePhase"
       ],
       "events": [
         "NamingChanged",
         "PlanViewAdded",
         "PlanViewModified",
         "PlanViewDeleted",
-        "SharedViewChanged"
+        "SharedViewChanged",
+        "PhaseAdded",
+        "PhaseModified",
+        "PhaseDeleted"
       ]
     },
     {

@@ -51,6 +51,19 @@
       <input type="radio" name="role" id="eng" value="ENG">
       <label for="eng">ENG</label>
     </div>
+    <div id="phases">
+      <label>Phases:</label>
+      <select id="phaseList" size="6"></select>
+      <input type="text" id="phaseName" placeholder="Name" />
+      <label>Slots <input type="number" id="phaseStart" min="0" value="0" /> to <input type="number" id="phaseEnd" min="0" value="4" /></label>
+      <select id="phaseColor"></select>
+      <div>
+        <input type="button" id="phaseAdd" value="Add" />
+        <input type="button" id="phaseUpdate" value="Update" />
+        <input type="button" id="phaseDelete" value="Delete" />
+        <input type="button" id="phaseUndo" value="Undo last" />
+      </div>
+    </div>
     <div id="messages"></div>
     <div id="map">Loading app...</div>
     <script type="application/javascript" src="../../plugins/maps/leaflet/dist/leaflet-bundle-min.js"></script>

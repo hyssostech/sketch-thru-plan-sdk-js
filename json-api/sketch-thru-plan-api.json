@@ -2,7 +2,7 @@
   "openrpc": "2.0.0",
   "info": {
     "title": "Sketch-thru-Plan API",
-    "version": "0.9.14"
+    "version": "0.9.15"
   },
   "methods": [
     {
@@ -1200,6 +1200,12 @@
           "to": "session"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "one per phase in the content, also one that replaces a resident phase (never PhaseModified)",
+          "to": "session"
+        },
+        {
           "event": "SymbolDeleted",
           "when": "may",
           "condition": "one per symbol in the content carrying the deletion version (fsdb_version 0)",
@@ -1233,6 +1239,12 @@
           "event": "CoaDeleted",
           "when": "may",
           "condition": "one per COA in the content carrying the deletion version (fsdb_version 0)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseDeleted",
+          "when": "may",
+          "condition": "one per phase in the content carrying the deletion version (fsdb_version 0)",
           "to": "session"
         },
         {
@@ -1431,6 +1443,12 @@
           "to": "session"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "one per phase in the content, also one that replaces a resident phase (never PhaseModified)",
+          "to": "session"
+        },
+        {
           "event": "SymbolDeleted",
           "when": "may",
           "condition": "one per symbol in the content carrying the deletion version (fsdb_version 0)",
@@ -1464,6 +1482,12 @@
           "event": "CoaDeleted",
           "when": "may",
           "condition": "one per COA in the content carrying the deletion version (fsdb_version 0)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseDeleted",
+          "when": "may",
+          "condition": "one per phase in the content carrying the deletion version (fsdb_version 0)",
           "to": "session"
         },
         {
@@ -1703,6 +1727,12 @@
           "to": "caller"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "one per live phase in the scenario",
+          "to": "caller"
+        },
+        {
           "event": "InkProcessed",
           "when": "may",
           "condition": "one per replayed symbol this client created, just before its SymbolAdded",
@@ -1787,6 +1817,12 @@
           "to": "caller"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "replay first, as JoinScenarioSession: one per live phase in the scenario",
+          "to": "caller"
+        },
+        {
           "event": "SymbolAdded",
           "when": "may",
           "condition": "one per symbol in the content, also one that replaces a resident symbol (never SymbolModified)",
@@ -1823,6 +1859,12 @@
           "to": "session"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "one per phase in the content, also one that replaces a resident phase (never PhaseModified)",
+          "to": "session"
+        },
+        {
           "event": "SymbolDeleted",
           "when": "may",
           "condition": "one per symbol in the content carrying the deletion version (fsdb_version 0)",
@@ -1856,6 +1898,12 @@
           "event": "CoaDeleted",
           "when": "may",
           "condition": "one per COA in the content carrying the deletion version (fsdb_version 0)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseDeleted",
+          "when": "may",
+          "condition": "one per phase in the content carrying the deletion version (fsdb_version 0)",
           "to": "session"
         },
         {
@@ -6396,6 +6444,12 @@
           "to": "session"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "one per phase in the content, also one that replaces a resident phase (never PhaseModified)",
+          "to": "session"
+        },
+        {
           "event": "SymbolDeleted",
           "when": "may",
           "condition": "one per symbol in the content carrying the deletion version (fsdb_version 0)",
@@ -6429,6 +6483,12 @@
           "event": "CoaDeleted",
           "when": "may",
           "condition": "one per COA in the content carrying the deletion version (fsdb_version 0)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseDeleted",
+          "when": "may",
+          "condition": "one per phase in the content carrying the deletion version (fsdb_version 0)",
           "to": "session"
         },
         {
@@ -7058,6 +7118,12 @@
           "to": "session"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "one per phase in the content, also one that replaces a resident phase (never PhaseModified)",
+          "to": "session"
+        },
+        {
           "event": "SymbolDeleted",
           "when": "may",
           "condition": "one per symbol in the content carrying the deletion version (fsdb_version 0)",
@@ -7091,6 +7157,12 @@
           "event": "CoaDeleted",
           "when": "may",
           "condition": "one per COA in the content carrying the deletion version (fsdb_version 0)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseDeleted",
+          "when": "may",
+          "condition": "one per phase in the content carrying the deletion version (fsdb_version 0)",
           "to": "session"
         },
         {
@@ -7991,6 +8063,12 @@
           "to": "caller"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "replay first, as JoinScenarioSession: one per live phase in the scenario",
+          "to": "caller"
+        },
+        {
           "event": "SymbolAdded",
           "when": "may",
           "condition": "one per symbol in the content, also one that replaces a resident symbol (never SymbolModified)",
@@ -8027,6 +8105,12 @@
           "to": "session"
         },
         {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "one per phase in the content, also one that replaces a resident phase (never PhaseModified)",
+          "to": "session"
+        },
+        {
           "event": "SymbolDeleted",
           "when": "may",
           "condition": "one per symbol in the content carrying the deletion version (fsdb_version 0)",
@@ -8060,6 +8144,12 @@
           "event": "CoaDeleted",
           "when": "may",
           "condition": "one per COA in the content carrying the deletion version (fsdb_version 0)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseDeleted",
+          "when": "may",
+          "condition": "one per phase in the content carrying the deletion version (fsdb_version 0)",
           "to": "session"
         },
         {
@@ -8928,7 +9018,7 @@
     },
     {
       "name": "UndoLastOp",
-      "description": "Undo the last operation applied to one object - a symbol, task, task org unit or relationship - identified by poid. STP replays the effect to every client in the session as ordinary events carrying isUndo = true - *Deleted for an undone add, *Modified with the previous state for an undone change, *Added for an undone delete - so a client that already handles the Added/Modified/Deleted events needs no extra handling. Each call undoes one operation; call it again to go further back. AddTask is followed at once by a change to the task, so undoing a task add takes two calls (TaskModified, then TaskDeleted). Fire and forget. An unknown or missing poid is silently ignored. Engines before STP-1080 send no event for an undo (read the object back with GetPoidObject), and engines before STP-1083 fail JoinScenarioSession and GetScenarioContent after an undone add.",
+      "description": "Undo the last operation applied to one object - a symbol, task, task org unit, relationship or phase - identified by poid. STP replays the effect to every client in the session as ordinary events carrying isUndo = true - *Deleted for an undone add, *Modified with the previous state for an undone change, *Added for an undone delete - so a client that already handles the Added/Modified/Deleted events needs no extra handling. Each call undoes one operation; call it again to go further back. AddTask is followed at once by a change to the task, so undoing a task add takes two calls (TaskModified, then TaskDeleted). Fire and forget. An unknown or missing poid is silently ignored. Engines before STP-1080 send no event for an undo (read the object back with GetPoidObject), and engines before STP-1083 fail JoinScenarioSession and GetScenarioContent after an undone add.",
       "x-stpSafety": "write",
       "x-stpInform": true,
       "x-stpEmits": [
@@ -9002,6 +9092,24 @@
           "event": "TaskOrgRelationshipDeleted",
           "when": "may",
           "condition": "the undone operation added a task org relationship (isUndo = true)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseAdded",
+          "when": "may",
+          "condition": "the undone operation deleted a phase (isUndo = true)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseModified",
+          "when": "may",
+          "condition": "the undone operation changed a phase (isUndo = true)",
+          "to": "session"
+        },
+        {
+          "event": "PhaseDeleted",
+          "when": "may",
+          "condition": "the undone operation added a phase (isUndo = true)",
           "to": "session"
         }
       ],
@@ -10692,6 +10800,623 @@
                 "action": "deleted",
                 "id": "s1",
                 "view": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GetPhases",
+      "description": "Return the phases of the plan (STP-2100): the named, coloured ranges of time slots its planners share. Read them after connecting and after NewScenario, and follow PhaseAdded, PhaseModified and PhaseDeleted. They come in no promised order: sort them by startTime to show them. Read-only. Engines before 5.12.1 answer No handler (success=false).",
+      "x-stpSafety": "read",
+      "x-stpEmits": [],
+      "params": [],
+      "result": {
+        "name": "phases",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Phase"
+          }
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "no active scenario, or a plan with no phase",
+          "outcome": "accepted",
+          "note": "success, result []"
+        }
+      ],
+      "examples": [
+        {
+          "name": "GetPhases",
+          "description": "A plan with two phases, one with a client's own property. Recorded from the engine's own code; versions and times replaced.",
+          "params": [],
+          "result": {
+            "name": "phases",
+            "value": [
+              {
+                "fsTYPE": "plan_phase",
+                "poid": "p1",
+                "name": "Phase 1",
+                "startTime": 1,
+                "endTime": 4,
+                "color": "magenta",
+                "description": "Shape",
+                "dbTimestamp": "639334738694424001",
+                "dbCreationTimestamp": "639334738694424001",
+                "dbVersion": "vVERSION1",
+                "extensions": {
+                  "producer": "plan-7"
+                }
+              },
+              {
+                "fsTYPE": "plan_phase",
+                "poid": "idGIVEN1",
+                "name": "Phase 2",
+                "startTime": 5,
+                "endTime": 9,
+                "color": "orange",
+                "description": "",
+                "dbTimestamp": "639334738694424002",
+                "dbCreationTimestamp": "639334738694424002",
+                "dbVersion": "vVERSION2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AddPhase",
+      "description": "Add a phase to the plan (STP-2100). STP gives it an id when none is sent, and chooses a colour when none is sent. An add under the id of a phase that was deleted brings that phase back, with what is sent now. Answers a PhaseResult: done with the stored phase, name_taken with the phase that has the name, stale when the plan holds that id, no_scenario when the session has no active scenario. A write that ran answers success true, refused or not: check status. success is false only when the call failed or could not be read (no phase, a blank name, no startTime or endTime, a start after the end, a colour that is not a known one). Engines before 5.12.1 answer No handler (success=false).",
+      "x-stpSafety": "write",
+      "x-stpEmits": [
+        {
+          "event": "PhaseAdded",
+          "when": "if",
+          "condition": "the answer is done",
+          "to": "session"
+        },
+        {
+          "event": "StpMessage",
+          "when": "if",
+          "condition": "the call fails (success false); a refusal by status sends none",
+          "to": "caller"
+        }
+      ],
+      "params": [
+        {
+          "name": "phase",
+          "description": "The phase: its name, startTime and endTime, and what else is known of it.",
+          "schema": {
+            "$ref": "#/components/schemas/PhaseInput"
+          }
+        }
+      ],
+      "result": {
+        "name": "phaseResult",
+        "schema": {
+          "$ref": "#/components/schemas/PhaseResult"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "a colour that is not a known one",
+          "outcome": "refused",
+          "message": "AddPhase: 'blue' is not a phase colour: teal, orange, violet, magenta, brown, indigo",
+          "note": "success false; a phase already stored with such a colour can still be changed, see UpdatePhase"
+        },
+        {
+          "when": "missing startTime or endTime",
+          "outcome": "refused",
+          "message": "AddPhase: missing 'phase.startTime' - send the first and the last time slot",
+          "note": "success false; the message names the method called and the missing one"
+        },
+        {
+          "when": "another phase of the plan has the name, ignoring case",
+          "outcome": "refused",
+          "message": "Another phase is called Phase 1. Nothing was stored.",
+          "note": "success true, status name_taken, with the phase that has it"
+        },
+        {
+          "when": "no active scenario",
+          "outcome": "refused",
+          "message": "'Phase 1' was not added: this session has no plan to store it in. Nothing was stored.",
+          "note": "success true, status no_scenario"
+        }
+      ],
+      "examples": [
+        {
+          "name": "AddPhase",
+          "description": "A new phase with a client's own property, and what another client of the session hears. Recorded from the engine's own code; versions and times replaced.",
+          "params": [
+            {
+              "name": "phase",
+              "value": {
+                "poid": "p1",
+                "name": "Phase 1",
+                "startTime": 1,
+                "endTime": 4,
+                "color": "magenta",
+                "description": "Shape",
+                "extensions": {
+                  "producer": "plan-7"
+                }
+              }
+            }
+          ],
+          "result": {
+            "name": "phaseResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "phase": {
+                "fsTYPE": "plan_phase",
+                "poid": "p1",
+                "name": "Phase 1",
+                "startTime": 1,
+                "endTime": 4,
+                "color": "magenta",
+                "description": "Shape",
+                "dbTimestamp": "639334738694424001",
+                "dbCreationTimestamp": "639334738694424001",
+                "dbVersion": "vVERSION1",
+                "extensions": {
+                  "producer": "plan-7"
+                }
+              }
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PhaseAdded",
+              "params": {
+                "poid": "p1",
+                "phase": {
+                  "fsTYPE": "plan_phase",
+                  "poid": "p1",
+                  "name": "Phase 1",
+                  "startTime": 1,
+                  "endTime": 4,
+                  "color": "magenta",
+                  "description": "Shape",
+                  "dbTimestamp": "639334738694424001",
+                  "dbCreationTimestamp": "639334738694424001",
+                  "dbVersion": "vVERSION1",
+                  "extensions": {
+                    "producer": "plan-7"
+                  }
+                },
+                "isUndo": false,
+                "batchId": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "AddPhase, the id and the colour left to STP",
+          "description": "Only the name and the slots are sent. Recorded from the engine's own code; versions and times replaced.",
+          "params": [
+            {
+              "name": "phase",
+              "value": {
+                "name": "Phase 2",
+                "startTime": 5,
+                "endTime": 9
+              }
+            }
+          ],
+          "result": {
+            "name": "phaseResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "phase": {
+                "fsTYPE": "plan_phase",
+                "poid": "idGIVEN1",
+                "name": "Phase 2",
+                "startTime": 5,
+                "endTime": 9,
+                "color": "orange",
+                "description": "",
+                "dbTimestamp": "639334738694424002",
+                "dbCreationTimestamp": "639334738694424002",
+                "dbVersion": "vVERSION2"
+              }
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PhaseAdded",
+              "params": {
+                "poid": "idGIVEN1",
+                "phase": {
+                  "fsTYPE": "plan_phase",
+                  "poid": "idGIVEN1",
+                  "name": "Phase 2",
+                  "startTime": 5,
+                  "endTime": 9,
+                  "color": "orange",
+                  "description": "",
+                  "dbTimestamp": "639334738694424002",
+                  "dbCreationTimestamp": "639334738694424002",
+                  "dbVersion": "vVERSION2"
+                },
+                "isUndo": false,
+                "batchId": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "AddPhase under a deleted phase's id",
+          "description": "The phase is back, under its own id. Recorded from the engine's own code; versions and times replaced.",
+          "params": [
+            {
+              "name": "phase",
+              "value": {
+                "poid": "p1",
+                "name": "Phase 1",
+                "startTime": 1,
+                "endTime": 4,
+                "color": "magenta",
+                "description": "Shape"
+              }
+            }
+          ],
+          "result": {
+            "name": "phaseResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "phase": {
+                "fsTYPE": "plan_phase",
+                "poid": "p1",
+                "name": "Phase 1",
+                "startTime": 1,
+                "endTime": 4,
+                "color": "magenta",
+                "description": "Shape",
+                "dbTimestamp": null,
+                "dbCreationTimestamp": null,
+                "dbVersion": "vVERSION4"
+              }
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PhaseAdded",
+              "params": {
+                "poid": "p1",
+                "phase": {
+                  "fsTYPE": "plan_phase",
+                  "poid": "p1",
+                  "name": "Phase 1",
+                  "startTime": 1,
+                  "endTime": 4,
+                  "color": "magenta",
+                  "description": "Shape",
+                  "dbTimestamp": null,
+                  "dbCreationTimestamp": null,
+                  "dbVersion": "vVERSION4"
+                },
+                "isUndo": false,
+                "batchId": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UpdatePhase",
+      "description": "Change a phase of the plan (STP-2100), found by its poid; a rename, a move and another colour are each a change. It replaces the whole phase, except its extensions: leave them out and the stored ones stay. It is stored only while baseVersion is still the stored phase's dbVersion. Answers a PhaseResult: done with the stored phase, stale with the version someone else wrote (nothing is stored: re-apply the change to it and send its dbVersion), gone when the plan no longer holds it, name_taken with the phase that has the new name. A colour is checked only when it changes, so one a later STP wrote can be sent back. A write that ran answers success true, refused or not: check status. success is false only when the call failed or could not be read (a blank poid or baseVersion, a blank name, no startTime or endTime, a start after the end, a new colour that is not a known one). Engines before 5.12.1 answer No handler (success=false).",
+      "x-stpSafety": "write",
+      "x-stpEmits": [
+        {
+          "event": "PhaseModified",
+          "when": "if",
+          "condition": "the answer is done and the phase changed",
+          "to": "session"
+        },
+        {
+          "event": "StpMessage",
+          "when": "if",
+          "condition": "the call fails (success false); a refusal by status sends none",
+          "to": "caller"
+        }
+      ],
+      "params": [
+        {
+          "name": "phase",
+          "description": "The phase as it is to be stored, with its poid.",
+          "schema": {
+            "$ref": "#/components/schemas/PhaseInput"
+          }
+        },
+        {
+          "name": "baseVersion",
+          "description": "The dbVersion of the phase the change was made from. Required: a blank one fails the call.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "phaseResult",
+        "schema": {
+          "$ref": "#/components/schemas/PhaseResult"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "someone wrote the phase since it was read",
+          "outcome": "refused",
+          "message": "'Seize' was changed by someone since you read it. Nothing was stored.",
+          "note": "success true, status stale, with the version they wrote"
+        },
+        {
+          "when": "blank or missing baseVersion",
+          "outcome": "refused",
+          "message": "UpdatePhase: missing 'baseVersion' - send the dbVersion of the phase the change was made from",
+          "note": "success false; the message names the method called"
+        }
+      ],
+      "examples": [
+        {
+          "name": "UpdatePhase",
+          "description": "A phase renamed, moved and recoloured at its stored version. The extensions were left out, and the stored ones stay. Recorded from the engine's own code; versions and times replaced.",
+          "params": [
+            {
+              "name": "phase",
+              "value": {
+                "poid": "p1",
+                "name": "Seize",
+                "startTime": 2,
+                "endTime": 6,
+                "color": "indigo",
+                "description": "Seize the bridge"
+              }
+            },
+            {
+              "name": "baseVersion",
+              "value": "vVERSION1"
+            }
+          ],
+          "result": {
+            "name": "phaseResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "phase": {
+                "fsTYPE": "plan_phase",
+                "poid": "p1",
+                "name": "Seize",
+                "startTime": 2,
+                "endTime": 6,
+                "color": "indigo",
+                "description": "Seize the bridge",
+                "dbTimestamp": "639334738694424003",
+                "dbCreationTimestamp": "639334738694424001",
+                "dbVersion": "vVERSION3",
+                "extensions": {
+                  "producer": "plan-7"
+                }
+              }
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PhaseModified",
+              "params": {
+                "poid": "p1",
+                "phase": {
+                  "fsTYPE": "plan_phase",
+                  "poid": "p1",
+                  "name": "Seize",
+                  "startTime": 2,
+                  "endTime": 6,
+                  "color": "indigo",
+                  "description": "Seize the bridge",
+                  "dbTimestamp": "639334738694424003",
+                  "dbCreationTimestamp": "639334738694424001",
+                  "dbVersion": "vVERSION3",
+                  "extensions": {
+                    "producer": "plan-7"
+                  }
+                },
+                "isUndo": false,
+                "batchId": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "UpdatePhase at an old version",
+          "description": "Someone else changed the phase first: nothing is stored. Recorded from the engine's own code; versions and times replaced.",
+          "params": [
+            {
+              "name": "phase",
+              "value": {
+                "poid": "p1",
+                "name": "Mine",
+                "startTime": 2,
+                "endTime": 5,
+                "color": "teal",
+                "description": "Shape"
+              }
+            },
+            {
+              "name": "baseVersion",
+              "value": "vVERSION1"
+            }
+          ],
+          "result": {
+            "name": "phaseResult",
+            "value": {
+              "status": "stale",
+              "message": "'Seize' was changed by someone since you read it. Nothing was stored.",
+              "phase": {
+                "fsTYPE": "plan_phase",
+                "poid": "p1",
+                "name": "Seize",
+                "startTime": 2,
+                "endTime": 6,
+                "color": "indigo",
+                "description": "Seize the bridge",
+                "dbTimestamp": "639334738694424003",
+                "dbCreationTimestamp": "639334738694424001",
+                "dbVersion": "vVERSION3",
+                "extensions": {
+                  "producer": "plan-7"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "UpdatePhase with a colour this contract does not list",
+          "description": "The stored colour is sent back, so it is kept. Recorded from the engine's own code; versions and times replaced.",
+          "params": [
+            {
+              "name": "phase",
+              "value": {
+                "poid": "p9",
+                "name": "Later",
+                "startTime": 7,
+                "endTime": 9,
+                "color": "puce",
+                "description": "Shape"
+              }
+            },
+            {
+              "name": "baseVersion",
+              "value": "vVERSION5"
+            }
+          ],
+          "result": {
+            "name": "phaseResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "phase": {
+                "fsTYPE": "plan_phase",
+                "poid": "p9",
+                "name": "Later",
+                "startTime": 7,
+                "endTime": 9,
+                "color": "puce",
+                "description": "Shape",
+                "dbTimestamp": "639334738694424005",
+                "dbCreationTimestamp": "639334738694424004",
+                "dbVersion": "vVERSION6"
+              }
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PhaseModified",
+              "params": {
+                "poid": "p9",
+                "phase": {
+                  "fsTYPE": "plan_phase",
+                  "poid": "p9",
+                  "name": "Later",
+                  "startTime": 7,
+                  "endTime": 9,
+                  "color": "puce",
+                  "description": "Shape",
+                  "dbTimestamp": "639334738694424005",
+                  "dbCreationTimestamp": "639334738694424004",
+                  "dbVersion": "vVERSION6"
+                },
+                "isUndo": false,
+                "batchId": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DeletePhase",
+      "description": "Delete a phase of the plan (STP-2100), only while baseVersion is still the stored phase's dbVersion. No task or symbol is touched. Answers a PhaseResult: done, stale with the version someone else wrote (nothing is deleted), gone when the plan no longer holds it. A write that ran answers success true, refused or not: check status. success is false only when the call failed or could not be read (a blank id or baseVersion). Engines before 5.12.1 answer No handler (success=false).",
+      "x-stpSafety": "destructive",
+      "x-stpEmits": [
+        {
+          "event": "PhaseDeleted",
+          "when": "if",
+          "condition": "the answer is done",
+          "to": "session"
+        },
+        {
+          "event": "StpMessage",
+          "when": "if",
+          "condition": "the call fails (success false); a refusal by status sends none",
+          "to": "caller"
+        }
+      ],
+      "params": [
+        {
+          "name": "id",
+          "description": "The phase's poid.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "baseVersion",
+          "description": "The dbVersion of the phase the change was made from. Required: a blank one fails the call.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "phaseResult",
+        "schema": {
+          "$ref": "#/components/schemas/PhaseResult"
+        }
+      },
+      "x-stpEdgeCases": [
+        {
+          "when": "the plan no longer holds the phase",
+          "outcome": "refused",
+          "message": "The phase is no longer in this plan: someone deleted it. Nothing was stored.",
+          "note": "success true, status gone"
+        }
+      ],
+      "examples": [
+        {
+          "name": "DeletePhase",
+          "description": "A phase deleted at its stored version. Recorded from the engine's own code; versions and times replaced.",
+          "params": [
+            {
+              "name": "id",
+              "value": "p1"
+            },
+            {
+              "name": "baseVersion",
+              "value": "vVERSION1"
+            }
+          ],
+          "result": {
+            "name": "phaseResult",
+            "value": {
+              "status": "done",
+              "message": null,
+              "phase": null
+            }
+          },
+          "x-stpEventsObserved": [
+            {
+              "event": "PhaseDeleted",
+              "params": {
+                "poid": "p1",
+                "isUndo": false,
+                "batchId": null
               }
             }
           ]
@@ -12530,6 +13255,186 @@
           "reason",
           "views"
         ]
+      },
+      "PhaseInput": {
+        "type": "object",
+        "description": "A phase as a client sends it. A Phase can be sent back as it was read: its fsTYPE, timestamps and dbVersion are ignored.",
+        "properties": {
+          "poid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The phase's id. AddPhase: leave it out and STP gives one. UpdatePhase: required."
+          },
+          "name": {
+            "type": "string",
+            "description": "The phase's name: not blank, and no other phase of the plan may have it, ignoring case. Stored without the blanks around it."
+          },
+          "startTime": {
+            "type": "integer",
+            "description": "The first time slot of the phase, a slot as a task's startTime is. Required: STP does not guess it."
+          },
+          "endTime": {
+            "type": "integer",
+            "description": "The last time slot of the phase, included in it; never before startTime. Required."
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-stpKnownValues": [
+              "teal",
+              "orange",
+              "violet",
+              "magenta",
+              "brown",
+              "indigo"
+            ],
+            "description": "The name of the phase's colour. Set it to one of the known names; any other is refused. AddPhase: leave it out and STP chooses one that is told apart from the neighbours'. UpdatePhase: send the stored name back to keep it, also one this contract does not list."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the phase is for, in free text. A change replaces the whole phase, so a description left out is stored empty."
+          },
+          "extensions": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "description": "Client-defined properties. In a change, leave them out (or send null or an empty object) to keep the ones STP holds: another client may keep its own data there. Ones that are sent replace all the stored ones."
+          }
+        },
+        "required": [
+          "name",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "Phase": {
+        "type": "object",
+        "description": "A phase of the plan, as STP holds it: a named, coloured range of time slots. A plan has one set of phases; they may overlap and leave gaps. Which tasks are in a phase is not stored: a task is in every phase its slots overlap, first and last slot included, and a task with no time (startTime 0 and endTime 0) is in every phase.",
+        "properties": {
+          "fsTYPE": {
+            "type": "string",
+            "description": "Item type identifier: \"plan_phase\"."
+          },
+          "poid": {
+            "type": "string",
+            "description": "The phase's id; a rename keeps it."
+          },
+          "name": {
+            "type": "string",
+            "description": "The phase's name. Two clients naming at the same moment can leave two phases with one name: show both."
+          },
+          "startTime": {
+            "type": "integer",
+            "description": "The first time slot of the phase."
+          },
+          "endTime": {
+            "type": "integer",
+            "description": "The last time slot of the phase, included in it."
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-stpKnownValues": [
+              "teal",
+              "orange",
+              "violet",
+              "magenta",
+              "brown",
+              "indigo"
+            ],
+            "description": "The name of the phase's colour; each client's theme gives it its value. Open text, not a closed list: a later STP may send a name that is not among the known ones. Read it as it is, and show such a phase in a neutral colour."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the phase is for, in free text; may be empty."
+          },
+          "dbTimestamp": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When this version was written, as STP keeps it; may be null."
+          },
+          "dbCreationTimestamp": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the phase was created, as STP keeps it; may be null."
+          },
+          "dbVersion": {
+            "type": "string",
+            "description": "This version's id, changed by every write: the baseVersion of a later change or delete."
+          },
+          "extensions": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Client-defined properties (see StpTask). Absent when there are none."
+          }
+        },
+        "required": [
+          "fsTYPE",
+          "poid",
+          "name",
+          "startTime",
+          "endTime",
+          "color",
+          "description",
+          "dbTimestamp",
+          "dbCreationTimestamp",
+          "dbVersion"
+        ]
+      },
+      "PhaseResult": {
+        "type": "object",
+        "description": "What became of a write to the plan's phases.",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "done",
+              "stale",
+              "gone",
+              "no_scenario",
+              "name_taken"
+            ],
+            "description": "done; or refused with nothing stored: stale (someone wrote the phase since it was read, or an add of an id the plan holds), gone (no longer in the plan), no_scenario (the session has no active scenario), name_taken (another phase has the name, ignoring case)."
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it was refused, to show the user; null when done."
+          },
+          "phase": {
+            "description": "The phase as STP holds it now (for name_taken, the one that has the name); null when it holds none, and after a delete.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Phase"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "phase"
+        ]
       }
     }
   },
@@ -13780,6 +14685,110 @@
               {
                 "type": "null"
               }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PhaseAdded",
+      "description": "Emitted when a phase is added to the plan (STP-2100), by any client of the session. A loaded or merged plan announces each of its phases with it, and joining a session announces each phase the plan holds.",
+      "params": [
+        {
+          "name": "poid",
+          "description": "The phase's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "phase",
+          "description": "The phase as stored.",
+          "schema": {
+            "$ref": "#/components/schemas/Phase"
+          }
+        },
+        {
+          "name": "isUndo",
+          "description": "True if this event is the result of an undo operation.",
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "batchId",
+          "description": "The batch (STP-1265) the change arrived in; null outside one.",
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PhaseModified",
+      "description": "Emitted when a phase of the plan changes (STP-2100), a rename included, by any client of the session.",
+      "params": [
+        {
+          "name": "poid",
+          "description": "The phase's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "phase",
+          "description": "The phase as stored.",
+          "schema": {
+            "$ref": "#/components/schemas/Phase"
+          }
+        },
+        {
+          "name": "isUndo",
+          "description": "True if this event is the result of an undo operation.",
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "batchId",
+          "description": "The batch (STP-1265) the change arrived in; null outside one.",
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PhaseDeleted",
+      "description": "Emitted when a phase of the plan is deleted (STP-2100), by any client of the session. It can come more than once for one phase. A new or loaded plan drops its phases without it: forget them on NewScenario, and read them again.",
+      "params": [
+        {
+          "name": "poid",
+          "description": "The phase's id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "isUndo",
+          "description": "True if this event is the result of an undo operation.",
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "batchId",
+          "description": "The batch (STP-1265) the change arrived in; null outside one.",
+          "schema": {
+            "type": [
+              "string",
+              "null"
             ]
           }
         }

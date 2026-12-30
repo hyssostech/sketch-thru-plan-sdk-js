@@ -38,7 +38,7 @@ describe('filter files between the two SDKs', () => {
     const text = fixture(file);
     const read = StpFilterFile.read(text);
     expect(read.skipped).toEqual([]);
-    expect(read.filters).toHaveLength(49);
+    expect(read.filters).toHaveLength(55);
     expect(JSON.stringify(JSON.parse(StpFilterFile.write(read.filters)))).toBe(JSON.stringify(JSON.parse(text)));
   });
 
@@ -58,7 +58,7 @@ describe('filter files between the two SDKs', () => {
     expect(JSON.parse(StpFilterFile.writeOne(read.filters[0]))).toEqual(known);
 
     // The same key under a version this SDK does not know: skipped and said, so nothing is lost by a rewrite.
-    const raised = StpFilterFile.read(file({ ...newer, v: 5 }));
+    const raised = StpFilterFile.read(file({ ...newer, v: 99 }));
     expect(raised.filters).toEqual([]);
     expect(raised.skipped).toHaveLength(1);
   });

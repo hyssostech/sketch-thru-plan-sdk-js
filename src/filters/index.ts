@@ -5,6 +5,7 @@ export { StpFilter } from './stpfilter';
 export { StpFilterPart } from './stpfilterpart';
 export type {
   StpFilterPartKind,
+  StpPickedPhase,
   StpPickedTask,
   StpPickedUnit
 } from './stpfilterpart';

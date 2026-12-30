@@ -17,6 +17,7 @@ import {
   viewParam
 } from './filters/stpviews';
 import { StpRefusalError } from './stperrors';
+import { StpPhase, StpPhaseInput, StpPhaseOutcome, phaseParam } from './stpphases';
 import type { NamingCustomization, NamingNotice, NamingPublishResult, NamingTarget } from './stpnaming';
 
 /**
@@ -330,6 +331,16 @@ export class StpRecognizer{
       // STP-1821: a view of the engine's Shared library
       const pp = msg.params as { action: 'added' | 'modified' | 'deleted'; id: string; view: StpStoredViewWire | null };
       this.onSharedViewChanged(pp.action, pp.id, storedView(pp.view));
+    } else if (msg.method === 'PhaseAdded' && this.onPhaseAdded) {
+      // STP-2100: a phase of the plan
+      const pp = msg.params as { poid: string; phase: StpPhase; isUndo: boolean };
+      this.onPhaseAdded(pp.poid, StpPhase.of(pp.phase), pp.isUndo, batchOf(msg.params));
+    } else if (msg.method === 'PhaseModified' && this.onPhaseModified) {
+      const pp = msg.params as { poid: string; phase: StpPhase; isUndo: boolean };
+      this.onPhaseModified(pp.poid, StpPhase.of(pp.phase), pp.isUndo, batchOf(msg.params));
+    } else if (msg.method === 'PhaseDeleted' && this.onPhaseDeleted) {
+      const pp = msg.params as { poid: string; isUndo: boolean };
+      this.onPhaseDeleted(pp.poid, pp.isUndo, batchOf(msg.params));
     } else if (msg.method === 'NamingChanged' && this.onNamingChanged) {
       const notice = msg.params as NamingNotice;
       // The stamp is what a client keys everything it derives by, so a notice without one is of no use
@@ -1189,6 +1200,60 @@ export class StpRecognizer{
   }
   //#endregion
 
+  //#region Phases (STP-2100)
+  /**
+   * The phases of the plan, as STP holds them now, in no promised order. Follow changes with onPhaseAdded,
+   * onPhaseModified and onPhaseDeleted; a new or loaded plan (onNewScenario) drops them all without a delete for each.
+   * @param timeout - Optional timeout in seconds
+   */
+  async getPhases(timeout?: number): Promise<StpPhase[]> {
+    const phases: StpPhase[] = await this.requestStp('GetPhases', {}, timeout);
+    return phases.map(StpPhase.of);
+  }
+
+  /**
+   * Add a phase to the plan. An add under the id of a phase that was deleted brings it back, with what is sent now.
+   * @param phase - The phase: its name, startTime and endTime. Without a `poid` STP gives it one; without a `color` STP
+   * chooses one that is told apart from the neighbours'
+   * @param timeout - Optional timeout in seconds
+   * @returns `done` with the stored phase, or why it was refused (`name_taken`; `stale`: the plan holds that id; `no_scenario`)
+   * @throws When STP cannot take the phase (a blank name, a start after the end, a color it does not know), or the call failed
+   */
+  async addPhase(phase: StpPhaseInput, timeout?: number): Promise<StpPhaseOutcome> {
+    return this.writePhase('AddPhase', { phase: phaseParam(phase) }, timeout);
+  }
+
+  /**
+   * Replace the phase of the plan that has `phase`'s poid. A rename, a move and another color are each an update.
+   * @param phase - The phase as it is to be stored. Without `extensions` STP keeps the stored ones: another client may keep
+   * its own data there
+   * @param baseVersion - The `dbVersion` of the phase the change was made from
+   * @param timeout - Optional timeout in seconds
+   * @returns `done` with the stored phase; `stale` with the version someone else wrote; `gone`; or `name_taken`
+   * @throws When STP cannot take the phase, `baseVersion` is blank, or the call failed
+   */
+  async updatePhase(phase: StpPhaseInput, baseVersion: string, timeout?: number): Promise<StpPhaseOutcome> {
+    return this.writePhase('UpdatePhase', { phase: phaseParam(phase), baseVersion }, timeout);
+  }
+
+  /**
+   * Delete a phase of the plan. No task or symbol is touched.
+   * @param id - The phase's poid
+   * @param baseVersion - The `dbVersion` of the phase that was read
+   * @param timeout - Optional timeout in seconds
+   * @returns `done`; `stale` with the version someone else wrote; or `gone`
+   * @throws When `id` or `baseVersion` is blank, or the call failed
+   */
+  async deletePhase(id: string, baseVersion: string, timeout?: number): Promise<StpPhaseOutcome> {
+    return this.writePhase('DeletePhase', { id, baseVersion }, timeout);
+  }
+
+  private async writePhase(name: string, params: object, timeout?: number): Promise<StpPhaseOutcome> {
+    const answer: StpPhaseOutcome = await this.requestStp(name, params, timeout);
+    return { ...answer, phase: answer.phase && StpPhase.of(answer.phase) };
+  }
+  //#endregion
+
   //#region Naming
   /**
    * The naming convention in force in the plan this client has loaded, or the server's when none is: its full difference
@@ -1777,6 +1842,26 @@ export class StpRecognizer{
    * @param view - The view as stored; null for a delete
    */
   onSharedViewChanged: ((action: 'added' | 'modified' | 'deleted', id: string, view: StpStoredView | null) => void) | undefined;
+  //#endregion
+
+  //#region Handlers - Phases (STP-2100)
+  /**
+   * A phase was added to the plan, by any client of the session. A loaded plan, and joining a session, announce each phase
+   * the plan holds with it
+   * @param poid - The phase's id
+   * @param phase - The phase as stored
+   * @param isUndo - True if this event is the result of an undo operation
+   * @param batchId - The change set the change arrived in; undefined outside one
+   */
+  onPhaseAdded: ((poid: string, phase: StpPhase, isUndo: boolean, batchId?: string) => void) | undefined;
+  /**
+   * A phase of the plan was changed, by any client of the session. Parameters as onPhaseAdded
+   */
+  onPhaseModified: ((poid: string, phase: StpPhase, isUndo: boolean, batchId?: string) => void) | undefined;
+  /**
+   * A phase of the plan was deleted, by any client of the session. It can come more than once for one phase
+   */
+  onPhaseDeleted: ((poid: string, isUndo: boolean, batchId?: string) => void) | undefined;
   //#endregion
 
   //#region Naming notifications

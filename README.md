@@ -17,7 +17,7 @@ Plans designed in STP are executable with little additional user intervention ot
 
 | SDK version | Contract version | Newest STP surface | STP floor |
 |---|---|---|---|
-| 0.7.0 | 0.9.14 | 5.12.1 | 5.9.9 |
+| 0.7.0 | 0.9.15 | 5.12.1 | 5.9.9 |
 | 0.6.16 | 0.4.0 | before 5.12 | 5.9.9 |
 
 A version works with every STP release from its floor up, but an older STP does not serve the methods and events that
@@ -156,6 +156,42 @@ written by one SDK reads the same in the other.
   skips that filter instead of changing it.
 * Skip reasons and validation errors are texts for people. They may be reworded, so do not compare these texts in code.
 
+### Phases
+
+STP 5.12.1 and later. A phase is a named, coloured range of time slots of the plan, shared by everyone in the session:
+`getPhases`, `addPhase`, `updatePhase`, `deletePhase`, and the events `onPhaseAdded`, `onPhaseModified` and
+`onPhaseDeleted`. The .NET SDK has the same methods, events and model.
+
+```javascript
+let phases = new Map();
+const read = async () => { phases = new Map((await stpsdk.getPhases()).map((p) => [p.poid, p])); };
+stpsdk.onPhaseAdded = stpsdk.onPhaseModified = (poid, phase) => phases.set(poid, phase);
+stpsdk.onPhaseDeleted = (poid) => phases.delete(poid);
+stpsdk.onNewScenario = read;   // a new or loaded plan drops the old phases without an event for each
+await stpsdk.connect('MyApp', 10);
+await read();
+
+const added = await stpsdk.addPhase({ name: 'Shape', startTime: 1, endTime: 4 });   // STP gives the id and a colour
+if (added.status === 'done') {
+  const phase = added.phase;
+  phase.endTime = 6;
+  const answer = await stpsdk.updatePhase(phase, phase.dbVersion);
+  if (answer.status !== 'done') console.warn(answer.message);   // answer.phase is the phase as STP holds it
+}
+```
+
+* `baseVersion` is the phase's `dbVersion`, as it was when you read the phase you changed. When someone wrote the phase in
+  between, STP stores nothing and answers `stale` with their version.
+* A refusal (`stale`, `gone`, `name_taken`, `no_scenario`) is an answer, not an error: read `status`. A phase STP cannot
+  take, for example one with a blank name, rejects.
+* `phase.contains(task)` says whether a task is in the phase. STP does not store that.
+* `color` is a name; your app gives it its value. `STP_PHASE_COLORS` has the names this version knows. A later STP may
+  send another: show it in a neutral colour, and send it back unchanged.
+* An update replaces the whole phase, except `extensions`: leave them out and STP keeps the stored ones.
+  To add your own, send back the ones you read with yours among them: what is sent replaces them all, and other clients
+  keep their ids there.
+* To bring a deleted phase back, add it again under its `poid`.
+
 ### Calling an older STP
 
 A method that the connected STP does not serve rejects with `StpMethodNotServedError`:
@@ -175,7 +211,7 @@ try {
 * Any other refusal is a `StpRefusalError` with STP's own text. `StpMethodNotServedError` extends it.
 * A request STP never answers times out, and the message names the method.
 * An event is not refused: an older STP just never sends it. Before relying on `onNamingChanged`, call `getNaming`; before
-  the plan view events, `getPlanViews`; before `onSharedViewChanged`, `listSharedViews`.
+  the plan view events, `getPlanViews`; before `onSharedViewChanged`, `listSharedViews`; before the phase events, `getPhases`.
 * A method that sends without waiting for an answer cannot report that an older STP ignored it.
 
 `stpReleaseServing('NamingChanged')` returns the first STP release that serves a method or event, or `undefined` when no

@@ -8,7 +8,7 @@ Unified sample with adapter selection (Leaflet or Google Maps) for experimenting
 * [Tasks](tasks) - demonstrates how automatically detected Tasks can be handled
 * [TaskOrg](to) - demonstrates handling of Task Org/ORBAT definitions
 * [Roles](roles) - demonstrates role switching
-* [Scenario](scenario) - demonstrates management of scenario data
+* [Scenario](scenario) - demonstrates management of scenario data, and of the phases of the plan
 * [Sessions](session) - demonstrates connection to STP server sessions
 * [Custom Commands](commands) - demonstrates the definition of custom commands
 * [C2SIM](c2sim) - demonstrates generation of C2SIM-compliant documents and server interaction

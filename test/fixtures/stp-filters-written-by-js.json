@@ -373,9 +373,81 @@
       ]
     },
     {
-      "v": 4,
+      "v": 5,
       "id": "v30",
       "name": "View 30",
+      "parts": [
+        {
+          "kind": "phases",
+          "items": [
+            {
+              "name": "Phase 1",
+              "id": "p1"
+            },
+            {
+              "name": "Phase 2",
+              "id": "p2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "v": 5,
+      "id": "v31",
+      "name": "View 31",
+      "parts": [
+        {
+          "kind": "phases",
+          "items": [
+            {
+              "name": "Phase 2",
+              "id": "p2"
+            },
+            {
+              "name": "Phase 2",
+              "id": "p9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "v": 5,
+      "id": "v32",
+      "name": "View 32",
+      "parts": [
+        {
+          "kind": "phases",
+          "items": [
+            {
+              "name": "Phase 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "v": 5,
+      "id": "v33",
+      "name": "View 33",
+      "parts": [
+        {
+          "kind": "phases",
+          "items": [
+            {
+              "name": "Phase 2",
+              "id": "p2"
+            }
+          ],
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 4,
+      "id": "v34",
+      "name": "View 34",
       "parts": [
         {
           "kind": "slots",
@@ -384,53 +456,6 @@
           "mode": "dim"
         }
       ]
-    },
-    {
-      "v": 2,
-      "id": "v31",
-      "name": "View 31",
-      "filter": {
-        "op": "eq",
-        "attr": "affiliation",
-        "value": "friend"
-      }
-    },
-    {
-      "v": 4,
-      "id": "v32",
-      "name": "View 32",
-      "parts": [
-        {
-          "kind": "chips",
-          "key": "k",
-          "label": "Friendly",
-          "dim": [
-            "Affiliation"
-          ]
-        }
-      ]
-    },
-    {
-      "v": 2,
-      "id": "v33",
-      "name": "View 33",
-      "filter": {
-        "op": "eq",
-        "attr": "affiliation",
-        "value": "friend"
-      }
-    },
-    {
-      "v": 4,
-      "id": "v34",
-      "name": "View 34",
-      "description": "why",
-      "filter": {
-        "op": "eq",
-        "attr": "affiliation",
-        "value": "friend"
-      },
-      "filterMode": "dim"
     },
     {
       "v": 2,
@@ -448,14 +473,12 @@
       "name": "View 36",
       "parts": [
         {
-          "kind": "unit",
-          "units": [
-            {
-              "designator": "1-10 IN",
-              "subordinates": false
-            }
-          ],
-          "mode": "dim"
+          "kind": "chips",
+          "key": "k",
+          "label": "Friendly",
+          "dim": [
+            "Affiliation"
+          ]
         }
       ]
     },
@@ -473,6 +496,55 @@
       "v": 4,
       "id": "v38",
       "name": "View 38",
+      "description": "why",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      },
+      "filterMode": "dim"
+    },
+    {
+      "v": 2,
+      "id": "v39",
+      "name": "View 39",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 4,
+      "id": "v40",
+      "name": "View 40",
+      "parts": [
+        {
+          "kind": "unit",
+          "units": [
+            {
+              "designator": "1-10 IN",
+              "subordinates": false
+            }
+          ],
+          "mode": "dim"
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v41",
+      "name": "View 41",
+      "filter": {
+        "op": "eq",
+        "attr": "affiliation",
+        "value": "friend"
+      }
+    },
+    {
+      "v": 4,
+      "id": "v42",
+      "name": "View 42",
       "parts": [
         {
           "kind": "column",
@@ -489,8 +561,8 @@
     },
     {
       "v": 4,
-      "id": "v39",
-      "name": "View 39",
+      "id": "v43",
+      "name": "View 43",
       "parts": [
         {
           "kind": "slots",
@@ -502,8 +574,8 @@
     },
     {
       "v": 4,
-      "id": "v40",
-      "name": "View 40",
+      "id": "v44",
+      "name": "View 44",
       "parts": [
         {
           "kind": "unit",
@@ -514,8 +586,8 @@
     },
     {
       "v": 4,
-      "id": "v41",
-      "name": "View 41",
+      "id": "v45",
+      "name": "View 45",
       "parts": [
         {
           "kind": "unit",
@@ -531,8 +603,8 @@
     },
     {
       "v": 4,
-      "id": "v42",
-      "name": "View 42",
+      "id": "v46",
+      "name": "View 46",
       "parts": [
         {
           "kind": "preset",
@@ -544,8 +616,8 @@
     },
     {
       "v": 4,
-      "id": "v43",
-      "name": "View 43",
+      "id": "v47",
+      "name": "View 47",
       "parts": [
         {
           "kind": "tasks",
@@ -561,8 +633,8 @@
     },
     {
       "v": 4,
-      "id": "v44",
-      "name": "View 44",
+      "id": "v48",
+      "name": "View 48",
       "parts": [
         {
           "kind": "condition",
@@ -577,8 +649,8 @@
     },
     {
       "v": 4,
-      "id": "v45",
-      "name": "View 45",
+      "id": "v49",
+      "name": "View 49",
       "filter": {
         "op": "eq",
         "attr": "affiliation",
@@ -595,8 +667,8 @@
     },
     {
       "v": 2,
-      "id": "v46",
-      "name": "View 46",
+      "id": "v50",
+      "name": "View 50",
       "parts": [
         {
           "kind": "slots",
@@ -607,8 +679,8 @@
     },
     {
       "v": 4,
-      "id": "v47",
-      "name": "View 47",
+      "id": "v51",
+      "name": "View 51",
       "parts": [
         {
           "kind": "slots",
@@ -620,13 +692,47 @@
     },
     {
       "v": 2,
-      "id": "v48",
-      "name": "View 48",
+      "id": "v52",
+      "name": "View 52",
       "filter": {
         "op": "eq",
         "attr": "affiliation",
         "value": "friend"
       }
+    },
+    {
+      "v": 5,
+      "id": "v53",
+      "name": "View 53",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 2,
+          "to": 5,
+          "mode": "dim"
+        },
+        {
+          "kind": "phases",
+          "items": [
+            {
+              "name": "Phase 2",
+              "id": "p2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "id": "v54",
+      "name": "View 54",
+      "parts": [
+        {
+          "kind": "slots",
+          "from": 2,
+          "to": 5
+        }
+      ]
     }
   ]
 }

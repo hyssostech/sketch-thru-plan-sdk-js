@@ -287,6 +287,9 @@ async function start(){
         log(msg, level, true);
     }
 
+    // Phases of the plan (STP 5.12.1)
+    const phases = setupPhases();
+
     // UI element handlers
     // Scenario actions
     const buttonNew = document.getElementById('new');
@@ -466,6 +469,7 @@ if (toPoid) {
         // Nothing else we can do
         return;
     }
+    await phases.load();
 
     // Setup the networked MS recognizer unless disabled via configuration
     let speechreco;
@@ -659,6 +663,100 @@ function buildInfo(symbol) {
  * @param level - Level of criticality of the message
  * @param showAlert - True causes an alert to popup
  */
+/**
+ * The phases panel: the plan's phases, kept current by the phase events, and buttons that add, change and delete one and
+ * undo the last change. Called before connecting, so that the events are subscribed to.
+ */
+function setupPhases() {
+    const field = (id) => document.getElementById(id);
+    const list = field('phaseList');
+    let phases = new Map(); // by id, as STP holds them
+    let lastChanged;
+
+    // The fields show the selected phase as STP holds it, also when another client changes it: an update sends all of
+    // them, so old values there would undo that change. Typed text stays while the phase is the same
+    let filled;
+    const fill = () => {
+        const phase = phases.get(list.value);
+        if (!phase || phase === filled) return;
+        filled = phase;
+        field('phaseName').value = phase.name;
+        field('phaseStart').value = phase.startTime;
+        field('phaseEnd').value = phase.endTime;
+        field('phaseColor').value = '';
+    };
+    const show = () => {
+        const selected = list.value;
+        const sorted = [...phases.values()].sort((a, b) => a.startTime - b.startTime);
+        list.replaceChildren(...sorted.map((p) => new Option(`${p.name} (${p.startTime}-${p.endTime}, ${p.color})`, p.poid)));
+        list.value = selected;
+        fill();
+    };
+    const load = async () => {
+        try {
+            phases = new Map((await stpsdk.getPhases()).map((p) => [p.poid, p]));
+            show();
+        } catch (error) {
+            // An STP before 5.12.1 does not serve phases
+            log(error.message, 'Warning');
+        }
+    };
+
+    // These come for the changes of every client of the session, this one included
+    stpsdk.onPhaseAdded = stpsdk.onPhaseModified = (poid, phase, isUndo) => {
+        phases.set(poid, phase);
+        show();
+        log(`Phase ${phase.name}: slots ${phase.startTime} to ${phase.endTime}, ${phase.color}${isUndo ? ' (undo)' : ''}`);
+    };
+    stpsdk.onPhaseDeleted = (poid, isUndo) => {
+        phases.delete(poid);
+        show();
+        log(`Phase ${poid} deleted${isUndo ? ' (undo)' : ''}`);
+    };
+    // A new or loaded plan drops the old phases without an event for each
+    stpsdk.onNewScenario = load;
+
+    // The names this SDK knows; a later STP may send another, which is kept when nothing else is chosen
+    const color = field('phaseColor');
+    color.append(new Option('color: STP chooses / unchanged', ''), ...StpSDK.STP_PHASE_COLORS.map((c) => new Option(c)));
+    list.onchange = fill;
+    const typed = () => ({
+        name: field('phaseName').value,
+        startTime: Number(field('phaseStart').value),
+        endTime: Number(field('phaseEnd').value),
+        ...(color.value && { color: color.value })
+    });
+
+    // Runs a write. A refusal is an answer whose status is not 'done'; a phase STP cannot take is an error
+    const write = async (what, call) => {
+        try {
+            const answer = await call();
+            if (answer.status === 'done') lastChanged = answer.phase?.poid ?? lastChanged;
+            else log(`${what}: ${answer.status} - ${answer.message}`, 'Warning');
+        } catch (error) {
+            log(`${what}: ${error.message}`, 'Error');
+        }
+    };
+    const onSelected = (what, call) => {
+        const phase = phases.get(list.value);
+        if (phase) return write(what, () => call(phase));
+        log('Select a phase first', 'Warning');
+    };
+    field('phaseAdd').onclick = () => write('Add phase', () => stpsdk.addPhase(typed()));
+    // The version is that of the phase shown: when someone changed it since, STP answers 'stale' and stores nothing
+    field('phaseUpdate').onclick = () =>
+        onSelected('Update phase', (phase) => stpsdk.updatePhase({ ...phase, ...typed() }, phase.dbVersion));
+    field('phaseDelete').onclick = () =>
+        onSelected('Delete phase', (phase) => {
+            lastChanged = phase.poid;
+            return stpsdk.deletePhase(phase.poid, phase.dbVersion);
+        });
+    // The undo comes back as a phase event with isUndo true
+    field('phaseUndo').onclick = () => (lastChanged ? stpsdk.undoLastOp(lastChanged) : log('No phase was changed here yet', 'Warning'));
+
+    return { load };
+}
+
 function log(msg, level='Info', showAlert = false) {
     if (showAlert) {
         alert(msg);

@@ -36,6 +36,7 @@ Capabilities illustrate by this sample include:
 * Synchronizing data from persistent/external storage into a current session
 context, that operations potentially performed
 offline by multiple apps are reconciled into a common state 
+* Adding, changing, deleting and undoing the phases of the plan, and following them as other clients change them
 
 NOTE: client apps should always load a scenario, as the basis for further interaction.
 This scenario can be a freshly created (blank) one, one that is loaded from persistent storage, 
@@ -308,6 +309,26 @@ For testing purposes the suggestion is to use the following sequence of steps:
 1. Save the content (into the in memory cache)
 1. Create a new scenario to remove existing symbols
 1. Load the content (from the in memory cache) to verify that the previous symbols are reloaded
+
+### Phases of the plan
+
+STP 5.12.1 and later. A phase is a named, coloured range of time slots that everyone in the session shares.
+The panel at the top right lists the plan's phases, and adds, changes and deletes one; `Undo last` undoes the last
+change made here.
+
+```javascript
+// Subscribe before connecting. The events come for the changes of every client, this one included
+stpsdk.onPhaseAdded = stpsdk.onPhaseModified = (poid, phase, isUndo) => phases.set(poid, phase);
+stpsdk.onPhaseDeleted = (poid, isUndo) => phases.delete(poid);
+stpsdk.onNewScenario = load; // a new or loaded plan drops the old phases without an event for each
+
+// A change names the version it was made from. When someone changed the phase since, STP answers 'stale'
+const answer = await stpsdk.updatePhase({ ...phase, endTime: 6 }, phase.dbVersion);
+if (answer.status !== 'done') log(answer.message);
+```
+
+To see the phases shared, open the sample in two browser windows, or next to another STP client, and change a phase
+in one of them.
 
 ### Ascertaining that a valid scenario is available after connecting
 
