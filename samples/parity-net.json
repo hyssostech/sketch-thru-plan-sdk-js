@@ -1,7 +1,7 @@
 {
  "repo": "hyssostech/sketch-thru-plan-sdk-net",
  "branch": "claude/STP-2118",
- "commit": "490d88bfde4a5edaf7609b3b9da18f71d6e8e2d1",
+ "commit": "1414ac1719d64615545e20430612d2e0ec99fa3d",
  "mapping": "docs/articles/contract-name-mapping.md",
  "methods": {
   "SendPenDown": {
