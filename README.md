@@ -15,14 +15,17 @@ Plans designed in STP are executable with little additional user intervention ot
 
 ### Which STP releases a version works with
 
-| SDK version | Contract version | Newest STP surface | STP floor |
-|---|---|---|---|
-| 0.7.0 | 0.9.15 | 5.12.1 | 5.9.9 |
-| 0.6.16 | 0.4.0 | before 5.12 | 5.9.9 |
+| SDK version | Contract version | Newest STP surface | STP floor | Branch |
+|---|---|---|---|---|
+| 0.7.0 | 0.9.15 | 5.12.1 | 5.9.9 | `release/5.12` |
+| 0.6.16 | 0.4.0 | before 5.12 | 5.9.9 | none |
 
 A version works with every STP release from its floor up, but an older STP does not serve the methods and events that
 are newer than it. An app that stays on an older SDK version is not affected by a newer one. See
 [Calling an older STP](#calling-an-older-stp).
+
+Each STP release line has one branch in this repository, named after it: every `5.12.x` works from `release/5.12`, and
+fixes to a published version of that line are made and tagged there.
 
 ## Accessing the SDK functionality
 

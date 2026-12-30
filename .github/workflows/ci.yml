@@ -276,6 +276,12 @@ jobs:
       # archives built in the test. Nothing here needs npm to be reachable.
       - name: Test the published-content check
         run: node .github/scripts/tests/test-assert-published-content-matches.mjs
+
+      # STP-2118. Runs the release workflows' own steps with stand-ins for npm
+      # and gh, because the workflows themselves run only on a tag.
+      - name: Test the dist-tag, the Latest flag and the release body
+        run: node .github/scripts/tests/test-release-line.mjs
+
       - name: Coverage
         run: npm run test:coverage
       - name: Upload coverage report

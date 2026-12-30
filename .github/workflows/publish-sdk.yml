@@ -134,6 +134,10 @@ jobs:
       #
       # The dist-tag is derived here too, because deriving it needs
       # package.json and the publish job deliberately has no checkout.
+      #
+      # STP-2118. A stable version is `latest` only when npm has no higher
+      # stable one. A fix on an older line (0.7.1 after 0.8.0) goes out under
+      # the tag of its STP line, such as stp-5.12, and `latest` stays put.
       - name: Pack the tarball and derive the dist-tag
         id: pack
         run: |
@@ -142,7 +146,13 @@ jobs:
           VERSION="$(node -p "require('./package.json').version")"
           case "$VERSION" in
             *-*) PRERELEASE="${VERSION#*-}"; DIST_TAG="${PRERELEASE%%.*}" ;;
-            *)   DIST_TAG="latest" ;;
+            *)
+              npm view sketch-thru-plan-sdk versions --json >"$RUNNER_TEMP/published.json"
+              NEWEST="$(node .github/scripts/is-newest-stable.mjs "$VERSION" "$RUNNER_TEMP/published.json")"
+              DIST_TAG="latest"
+              if [ "$NEWEST" != "true" ]; then
+                DIST_TAG="stp-$(node -p "require('./json-api/sketch-thru-plan-releases.json').releases[0].release.split('.').slice(0, 2).join('.')")"
+              fi ;;
           esac
 
           # A malformed identifier must stop the publish, not silently become a

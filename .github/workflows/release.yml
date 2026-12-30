@@ -634,6 +634,13 @@ jobs:
       #
       # Unlike a published package this IS recoverable (releases and tags can
       # both be deleted), which lowers the stakes without making it right.
+      - name: Write the release body
+        if: steps.summary.outputs.publish_ok == 'true'
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          node .github/scripts/release-notes.mjs "$VERSION" release/ci-summary.md >release-body.md
+
       - name: Create the GitHub Release as a draft
         if: steps.summary.outputs.publish_ok == 'true' && (github.event_name == 'push' || inputs.publish)
         env:
@@ -658,7 +665,7 @@ jobs:
             --draft \
             $PRERELEASE_ARGS \
             --title "$PKG_NAME $VERSION" \
-            --notes-file release/ci-summary.md \
+            --notes-file release-body.md \
             --verify-tag \
             release/*
 
@@ -683,14 +690,28 @@ jobs:
           echo "the draft carries exactly the files covered by SHA256SUMS (plus the manifest and the attestation bundle)."
 
       # Only now does anything become visible to a consumer.
+      #
+      # STP-2118. A fix on an older line (0.7.1 after 0.8.0) must not become
+      # the repository's "Latest release", as with the npm dist-tag. GitHub
+      # decides that when the draft is published, so the flag belongs here.
       - name: Promote the draft to a published release
         if: steps.summary.outputs.publish_ok == 'true' && (github.event_name == 'push' || inputs.publish)
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
-          gh release edit "$TAG" --draft=false
+          LATEST_ARGS=""
+          case "$VERSION" in
+            *-*) ;; # a prerelease is never "Latest"
+            *)
+              npm view sketch-thru-plan-sdk versions --json >"$RUNNER_TEMP/published.json"
+              NEWEST="$(node .github/scripts/is-newest-stable.mjs "$VERSION" "$RUNNER_TEMP/published.json")"
+              if [ "$NEWEST" != "true" ]; then LATEST_ARGS="--latest=false"; fi ;;
+          esac
+          # shellcheck disable=SC2086 # empty must expand to no argument at all
+          gh release edit "$TAG" --draft=false $LATEST_ARGS
           echo "published: $(gh release view "$TAG" --json url --jq '.url')"
 
       # Last, so it cannot pre-empt the summary. A failed gate must still
