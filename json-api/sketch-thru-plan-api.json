@@ -11522,6 +11522,7 @@
   "components": {
     "schemas": {
       "LatLon": {
+        "type": "object",
         "description": "Geodetic coordinate (latitude, longitude).",
         "required": [
           "lat",
@@ -11539,6 +11540,7 @@
         }
       },
       "Size": {
+        "type": "object",
         "description": "Screen-space size (width x height).",
         "required": [
           "width",
@@ -11556,6 +11558,7 @@
         }
       },
       "Location": {
+        "type": "object",
         "description": "Spatial location and geometry used by STP for symbols and gestures.",
         "properties": {
           "fsTYPE": {
@@ -11604,6 +11607,7 @@
         }
       },
       "ISpeechRecoItem": {
+        "type": "object",
         "description": "Single speech recognition hypothesis.",
         "required": [
           "text",
@@ -11621,6 +11625,7 @@
         }
       },
       "Sidc": {
+        "type": "object",
         "description": "Dual-standard military symbol identifiers: STP ships BOTH the 2525D form (partA/partB/partC, symbolSet) and the 2525C form (charlie) for every symbol that has one; clients pick the standard they render.",
         "properties": {
           "partA": {
@@ -11655,6 +11660,7 @@
         }
       },
       "DISCode": {
+        "type": "object",
         "description": "SISO Entity Type (DIS) code used by C2SIM.",
         "properties": {
           "category": {
@@ -11688,6 +11694,7 @@
         }
       },
       "Resource": {
+        "type": "object",
         "description": "C2SIM resource details (name, quantities, DIS code).",
         "properties": {
           "name": {
@@ -11712,6 +11719,7 @@
         }
       },
       "StpSymbol": {
+        "type": "object",
         "description": "STP military symbol and common properties.",
         "properties": {
           "fsTYPE": {
@@ -11867,6 +11875,7 @@
         }
       },
       "StpTaskOrg": {
+        "type": "object",
         "description": "Task Organization (ORBAT) definition.",
         "properties": {
           "fsTYPE": {
@@ -11968,6 +11977,7 @@
         ]
       },
       "StpTaskOrgRelationship": {
+        "type": "object",
         "description": "Relationship between TO units.",
         "properties": {
           "fsTYPE": {
@@ -12015,6 +12025,7 @@
         }
       },
       "MovementFeatures": {
+        "type": "object",
         "description": "Task movement features.",
         "properties": {
           "fsTYPE": {
@@ -12055,6 +12066,7 @@
         ]
       },
       "StpTask": {
+        "type": "object",
         "description": "STP task definition and common properties.",
         "properties": {
           "fsTYPE": {
@@ -12167,6 +12179,7 @@
         }
       },
       "StpCoa": {
+        "type": "object",
         "description": "Course of Action (COA) definition.",
         "properties": {
           "fsTYPE": {
@@ -12206,6 +12219,7 @@
         }
       },
       "TaskOrgState": {
+        "type": "object",
         "description": "State details associated with a TO at a point in time.",
         "properties": {
           "fsTYPE": {
@@ -12252,6 +12266,7 @@
         "description": "Affiliation used for Symbols, COAs and TOs."
       },
       "StpTaskEvent": {
+        "type": "object",
         "description": "Wire shape of a task as emitted by TaskAdded/TaskModified (built by JsonTask in StpJsonClient.cs), distinct from the StpTask input shape used by AddTask/UpdateTask.",
         "properties": {
           "fsTYPE": {
@@ -12360,6 +12375,7 @@
         }
       },
       "StpTaskOrgUnitEvent": {
+        "type": "object",
         "description": "Wire shape of a Task Org Unit as emitted by TaskOrgUnitAdded/TaskOrgUnitModified (built by JsonTaskOrgUnit in StpJsonClient.cs), distinct from the StpTaskOrgUnit input shape used by AddTaskOrgUnit/UpdateTaskOrgUnit.",
         "properties": {
           "fsTYPE": {
@@ -13302,11 +13318,10 @@
             "description": "What the phase is for, in free text. A change replaces the whole phase, so a description left out is stored empty."
           },
           "extensions": {
-            "type": [
-              "object",
-              "null"
+            "oneOf": [
+              { "type": "object", "additionalProperties": true },
+              { "type": "null" }
             ],
-            "additionalProperties": true,
             "description": "Client-defined properties. In a change, leave them out (or send null or an empty object) to keep the ones STP holds: another client may keep its own data there. Ones that are sent replace all the stored ones."
           }
         },

@@ -48,6 +48,28 @@
 - OpenRPC contract: `NamingLayerStamp` documents the plan-layer acknowledgement fields the engine
   sends, `stored` and `plan_id` (STP-1823), both optional. The `layer`
   description names the two naming scopes, global and plan.
+- Samples for STP 5.12: task history, batches, object sets and symbol search, and the C2SIM
+  `refuseUnconfirmedPlaceholders` option. `samples/PARITY.md` lists every contract method and event with the JS and
+  .NET SDK members that carry it and the samples that show it (`node scripts/sample-parity.mjs`)
+- Naming: what earlier entries call "change sets" (STP-1265, `onBatchStarted` / `onBatchEnded` and the `batchId`
+  argument) is now called "batches" in the docs, the JSDoc and the samples; the sample is `samples/batches`. The
+  contract's descriptions say "batch" too (text only). No API or wire name changed. The
+  engine's "change set" (the MilTable symbol-set selection) is a different thing
+- COA calls exist for creating COAs and their task orgs, but in 5.12 symbols and tasks are not assigned to a COA, so planning by COA is not supported. The COA calls and handlers (`addCoa`, `updateCoa`, `deleteCoa`,
+  `setCurrentCoa`, `getCoaContent`, `importCoaContent`, `getCoaObjectSet`, `importCoaFromObjectSet`,
+  `setCoaTaskOrg`, `resetCoaTaskOrg`, `onCoaAdded`, `onCoaModified`, `onCoaDeleted`, `onCoaSwitched`) stay, and
+  their docs and contract descriptions say so; there is no COA sample
+- Contract descriptions (text only, STP-1808): `AddSymbol` is for a sidc from the user's data,
+  a file or STP, passed as given, and says that a 2525C-only sidc is converted to 2525D;
+  `SendSimulatedSpeechRecognition` is the path for a symbol or task described in words; `SearchSymbol` names the
+  bridge's `/symbol-index.json` route, says its codes are a symbol type's template (default affiliation, echelon
+  00), and its refusal reads `symbol index not available: <source> (<reason>)`, a path or a URL
+- OpenRPC contract 0.9.15 (STP-1473): the 16 component schemas that had properties but no type (`LatLon`, `Location`,
+  `StpSymbol`, `StpTask`, `StpTaskOrg` and others) now say `"type": "object"`. Without it a JSON Schema validator
+  accepted a string where one of these goes, and the engine dropped it. A validator built on this contract now refuses
+  that string before it is sent. Whether any engine version applied such a string has not been checked on a live engine
+- `onPenDown` is deprecated: it never fires, because STP sends no PenDown event. It is kept so that code that
+  assigns it still compiles
 ## Version 0.6.17 - BREAKING: task enum values now match the wire
 - BREAKING: `TaskWhat`, `TaskHow`, `TaskWhy` and `TaskROE` values are now the engine's
   member names, which is what the engine sends: `"ambush"` -> `"AMBUSH"`,
