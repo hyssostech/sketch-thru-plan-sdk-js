@@ -66,7 +66,10 @@ export class StpWebSocketsConnector implements IStpConnector {
   solvables: string[] | undefined;
   timeout: number | undefined;
   machineId: string | undefined;
-  /** The session STP answered the last registration with. Assigning it names a session, as connect() does */
+  /**
+   * The session STP answered the last registration with. Assigning it names a session, as connect() does.
+   * Assigned while connected, it takes effect at the next registration: assigning does not register again by itself.
+   */
   get sessionId(): string | undefined {
     return this.answeredSessionId;
   }
