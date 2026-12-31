@@ -1,6 +1,6 @@
 name: Notify docs site of SDK source changes
 
-# Tells hyssostech/stp-docs to rebuild when the SDK source moves, so the public
+# Tells hyssostech/sketch-thru-plan-sdk-docs to rebuild when the SDK source moves, so the public
 # API reference does not drift behind the package.
 #
 # THIS HAS NEVER SUCCEEDED. It has run twice - 2026-09-05 and 2026-09-08 - and
@@ -13,7 +13,7 @@ name: Notify docs site of SDK source changes
 # now SKIPPED when the secret is not configured, and the run says so in its
 # summary. Add the secret and it starts working with no further change.
 #
-# The fallback is not "docs go stale": stp-docs also deploys on a SCHEDULE, so
+# The fallback is not "docs go stale": sketch-thru-plan-sdk-docs also deploys on a SCHEDULE, so
 # the site refreshes without any cross-repo credential at all. This dispatch
 # only makes that refresh immediate. That matters because the PAT this used to
 # need is the same class of credential whose expiry silently froze the docs site
@@ -33,14 +33,14 @@ jobs:
     steps:
       # The `secrets` context cannot be read in a job-level `if`, so the token is
       # mapped into `env` and tested at step level.
-      - name: Trigger stp-docs deployment
+      - name: Trigger sketch-thru-plan-sdk-docs deployment
         if: env.STP_DOCS_PAT != ''
         env:
           STP_DOCS_PAT: ${{ secrets.STP_DOCS_PAT }}
         uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
         with:
           token: ${{ secrets.STP_DOCS_PAT }}
-          repository: hyssostech/stp-docs
+          repository: hyssostech/sketch-thru-plan-sdk-docs
           event-type: sdk-source-updated
           client-payload: '{"ref": "${{ github.ref }}", "sha": "${{ github.sha }}"}'
 
@@ -53,7 +53,7 @@ jobs:
             echo "### Docs rebuild NOT dispatched"
             echo
             echo "\`STP_DOCS_PAT\` is not configured in this repository, so the"
-            echo "cross-repo dispatch to \`hyssostech/stp-docs\` was skipped."
+            echo "cross-repo dispatch to \`hyssostech/sketch-thru-plan-sdk-docs\` was skipped."
             echo
             echo "The docs site still refreshes on its own schedule, so this is a"
             echo "delay, not a stall. Add the secret to make updates immediate."

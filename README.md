@@ -298,8 +298,8 @@ It is linked rather than reproduced because it is not part of the npm tarball.
 
 ## Reference
 
-[Sketch-Thru-Plan SDK Documentation](https://hyssostech.github.io/stp-docs/)
+[Sketch-Thru-Plan SDK Documentation](https://hyssostech.github.io/sketch-thru-plan-sdk-docs/)
 
-[API Reference](https://hyssostech.github.io/stp-docs/docs/api/)
+[API Reference](https://hyssostech.github.io/sketch-thru-plan-sdk-docs/docs/api/)
 
 [MIL-STD-2525D Joint Military Symbology](https://www.jcs.mil/Portals/36/Documents/Doctrine/Other_Pubs/ms_2525d.pdf)
