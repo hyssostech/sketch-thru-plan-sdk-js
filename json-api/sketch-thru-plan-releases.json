@@ -33,7 +33,7 @@
     },
     {
       "release": "5.12",
-      "source": "HyssosTech.Sdk.STP CHANGELOG, version 0.6.1",
+      "source": "HyssosTech.Sdk.STP CHANGELOG, version 0.7.0",
       "methods": [
         "GetTaskHistory",
         "AddTaskComment",

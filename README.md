@@ -27,6 +27,9 @@ are newer than it. An app that stays on an older SDK version is not affected by 
 Each STP release line has one branch in this repository, named after it: every `5.12.x` works from `release/5.12`, and
 fixes to a published version of that line are made and tagged there.
 
+Both SDKs, JavaScript and .NET, take the same major.minor version for each STP release line (0.7 for STP 5.12). Patch
+numbers may differ: when only one SDK needs a fix, only that one gets a new patch version.
+
 ## Accessing the SDK functionality
 
 You can get the SDK from npm:
