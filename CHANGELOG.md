@@ -34,8 +34,9 @@
   running", once per loss, and only if the attempt made at once fails. "... refresh page to retry" is gone, both as
   "Lost connection to STP. ..." and as "Error connecting to STP. ...". Nothing is reported when the connection is back
 - A client that named no session no longer sends the one STP gave it: after a reconnect, `refreshSubscriptions` or a
-  repeated `connect`, it follows STP's default session in force then. A named session is sent as named. The connector's
-  `sessionId` is what STP answered; setting it does not name a session, pass it to `connect`
+  repeated `connect`, it follows STP's default session in force then. A named session is sent as named. A session is
+  named by passing it to `connect` or assigning the connector's `sessionId`, which reads as what STP answered;
+  assigning `undefined` or `''` drops the name
 - `disconnect()` also cancels a `connect()` that is still opening its socket, which then rejects
 - OpenRPC contract (STP-1823, Q782): `NamingLayerStamp.also_stored`, the stamp list, is gone; the
   engine sends `publish_id` and `also_stored_publishes` instead. A plan `PublishNaming` `baseStamp`

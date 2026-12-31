@@ -325,6 +325,34 @@ describe('the session replayed after a lost connection (STP-2120)', () => {
     expect(last().sessionId).toBe('later');
   });
 
+  // Q1023: the public field keeps naming a session, as it did before STP-2120
+  it('a session assigned to sessionId before connect() is named', async () => {
+    connector.sessionId = 'assigned';
+    expect(await connect()).toBe('assigned');
+    expect(last().sessionId).toBe('assigned');
+
+    await outage('default-2');
+
+    expect(last().sessionId).toBe('assigned');
+  });
+
+  it('a session assigned to sessionId while connected is the one replayed', async () => {
+    await connect();
+    connector.sessionId = 'assigned';
+    await outage('default-2');
+
+    expect(last().sessionId).toBe('assigned');
+  });
+
+  it.each([undefined, ''])('assigning %o to sessionId drops the name', async (value) => {
+    await connect('mine');
+    connector.sessionId = value;
+    await outage('default-2');
+
+    expect(last().sessionId).toBeUndefined();
+    expect(connector.sessionId).toBe('default-2');
+  });
+
   it('a name stays across disconnect() and connect()', async () => {
     await connect('mine');
     await connector.disconnect(1);

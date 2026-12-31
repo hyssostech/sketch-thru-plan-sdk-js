@@ -66,8 +66,14 @@ export class StpWebSocketsConnector implements IStpConnector {
   solvables: string[] | undefined;
   timeout: number | undefined;
   machineId: string | undefined;
-  /** The session STP answered the last registration with */
-  sessionId: string | undefined;
+  /** The session STP answered the last registration with. Assigning it names a session, as connect() does */
+  get sessionId(): string | undefined {
+    return this.answeredSessionId;
+  }
+  set sessionId(value: string | undefined) {
+    this.namedSessionId = value;
+    this.answeredSessionId = value;
+  }
   /**
    * The person using this client, as a display name (STP-1260): the task history names them as the author of the
    * changes this client makes and the comments it adds. Set it before connect; leave it unset in a service. A client
@@ -79,6 +85,7 @@ export class StpWebSocketsConnector implements IStpConnector {
   //#region Reconnection state
   /** The session the application named, the only one ever sent to STP (STP-2120) */
   private namedSessionId: string | undefined;
+  private answeredSessionId: string | undefined;
   /** True from the loss of the connection until it is registered again, or disconnect() */
   private lost: boolean = false;
   private lossReported: boolean = false;
@@ -270,7 +277,7 @@ export class StpWebSocketsConnector implements IStpConnector {
       if (attempt !== this.attempt || socket.readyState !== socket.OPEN) {
         throw new Error('the connection was closed or abandoned');
       }
-      this.sessionId = answered;
+      this.answeredSessionId = answered;
       return answered;
     } catch (e) {
       throw new Error('Failed to register with STP: ' + (e as Error).message);
@@ -437,7 +444,7 @@ export class StpWebSocketsConnector implements IStpConnector {
     }
     this.solvables = solvables;
     const sessionId: string = await this.register(timeout);
-    this.sessionId = sessionId;
+    this.answeredSessionId = sessionId;
     return sessionId;
   }
 
