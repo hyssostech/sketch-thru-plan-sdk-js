@@ -206,8 +206,9 @@ then after 1, 2, 5, 10, 20 and 40 seconds, then every 60 seconds. A `connect` th
 `onStpMessage` gets one Error message per loss, "Lost connection to STP. Retrying until it is back; check that the
 service is running", when the attempt made at once fails. There is no message when the connection is back.
 
-A session passed to `connect` is the one registered again. A client that passed none sends none, and so follows the
-default session in force each time it registers.
+A session passed to `connect`, or assigned to the connector's `sessionId`, is the one registered again. Assigned while
+connected, it takes effect at the next registration. A client that named none sends none, and so follows the default
+session in force each time it registers.
 
 ### Calling an older STP
 
